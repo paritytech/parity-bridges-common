@@ -13107,7 +13107,7 @@ dependencies = [
 
 [[package]]
 name = "substrate-relay"
-version = "1.8.34"
+version = "1.8.35"
 dependencies = [
  "anyhow",
  "async-trait",
