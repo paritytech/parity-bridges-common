@@ -22,7 +22,7 @@ jobs:
       VERSION: ${{ steps.version.outputs.VERSION }}
     steps:
       - name: Checkout sources
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Set image
         id: set_image
         run: echo "CI_IMAGE=$(sed -n 's/^IMAGE=//p' .github/env)" >> $GITHUB_OUTPUT
