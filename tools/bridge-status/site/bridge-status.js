@@ -52,11 +52,14 @@
 	const fellows = (chain) => ({
 		name: "Fellows list",
 		url: `${FELLOWS_RPC}${chain}.json`,
-		parse: (text) => JSON.parse(text).filter((e) => !e.disabled).map((e) => e.rpc),
+		parse: (text) =>
+			JSON.parse(text)
+				.filter((e) => !e.disabled)
+				.map((e) => ({ name: e.name, url: e.rpc })),
 	});
 
-	// polkadot-js/apps endpoint config: the `wss://` providers of the first `providers: { .. }`
-	// block after `anchor`, skipping commented-out ones
+	// polkadot-js/apps endpoint config: the `Name: 'wss://..'` providers of the first
+	// `providers: { .. }` block after `anchor`, skipping commented-out ones
 	const polkadotJs = (file, anchor) => ({
 		name: "polkadot-js apps",
 		url: `${POLKADOT_JS_RPC}${file}`,
@@ -68,7 +71,10 @@
 				.slice(open, text.indexOf("}", open))
 				.split("\n")
 				.filter((line) => !line.trim().startsWith("//"))
-				.flatMap((line) => [...line.matchAll(/'(wss:\/\/[^']+)'/g)].map((m) => m[1]));
+				.flatMap((line) => {
+					const m = line.match(/^\s*'?([^':]+?)'?\s*:\s*'(wss:\/\/[^']+)'/);
+					return m ? [{ name: m[1], url: m[2] }] : [];
+				});
 		},
 	});
 
@@ -135,21 +141,32 @@
 
 	// endpoints of `e` (custom, else from the first list that has them, else the fallback),
 	// shuffled to spread visitors across providers, and where they came from
+	// `{ source, endpoints: [{ name, url }] }` from the first of `e.lists` that has the chain,
+	// null if none can be loaded
+	async function listedEndpoints(e) {
+		for (const list of e.lists) {
+			const text = await download(list.url);
+			let endpoints = [];
+			try {
+				endpoints = text ? list.parse(text) : [];
+			} catch (err) {
+				endpoints = [];
+			}
+			if (endpoints.length) {
+				return { source: list.name, endpoints };
+			}
+		}
+		return null;
+	}
+
 	async function endpointsOf(e, custom) {
 		if (custom.length) {
 			return { urls: custom, source: "custom" };
 		}
-		for (const list of e.lists) {
-			const text = await download(list.url);
-			let urls = [];
-			try {
-				urls = text ? list.parse(text) : [];
-			} catch (err) {
-				urls = [];
-			}
-			if (urls.length) {
-				return { urls: shuffled(urls), source: `${list.name}, ${urls.length} endpoints` };
-			}
+		const listed = await listedEndpoints(e);
+		if (listed) {
+			const urls = listed.endpoints.map((x) => x.url);
+			return { urls: shuffled(urls), source: `${listed.source}, ${urls.length} endpoints` };
 		}
 		return { urls: [e.fallback], source: "fallback, lists unavailable" };
 	}
@@ -601,5 +618,5 @@ ${renderParachain(d.parachain, d, eps)}
 	const renderDirections = (status) =>
 		`<div class="directions">${status.directions.map((d) => renderDirection(d, status.endpoints)).join("\n")}</div>`;
 
-	return { ENDPOINTS, connect, disconnect, collect, renderEndpoints, renderDirections };
+	return { ENDPOINTS, listedEndpoints, connect, disconnect, collect, renderEndpoints, renderDirections };
 });

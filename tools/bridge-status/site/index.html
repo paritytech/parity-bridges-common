@@ -45,7 +45,8 @@
 	button { font: inherit; padding: .2rem .8rem; cursor: pointer; }
 	#error { color: var(--bad); }
 	#custom { margin-top: .5rem; }
-	#custom input { font: .85rem ui-monospace, monospace; width: min(40rem, 70vw); }
+	#custom select { font: inherit; max-width: 22rem; }
+	#custom input { font: .85rem ui-monospace, monospace; width: min(32rem, 50vw); }
 </style>
 </head>
 <body>
@@ -72,8 +73,9 @@
 			<p class="dim">By default each chain connects to a random endpoint from the
 			<a href="https://github.com/polkadot-fellows/rpc-endpoints/tree/main/rpc">Fellows lists</a>, or from
 			<a href="https://github.com/polkadot-js/apps/tree/master/packages/apps-config/src/endpoints">polkadot-js apps</a>
-			for chains not listed there. Override any of them here (one or more <code>wss://</code> URLs, comma separated);
-			the page link keeps them, so it can be bookmarked or shared.</p>
+			for chains not listed there. Pick a specific one from the list, or enter your own (one or more
+			<code>wss://</code> URLs, comma separated) and press Connect; the page link keeps them, so it can be
+			bookmarked or shared.</p>
 			<table id="custom-fields"></table>
 			<button type="submit">Connect</button> <a href="./">Reset to defaults</a>
 		</form>
@@ -149,15 +151,32 @@ in parity-bridges-common.</p>
 	// custom endpoints from the page URL: ?polkadot=wss://..&bhk=wss://..
 	const params = new URLSearchParams(location.search);
 	const custom = Object.fromEntries(BridgeStatus.ENDPOINTS.map((e) => [e.param, params.get(e.param) || ""]));
+	const form = $("custom").querySelector("form");
 	$("custom-fields").innerHTML = BridgeStatus.ENDPOINTS.map(
 		(e) => `<tr><th><label for="custom-${e.param}">${e.label}</label></th>
-			<td><input id="custom-${e.param}" name="${e.param}" placeholder="default (from the lists)"></td></tr>`,
+			<td><select id="pick-${e.param}" aria-label="${e.label} endpoint list"><option value="">random from the list (default)</option></select></td>
+			<td><input id="custom-${e.param}" name="${e.param}" placeholder="or your own wss://…"></td></tr>`,
 	).join("");
-	for (const e of BridgeStatus.ENDPOINTS) $(`custom-${e.param}`).value = custom[e.param];
+	for (const e of BridgeStatus.ENDPOINTS) {
+		const input = $(`custom-${e.param}`);
+		const pick = $(`pick-${e.param}`);
+		input.value = custom[e.param];
+		// picking from the list reconnects right away; "random" clears the custom endpoint
+		pick.onchange = () => {
+			input.value = pick.value;
+			form.requestSubmit();
+		};
+		// fill the list (the page's own connect downloads the same files, only once)
+		BridgeStatus.listedEndpoints(e).then((listed) => {
+			if (!listed) return;
+			pick.options[0].text = `random, ${listed.source} (default)`;
+			for (const x of listed.endpoints) pick.add(new Option(`${x.name} · ${x.url.replace(/^wss:\/\//, "")}`, x.url));
+			pick.value = listed.endpoints.some((x) => x.url === input.value) ? input.value : "";
+		});
+	}
 	$("custom").open = Object.values(custom).some(Boolean);
 	// keep the link short: leave empty fields out of it
-	$("custom").querySelector("form").onsubmit = (ev) =>
-		ev.target.querySelectorAll("input").forEach((i) => (i.disabled = !i.value.trim()));
+	form.onsubmit = () => form.querySelectorAll("input").forEach((i) => (i.disabled = !i.value.trim()));
 
 	$("refresh-now").onclick = refresh;
 	setInterval(tick, 250);
