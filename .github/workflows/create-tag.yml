@@ -13,7 +13,6 @@ on:
 
 permissions:
   contents: write
-  id-token: write
   pull-requests: read
 
 jobs:
@@ -92,7 +91,6 @@ jobs:
           git tag -a "$tag_name" -m "Release $tag_name - Runtime: $runtime_version"
           git push origin "$tag_name"
 
-# The tag pushed above (with the GitHub App token) triggers `build-tag.yml` on its own
-# `push: tags: v*` event, which builds and publishes the Docker image. It is not called from
-# here: a called workflow inherits this run's `refs/pull/<n>/merge` ref, which the `tags`
-# environment (deployments restricted to `v*` tags) rejects.
+# Pushing the tag (with the GitHub App token, so it triggers workflows) starts `build-tag.yml`
+# through its `push: tags: v*` trigger; that is the only path that builds and publishes the
+# Docker image.
