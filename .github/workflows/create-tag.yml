@@ -13,7 +13,6 @@ on:
 
 permissions:
   contents: write
-  id-token: write
   pull-requests: read
 
 jobs:
@@ -22,8 +21,6 @@ jobs:
     if: |
       (github.event_name == 'workflow_dispatch') ||
       (github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'release/'))
-    outputs:
-      tag_name: ${{ steps.create-tag.outputs.tag_name }}
     steps:
       - name: Fetch PR details (manual trigger)
         if: github.event_name == 'workflow_dispatch'
@@ -53,7 +50,7 @@ jobs:
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ secrets.GH_APP_ID }}
+          client-id: ${{ secrets.GH_APP_ID }}
           private-key: ${{ secrets.GH_APP_KEY }}
 
       - name: Checkout repository
@@ -64,7 +61,6 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
 
       - name: Extract version and create tag
-        id: create-tag
         run: |
           # Read relayer version from Cargo.toml (already bumped in the merged PR)
           relayer_version=$(grep '^version = ' substrate-relay/Cargo.toml | cut -d'"' -f2)
@@ -81,7 +77,6 @@ jobs:
           echo "Relayer version: $relayer_version"
           echo "Runtime version: $runtime_version"
           echo "Tag name: $tag_name"
-          echo "tag_name=$tag_name" >> $GITHUB_OUTPUT
 
           # Check if tag already exists
           if git rev-parse "$tag_name" >/dev/null 2>&1; then
@@ -94,9 +89,6 @@ jobs:
           git tag -a "$tag_name" -m "Release $tag_name - Runtime: $runtime_version"
           git push origin "$tag_name"
 
-  build:
-    needs: create-tag
-    uses: ./.github/workflows/build-tag.yml
-    with:
-      tag: ${{ needs.create-tag.outputs.tag_name }}
-    secrets: inherit
+# Pushing the tag (with the GitHub App token, so it triggers workflows) starts `build-tag.yml`
+# through its `push: tags: v*` trigger; that is the only path that builds and publishes the
+# Docker image.
