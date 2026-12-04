@@ -1,0 +1,36 @@
+name: Bridge status page
+
+# Publishes the live Polkadot <> Kusama bridge status page (tools/bridge-status/site) to GitHub
+# Pages. The page is static: the browser queries the chains itself and refreshes every 15s, so it
+# only needs re-uploading when the page changes on master.
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "tools/bridge-status/site/**"
+      - ".github/workflows/bridge-status-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: bridge-status-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: tools/bridge-status/site
+      - id: deployment
+        uses: actions/deploy-pages@v4

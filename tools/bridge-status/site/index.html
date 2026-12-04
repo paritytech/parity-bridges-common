@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Polkadot ⇄ Kusama bridge status</title>
+<style>
+	:root { color-scheme: light dark; --ok: #1a7f37; --bad: #cf222e; --dim: #6e7781; --line: #d0d7de55; --polkadot: #e6007a; --kusama: light-dark(#000, #c0c0c0); }
+	body { font: 15px/1.5 system-ui, sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+	h1 { margin-bottom: .2rem; }
+	h2 { margin-top: 2rem; border-bottom: 1px solid var(--line); }
+	h3 { margin: 0 0 .5rem; font-size: 1rem; }
+	.directions { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 1.5rem; }
+	.direction { display: flex; flex-direction: column; gap: 1rem; }
+	.direction h2 { margin-bottom: 0; } .direction > p { margin: 0; }
+	.direction h2.polkadot { border-bottom: 3px solid var(--polkadot); } .direction h2.kusama { border-bottom: 3px solid var(--kusama); }
+	.card { border: 1px solid var(--line); border-radius: 8px; padding: 1rem; overflow-x: auto; }
+	.card.side-polkadot { border-left: 4px solid var(--polkadot); } .card.side-kusama { border-left: 4px solid var(--kusama); }
+	.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.2rem 0 .6rem; }
+	.chip { font-size: .75rem; padding: 0 .5rem; border-radius: 999px; border: 1px solid; }
+	.chip.polkadot { color: var(--polkadot); border-color: var(--polkadot); } .chip.kusama { color: var(--kusama); border-color: var(--kusama); }
+	table { border-collapse: collapse; }
+	th { text-align: left; font-weight: 500; padding: .2rem 1rem .2rem 0; vertical-align: top; white-space: nowrap; }
+	th.help { cursor: help; text-decoration: underline dotted var(--dim); text-underline-offset: 3px; }
+	td { padding: .2rem 1rem .2rem 0; }
+	code { font-size: .8rem; word-break: break-all; }
+	.dim { color: var(--dim); }
+	.badge { font-size: .75rem; font-weight: 600; padding: 0 .4rem; border-radius: 4px; color: #fff; white-space: nowrap; }
+	.badge.ok { background: var(--ok); } .badge.bad { background: var(--bad); }
+	ul.recent { margin: .3rem 0; padding-left: 1.2rem; }
+	summary { cursor: pointer; color: var(--dim); margin-top: .5rem; }
+
+	/* refresh bar */
+	.refresh { position: sticky; top: 0; z-index: 1; background: Canvas; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+	.clock { font: 600 1.6rem/1 ui-monospace, monospace; }
+	.ring { width: 44px; height: 44px; transform: rotate(-90deg); }
+	.ring circle { fill: none; stroke-width: 5; }
+	.ring .track { stroke: var(--line); }
+	.ring .progress { stroke: var(--polkadot); stroke-linecap: round; transition: stroke-dashoffset .25s linear; }
+	.refreshing .ring .progress { animation: spin 1s linear infinite; stroke-dashoffset: 90 !important; transform-origin: center; }
+	@keyframes spin { to { transform: rotate(360deg); } }
+	.next { font-variant-numeric: tabular-nums; }
+	.next b { font-size: 1.3rem; }
+	button { font: inherit; padding: .2rem .8rem; cursor: pointer; }
+	#error { color: var(--bad); }
+</style>
+</head>
+<body>
+<h1>Polkadot ⇄ Kusama bridge status</h1>
+<p class="dim">Live on-chain state of the bridge, queried directly from your browser.</p>
+
+<div class="refresh" id="refresh">
+	<svg class="ring" viewBox="0 0 44 44"><circle class="track" cx="22" cy="22" r="18"/><circle class="progress" id="ring" cx="22" cy="22" r="18"/></svg>
+	<div class="next" id="next">Connecting…</div>
+	<div class="dim">
+		Now <span class="clock" id="clock">--:--:--</span><br>
+		Last update: <span id="updated">never</span>
+	</div>
+	<button id="refresh-now" disabled>Refresh now</button>
+	<span id="error"></span>
+</div>
+
+<div id="status"><p class="dim">Connecting to endpoints…</p></div>
+
+<p class="dim">Source: <a href="https://github.com/paritytech/parity-bridges-common/tree/master/tools/bridge-status">tools/bridge-status</a>
+in parity-bridges-common.</p>
+
+<script src="bridge-status.js"></script>
+<script type="module">
+	// pinned to the versions in package-lock.json
+	import { ApiPromise, WsProvider } from "https://esm.sh/@polkadot/api@16.5.6";
+	import { blake2AsHex } from "https://esm.sh/@polkadot/util-crypto@14.0.3";
+
+	const REFRESH_MS = 15000;
+	const $ = (id) => document.getElementById(id);
+	const ring = $("ring");
+	const RING_LEN = 2 * Math.PI * 18;
+	ring.style.strokeDasharray = RING_LEN;
+
+	let apis = null;
+	let nextAt = null;
+	let refreshing = false;
+
+	const time = (d) => d.toLocaleTimeString("en-GB", { hour12: false });
+
+	// keeps <details> that the user opened open across re-renders
+	function render(status) {
+		const open = [...document.querySelectorAll("#status details")].map((d) => d.open);
+		$("status").innerHTML = BridgeStatus.renderBody(status);
+		document.querySelectorAll("#status details").forEach((d, i) => (d.open = !!open[i]));
+	}
+
+	async function refresh() {
+		if (refreshing || !apis) return;
+		refreshing = true;
+		nextAt = null;
+		$("refresh").classList.add("refreshing");
+		$("refresh-now").disabled = true;
+		$("next").innerHTML = "Refreshing…";
+		const started = performance.now();
+		try {
+			render(await BridgeStatus.collect(apis, { blake2AsHex }));
+			const took = ((performance.now() - started) / 1000).toFixed(1);
+			$("updated").textContent = `${time(new Date())} (took ${took}s)`;
+			$("error").textContent = "";
+		} catch (e) {
+			$("error").textContent = `Refresh failed: ${e.message || e}`;
+		} finally {
+			refreshing = false;
+			nextAt = Date.now() + REFRESH_MS;
+			$("refresh").classList.remove("refreshing");
+			$("refresh-now").disabled = false;
+		}
+	}
+
+	function tick() {
+		$("clock").textContent = time(new Date());
+		if (nextAt === null) return;
+		const left = Math.max(0, nextAt - Date.now());
+		$("next").innerHTML = `Next refresh in <b>${Math.ceil(left / 1000)}s</b>`;
+		ring.style.strokeDashoffset = RING_LEN * (left / REFRESH_MS);
+		if (left === 0) refresh();
+	}
+
+	$("refresh-now").onclick = refresh;
+	setInterval(tick, 250);
+	tick();
+
+	BridgeStatus.connect({ ApiPromise, WsProvider })
+		.then((connected) => {
+			apis = connected;
+			return refresh();
+		})
+		.catch((e) => {
+			$("next").textContent = "Not connected";
+			$("error").textContent = `Failed to connect: ${e.message || e}`;
+		});
+</script>
+</body>
+</html>
