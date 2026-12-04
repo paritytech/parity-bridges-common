@@ -44,6 +44,8 @@
 	.next b { font-size: 1.3rem; }
 	button { font: inherit; padding: .2rem .8rem; cursor: pointer; }
 	#error { color: var(--bad); }
+	#custom { margin-top: .5rem; }
+	#custom input { font: .85rem ui-monospace, monospace; width: min(40rem, 70vw); }
 </style>
 </head>
 <body>
@@ -61,16 +63,33 @@
 	<span id="error"></span>
 </div>
 
-<div id="status"><p class="dim">Connecting to endpoints…</p></div>
+<h2>Endpoints</h2>
+<div class="card">
+	<div id="endpoints"><p class="dim">Connecting to endpoints…</p></div>
+	<details id="custom">
+		<summary>Custom endpoints</summary>
+		<form method="get">
+			<p class="dim">By default each chain connects to a random endpoint from the
+			<a href="https://github.com/polkadot-fellows/rpc-endpoints/tree/main/rpc">Fellows lists</a>, or from
+			<a href="https://github.com/polkadot-js/apps/tree/master/packages/apps-config/src/endpoints">polkadot-js apps</a>
+			for chains not listed there. Override any of them here (one or more <code>wss://</code> URLs, comma separated);
+			the page link keeps them, so it can be bookmarked or shared.</p>
+			<table id="custom-fields"></table>
+			<button type="submit">Connect</button> <a href="./">Reset to defaults</a>
+		</form>
+	</details>
+</div>
+
+<div id="status"></div>
 
 <p class="dim">Source: <a href="https://github.com/paritytech/parity-bridges-common/tree/master/tools/bridge-status">tools/bridge-status</a>
 in parity-bridges-common.</p>
 
 <script src="bridge-status.js"></script>
 <script type="module">
-	// pinned to the versions in package-lock.json
-	import { ApiPromise, WsProvider } from "https://esm.sh/@polkadot/api@16.5.6";
-	import { blake2AsHex } from "https://esm.sh/@polkadot/util-crypto@14.0.3";
+	// pinned to the versions in package-lock.json: @polkadot/api pins its own @polkadot/types and
+	// rpc packages exactly, `deps` pins the util packages it only has version ranges for
+	import { ApiPromise, WsProvider } from "https://esm.sh/@polkadot/api@16.5.6?deps=@polkadot/util@14.0.3,@polkadot/util-crypto@14.0.3";
 
 	const REFRESH_MS = 15000;
 	const $ = (id) => document.getElementById(id);
@@ -78,21 +97,23 @@ in parity-bridges-common.</p>
 	const RING_LEN = 2 * Math.PI * 18;
 	ring.style.strokeDasharray = RING_LEN;
 
-	let apis = null;
+	let conns = {};
 	let nextAt = null;
 	let refreshing = false;
 
 	const time = (d) => d.toLocaleTimeString("en-GB", { hour12: false });
 
-	// keeps <details> that the user opened open across re-renders
+	// re-renders, keeping the "Recently imported headers" the user opened open (by card title)
+	const cardTitle = (details) => details.closest(".card").querySelector("h3").textContent;
 	function render(status) {
-		const open = [...document.querySelectorAll("#status details")].map((d) => d.open);
-		$("status").innerHTML = BridgeStatus.renderBody(status);
-		document.querySelectorAll("#status details").forEach((d, i) => (d.open = !!open[i]));
+		const open = new Set([...document.querySelectorAll("#status details[open]")].map(cardTitle));
+		$("endpoints").innerHTML = BridgeStatus.renderEndpoints(status.endpoints);
+		$("status").innerHTML = BridgeStatus.renderDirections(status);
+		document.querySelectorAll("#status details").forEach((d) => (d.open = open.has(cardTitle(d))));
 	}
 
 	async function refresh() {
-		if (refreshing || !apis) return;
+		if (refreshing) return;
 		refreshing = true;
 		nextAt = null;
 		$("refresh").classList.add("refreshing");
@@ -100,7 +121,9 @@ in parity-bridges-common.</p>
 		$("next").innerHTML = "Refreshing…";
 		const started = performance.now();
 		try {
-			render(await BridgeStatus.collect(apis, { blake2AsHex }));
+			// (re)connects the chains that aren't connected yet, then queries
+			conns = await BridgeStatus.connect({ ApiPromise, WsProvider }, custom, conns);
+			render(await BridgeStatus.collect(conns));
 			const took = ((performance.now() - started) / 1000).toFixed(1);
 			$("updated").textContent = `${time(new Date())} (took ${took}s)`;
 			$("error").textContent = "";
@@ -123,19 +146,25 @@ in parity-bridges-common.</p>
 		if (left === 0) refresh();
 	}
 
+	// custom endpoints from the page URL: ?polkadot=wss://..&bhk=wss://..
+	const params = new URLSearchParams(location.search);
+	const custom = Object.fromEntries(BridgeStatus.ENDPOINTS.map((e) => [e.param, params.get(e.param) || ""]));
+	$("custom-fields").innerHTML = BridgeStatus.ENDPOINTS.map(
+		(e) => `<tr><th><label for="custom-${e.param}">${e.label}</label></th>
+			<td><input id="custom-${e.param}" name="${e.param}" placeholder="default (from the lists)"></td></tr>`,
+	).join("");
+	for (const e of BridgeStatus.ENDPOINTS) $(`custom-${e.param}`).value = custom[e.param];
+	$("custom").open = Object.values(custom).some(Boolean);
+	// keep the link short: leave empty fields out of it
+	$("custom").querySelector("form").onsubmit = (ev) =>
+		ev.target.querySelectorAll("input").forEach((i) => (i.disabled = !i.value.trim()));
+
 	$("refresh-now").onclick = refresh;
 	setInterval(tick, 250);
 	tick();
 
-	BridgeStatus.connect({ ApiPromise, WsProvider })
-		.then((connected) => {
-			apis = connected;
-			return refresh();
-		})
-		.catch((e) => {
-			$("next").textContent = "Not connected";
-			$("error").textContent = `Failed to connect: ${e.message || e}`;
-		});
+	$("next").textContent = "Connecting…";
+	refresh();
 </script>
 </body>
 </html>

@@ -2,19 +2,24 @@
 // Prints the Polkadot <> Kusama bridge status as JSON, using the same code as the page
 // (site/bridge-status.js). Handy for checking the collector without a browser.
 //
-// Usage: npm ci && node cli.js
+// Usage: npm ci && node cli.js [polkadot=wss://..] [bhp=wss://..] [kusama=wss://..] [bhk=wss://..]
+//
+// Endpoints are read from the Fellows / polkadot-js lists unless given as arguments.
 
 const { ApiPromise, WsProvider } = require("@polkadot/api");
-const { blake2AsHex } = require("@polkadot/util-crypto");
 const BridgeStatus = require("./site/bridge-status.js");
 
 async function main() {
-	const apis = await BridgeStatus.connect({ ApiPromise, WsProvider });
+	// `bhk=wss://a,wss://b` -> { bhk: "wss://a,wss://b" }
+	const custom = Object.fromEntries(
+		process.argv.slice(2).map((arg) => [arg.slice(0, arg.indexOf("=")), arg.slice(arg.indexOf("=") + 1)]),
+	);
+	const conns = await BridgeStatus.connect({ ApiPromise, WsProvider }, custom);
 	try {
-		const status = await BridgeStatus.collect(apis, { blake2AsHex });
+		const status = await BridgeStatus.collect(conns);
 		console.log(JSON.stringify(status, null, 2));
 	} finally {
-		await BridgeStatus.disconnect(apis);
+		await BridgeStatus.disconnect(conns);
 	}
 }
 

@@ -5,8 +5,14 @@ message lanes at both BridgeHubs), the same as `node main status kusama-polkadot
 troubleshooting scripts.
 
 - `site/` is a static page: the browser connects to the RPC endpoints itself and refreshes every
-  15 seconds. `@polkadot/api` is loaded from esm.sh, pinned to the versions in `package-lock.json`.
+  15 seconds. `@polkadot/api` is loaded from esm.sh, pinned (with its util dependencies) to the versions in `package-lock.json`.
 - `site/bridge-status.js` holds the queries and rendering, shared by the page and the CLI.
+- RPC endpoints are read when connecting, per chain from the first list that has it:
+  [polkadot-fellows/rpc-endpoints](https://github.com/polkadot-fellows/rpc-endpoints/tree/main/rpc)
+  (`rpc/<chain>.json`), then [polkadot-js apps](https://github.com/polkadot-js/apps/tree/master/packages/apps-config/src/endpoints)
+  (`productionRelay{Polkadot,Kusama}.ts`). One endpoint is picked at random, with failover to the
+  others. Custom endpoints: "Custom endpoints" in the page's Endpoints section (or `?polkadot=wss://..&bhp=..&kusama=..&bhk=..`),
+  or `node cli.js bhk=wss://..`.
 - `cli.js` prints the same status as JSON: `npm ci && node cli.js`.
 
 To preview the page locally, serve `site/` with any static server, e.g.
