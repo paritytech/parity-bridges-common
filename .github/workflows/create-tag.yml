@@ -22,8 +22,6 @@ jobs:
     if: |
       (github.event_name == 'workflow_dispatch') ||
       (github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'release/'))
-    outputs:
-      tag_name: ${{ steps.create-tag.outputs.tag_name }}
     steps:
       - name: Fetch PR details (manual trigger)
         if: github.event_name == 'workflow_dispatch'
@@ -94,9 +92,7 @@ jobs:
           git tag -a "$tag_name" -m "Release $tag_name - Runtime: $runtime_version"
           git push origin "$tag_name"
 
-  build:
-    needs: create-tag
-    uses: ./.github/workflows/build-tag.yml
-    with:
-      tag: ${{ needs.create-tag.outputs.tag_name }}
-    secrets: inherit
+# The tag pushed above (with the GitHub App token) triggers `build-tag.yml` on its own
+# `push: tags: v*` event, which builds and publishes the Docker image. It is not called from
+# here: a called workflow inherits this run's `refs/pull/<n>/merge` ref, which the `tags`
+# environment (deployments restricted to `v*` tags) rejects.
