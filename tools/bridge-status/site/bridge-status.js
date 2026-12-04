@@ -418,10 +418,10 @@ ${s.laneState ? row(`Outbound lane state at ${d.source}`, esc(s.laneState)) : ""
 	function renderDirection(d, eps) {
 		return `<div class="direction">
 <h2 class="${sideOf(d.to)}">${esc(d.from)} → ${esc(d.to)}</h2>
-<p class="dim">Finality and inbound lane state at <b>${esc(d.target)}</b>, outbound lane at <b>${esc(d.source)}</b>.</p>
+<p class="dim">Outbound lane at <b>${esc(d.source)}</b>, inbound lane and finality state at <b>${esc(d.target)}</b>.</p>
+${renderMessages(d.messages, d, eps)}
 ${renderGrandpa(d.grandpa, d, eps)}
 ${renderParachain(d.parachain, d, eps)}
-${renderMessages(d.messages, d, eps)}
 </div>`;
 	}
 
