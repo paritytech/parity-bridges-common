@@ -19,7 +19,7 @@
 //! EXECUTED COMMAND:
 //! /__w/parity-bridges-common/parity-bridges-common/tools/runtime-codegen/target/release/
 //! runtime-codegen --from-wasm-file
-//! ./tools/runtime-codegen/wbuild/bridge-hub-kusama_runtime-v2006000.compact.compressed.wasm
+//! ./tools/runtime-codegen/wbuild/bridge-hub-kusama_runtime-v2007000.compact.compressed.wasm
 
 #[allow(dead_code, missing_docs, unused_imports, non_camel_case_types, unreachable_patterns)]
 #[allow(clippy::all)]
@@ -471,6 +471,8 @@ pub mod api {
 				MessageQueue(runtime_types::pallet_message_queue::pallet::Event),
 			}
 			#[derive(::codec::Decode, ::codec::Encode, Clone, Debug, PartialEq)]
+			pub enum RuntimeFreezeReason {}
+			#[derive(::codec::Decode, ::codec::Encode, Clone, Debug, PartialEq)]
 			pub enum RuntimeHoldReason {
 				#[codec(index = 22)]
 				Session(runtime_types::pallet_session::pallet::HoldReason),
@@ -592,6 +594,19 @@ pub mod api {
 						>,
 					>,
 				}
+				#[derive(::codec::Decode, ::codec::Encode, Clone, Debug, PartialEq)]
+				pub enum InboundHrmpMessageId {
+					#[codec(index = 0)]
+                    Generic(
+                        runtime_types::cumulus_pallet_parachain_system::parachain_inherent::InboundMessageId,
+                    ),
+                    #[codec(index = 1)]
+                    Specific {
+                        sent_at: ::core::primitive::u32,
+                        sender: runtime_types::polkadot_parachain_primitives::primitives::Id,
+                        reverse_idx: ::core::primitive::u32,
+                    },
+                }
 				#[derive(::codec::Decode, ::codec::Encode, Clone, Debug, PartialEq)]
 				pub struct InboundMessageId {
 					pub sent_at: ::core::primitive::u32,
@@ -747,6 +762,8 @@ pub mod api {
 					TooManyActiveOutboundChannels,
 					#[codec(index = 4)]
 					TooBig,
+					#[codec(index = 5)]
+					RetryPage,
 				}
 				#[derive(::codec::Decode, ::codec::Encode, Clone, Debug, PartialEq)]
 				pub enum Event {
@@ -1199,6 +1216,12 @@ pub mod api {
 					},
 					#[codec(index = 5)]
 					force_unreserve {
+						who: ::subxt::utils::MultiAddress<::sp_core::crypto::AccountId32, ()>,
+						amount: ::core::primitive::u128,
+					},
+					#[codec(index = 11)]
+					force_unreserve_named {
+						id: [::core::primitive::u8; 8usize],
 						who: ::subxt::utils::MultiAddress<::sp_core::crypto::AccountId32, ()>,
 						amount: ::core::primitive::u128,
 					},

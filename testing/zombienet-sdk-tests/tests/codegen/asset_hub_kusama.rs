@@ -19,7 +19,7 @@
 //! EXECUTED COMMAND:
 //! /__w/parity-bridges-common/parity-bridges-common/tools/runtime-codegen/target/release/
 //! runtime-codegen --full --from-wasm-file
-//! /tmp/tmp.WW5o7nw22q/asset-hub-kusama_runtime-v2006000.compact.compressed.wasm
+//! /tmp/tmp.HV833eT1aj/asset-hub-kusama_runtime-v2007000.compact.compressed.wasm
 
 #[allow(dead_code, missing_docs, unused_imports, non_camel_case_types, unreachable_patterns)]
 #[allow(clippy::all)]
@@ -608,9 +608,9 @@ pub mod api {
 			.hash();
 		runtime_metadata_hash ==
 			[
-				45u8, 140u8, 239u8, 43u8, 204u8, 6u8, 56u8, 251u8, 111u8, 56u8, 243u8, 251u8, 3u8,
-				65u8, 83u8, 221u8, 18u8, 214u8, 176u8, 168u8, 89u8, 119u8, 133u8, 119u8, 224u8,
-				36u8, 103u8, 125u8, 230u8, 50u8, 67u8, 81u8,
+				28u8, 91u8, 5u8, 59u8, 114u8, 132u8, 52u8, 123u8, 195u8, 116u8, 122u8, 113u8, 73u8,
+				100u8, 214u8, 167u8, 121u8, 246u8, 47u8, 55u8, 107u8, 202u8, 67u8, 196u8, 85u8,
+				84u8, 21u8, 170u8, 116u8, 39u8, 108u8, 69u8,
 			]
 	}
 	pub mod system {
@@ -1533,9 +1533,10 @@ pub mod api {
 						"System",
 						"Events",
 						[
-							18u8, 120u8, 35u8, 54u8, 222u8, 254u8, 230u8, 133u8, 36u8, 33u8, 42u8,
-							29u8, 226u8, 100u8, 19u8, 84u8, 58u8, 223u8, 59u8, 245u8, 166u8, 39u8,
-							30u8, 22u8, 3u8, 48u8, 236u8, 21u8, 30u8, 148u8, 18u8, 157u8,
+							136u8, 135u8, 190u8, 111u8, 225u8, 222u8, 209u8, 136u8, 68u8, 191u8,
+							44u8, 237u8, 114u8, 94u8, 27u8, 9u8, 124u8, 145u8, 14u8, 208u8, 25u8,
+							129u8, 248u8, 11u8, 211u8, 131u8, 51u8, 196u8, 34u8, 114u8, 91u8,
+							117u8,
 						],
 					)
 				}
@@ -2504,9 +2505,10 @@ pub mod api {
 						"ParachainSystem",
 						"LastProcessedHrmpMessage",
 						[
-							170u8, 114u8, 249u8, 92u8, 203u8, 248u8, 248u8, 182u8, 128u8, 220u8,
-							133u8, 0u8, 248u8, 85u8, 110u8, 239u8, 18u8, 212u8, 16u8, 37u8, 178u8,
-							80u8, 36u8, 4u8, 212u8, 164u8, 138u8, 172u8, 29u8, 3u8, 114u8, 248u8,
+							79u8, 102u8, 145u8, 96u8, 177u8, 178u8, 156u8, 254u8, 127u8, 156u8,
+							147u8, 161u8, 105u8, 239u8, 110u8, 164u8, 163u8, 232u8, 66u8, 98u8,
+							127u8, 100u8, 236u8, 157u8, 6u8, 183u8, 103u8, 124u8, 64u8, 213u8,
+							216u8, 59u8,
 						],
 					)
 				}
@@ -2855,7 +2857,7 @@ pub mod api {
 				pub mod input {
 					use super::runtime_types;
 				}
-				pub type Output = runtime_types::cumulus_pallet_parachain_system::parachain_inherent::InboundMessageId;
+				pub type Output = runtime_types::cumulus_pallet_parachain_system::parachain_inherent::InboundHrmpMessageId;
 			}
 			pub mod hrmp_outbound_messages {
 				use super::{root_mod, runtime_types};
@@ -4252,10 +4254,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								67u8, 98u8, 204u8, 128u8, 232u8, 42u8, 194u8, 152u8, 190u8, 86u8,
-								141u8, 78u8, 186u8, 80u8, 135u8, 141u8, 52u8, 61u8, 85u8, 0u8,
-								205u8, 166u8, 238u8, 168u8, 213u8, 150u8, 141u8, 50u8, 210u8,
-								168u8, 222u8, 59u8,
+								26u8, 242u8, 213u8, 7u8, 46u8, 28u8, 164u8, 30u8, 59u8, 172u8,
+								168u8, 216u8, 153u8, 148u8, 253u8, 106u8, 79u8, 124u8, 73u8, 196u8,
+								227u8, 41u8, 219u8, 70u8, 230u8, 224u8, 177u8, 165u8, 2u8, 180u8,
+								236u8, 70u8,
 							],
 						)
 					}
@@ -4295,10 +4297,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								136u8, 30u8, 59u8, 70u8, 48u8, 215u8, 90u8, 61u8, 133u8, 13u8,
-								138u8, 117u8, 12u8, 191u8, 76u8, 186u8, 54u8, 69u8, 169u8, 187u8,
-								134u8, 208u8, 58u8, 3u8, 193u8, 135u8, 59u8, 52u8, 174u8, 102u8,
-								114u8, 11u8,
+								58u8, 218u8, 32u8, 98u8, 252u8, 80u8, 226u8, 164u8, 129u8, 224u8,
+								1u8, 249u8, 20u8, 146u8, 158u8, 233u8, 24u8, 1u8, 63u8, 154u8,
+								95u8, 131u8, 231u8, 249u8, 204u8, 103u8, 95u8, 244u8, 86u8, 234u8,
+								116u8, 152u8,
 							],
 						)
 					}
@@ -4335,10 +4337,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								114u8, 81u8, 222u8, 222u8, 89u8, 255u8, 134u8, 154u8, 64u8, 92u8,
-								191u8, 172u8, 71u8, 193u8, 15u8, 220u8, 24u8, 223u8, 107u8, 124u8,
-								137u8, 83u8, 28u8, 234u8, 166u8, 104u8, 221u8, 173u8, 99u8, 198u8,
-								170u8, 85u8,
+								238u8, 114u8, 246u8, 217u8, 76u8, 203u8, 245u8, 72u8, 194u8, 164u8,
+								65u8, 195u8, 247u8, 217u8, 27u8, 96u8, 43u8, 217u8, 37u8, 92u8,
+								253u8, 128u8, 208u8, 145u8, 68u8, 90u8, 69u8, 112u8, 166u8, 63u8,
+								249u8, 0u8,
 							],
 						)
 					}
@@ -4361,10 +4363,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								17u8, 85u8, 52u8, 39u8, 163u8, 18u8, 35u8, 170u8, 230u8, 116u8,
-								174u8, 10u8, 201u8, 55u8, 14u8, 140u8, 22u8, 230u8, 33u8, 91u8,
-								197u8, 64u8, 44u8, 96u8, 84u8, 80u8, 146u8, 88u8, 62u8, 108u8,
-								86u8, 243u8,
+								63u8, 43u8, 26u8, 199u8, 205u8, 239u8, 193u8, 142u8, 161u8, 228u8,
+								41u8, 26u8, 60u8, 138u8, 47u8, 115u8, 248u8, 152u8, 249u8, 155u8,
+								185u8, 70u8, 255u8, 30u8, 18u8, 146u8, 194u8, 57u8, 118u8, 236u8,
+								46u8, 35u8,
 							],
 						)
 					}
@@ -5118,6 +5120,33 @@ pub mod api {
 			)]
 			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
 			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct ForceUnreserveNamed {
+				pub id: force_unreserve_named::Id,
+				pub who: force_unreserve_named::Who,
+				pub amount: force_unreserve_named::Amount,
+			}
+			pub mod force_unreserve_named {
+				use super::runtime_types;
+				pub type Id = [::core::primitive::u8; 8usize];
+				pub type Who = ::subxt::utils::MultiAddress<::subxt::utils::AccountId32, ()>;
+				pub type Amount = ::core::primitive::u128;
+			}
+			impl ForceUnreserveNamed {
+				const PALLET_NAME: &'static str = "Balances";
+				const CALL_NAME: &'static str = "force_unreserve_named";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for ForceUnreserveNamed {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
 			pub struct UpgradeAccounts {
 				pub who: upgrade_accounts::Who,
 			}
@@ -5298,6 +5327,24 @@ pub mod api {
 								223u8, 140u8, 120u8, 153u8, 35u8, 165u8, 187u8, 38u8, 157u8, 200u8,
 								123u8, 199u8, 198u8, 168u8, 208u8, 159u8, 39u8, 134u8, 92u8, 103u8,
 								84u8, 171u8,
+							],
+						)
+					}
+					pub fn force_unreserve_named(
+						&self,
+						id: super::force_unreserve_named::Id,
+						who: super::force_unreserve_named::Who,
+						amount: super::force_unreserve_named::Amount,
+					) -> ::subxt::transactions::StaticPayload<super::ForceUnreserveNamed> {
+						::subxt::transactions::StaticPayload::new_static(
+							"Balances",
+							"force_unreserve_named",
+							super::ForceUnreserveNamed { id, who, amount },
+							[
+								93u8, 166u8, 248u8, 101u8, 83u8, 1u8, 145u8, 9u8, 68u8, 190u8,
+								150u8, 57u8, 53u8, 41u8, 247u8, 63u8, 253u8, 252u8, 62u8, 211u8,
+								142u8, 191u8, 247u8, 203u8, 114u8, 254u8, 177u8, 79u8, 11u8, 46u8,
+								4u8, 137u8,
 							],
 						)
 					}
@@ -6369,20 +6416,6 @@ pub mod api {
 					::subxt::constants::StaticAddress::new_static(
 						"Balances",
 						"MaxReserves",
-						[
-							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
-							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
-							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
-							145u8,
-						],
-					)
-				}
-				pub fn max_freezes(
-					&self,
-				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
-					::subxt::constants::StaticAddress::new_static(
-						"Balances",
-						"MaxFreezes",
 						[
 							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
 							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
@@ -12127,10 +12160,10 @@ pub mod api {
 							"batch",
 							super::Batch { calls },
 							[
-								171u8, 223u8, 243u8, 159u8, 160u8, 154u8, 238u8, 47u8, 40u8, 167u8,
-								58u8, 214u8, 205u8, 130u8, 107u8, 242u8, 91u8, 43u8, 198u8, 81u8,
-								93u8, 45u8, 239u8, 32u8, 173u8, 198u8, 106u8, 84u8, 76u8, 174u8,
-								86u8, 26u8,
+								75u8, 197u8, 30u8, 235u8, 70u8, 164u8, 2u8, 29u8, 37u8, 83u8,
+								210u8, 226u8, 240u8, 214u8, 64u8, 188u8, 20u8, 211u8, 29u8, 19u8,
+								92u8, 76u8, 172u8, 162u8, 84u8, 169u8, 92u8, 44u8, 85u8, 65u8,
+								201u8, 243u8,
 							],
 						)
 					}
@@ -12147,10 +12180,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								112u8, 175u8, 88u8, 178u8, 173u8, 156u8, 59u8, 46u8, 61u8, 136u8,
-								207u8, 210u8, 67u8, 178u8, 23u8, 80u8, 74u8, 55u8, 118u8, 176u8,
-								248u8, 171u8, 230u8, 71u8, 88u8, 41u8, 44u8, 100u8, 227u8, 102u8,
-								168u8, 59u8,
+								100u8, 19u8, 189u8, 65u8, 199u8, 93u8, 248u8, 101u8, 66u8, 67u8,
+								89u8, 139u8, 115u8, 237u8, 89u8, 71u8, 67u8, 40u8, 3u8, 134u8,
+								221u8, 91u8, 60u8, 169u8, 18u8, 178u8, 40u8, 206u8, 162u8, 154u8,
+								26u8, 79u8,
 							],
 						)
 					}
@@ -12163,10 +12196,10 @@ pub mod api {
 							"batch_all",
 							super::BatchAll { calls },
 							[
-								184u8, 156u8, 10u8, 252u8, 125u8, 105u8, 40u8, 190u8, 105u8, 248u8,
-								22u8, 248u8, 126u8, 84u8, 194u8, 132u8, 33u8, 66u8, 22u8, 2u8,
-								128u8, 193u8, 210u8, 71u8, 135u8, 52u8, 0u8, 254u8, 163u8, 41u8,
-								213u8, 250u8,
+								156u8, 57u8, 226u8, 198u8, 122u8, 113u8, 47u8, 240u8, 158u8, 186u8,
+								239u8, 99u8, 104u8, 30u8, 62u8, 226u8, 7u8, 96u8, 122u8, 240u8,
+								108u8, 223u8, 148u8, 214u8, 55u8, 16u8, 12u8, 194u8, 80u8, 14u8,
+								22u8, 227u8,
 							],
 						)
 					}
@@ -12183,10 +12216,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								96u8, 0u8, 13u8, 83u8, 239u8, 78u8, 199u8, 215u8, 26u8, 126u8,
-								126u8, 103u8, 74u8, 202u8, 87u8, 201u8, 157u8, 198u8, 89u8, 182u8,
-								9u8, 77u8, 188u8, 229u8, 152u8, 199u8, 13u8, 162u8, 90u8, 179u8,
-								128u8, 161u8,
+								51u8, 193u8, 93u8, 194u8, 162u8, 172u8, 222u8, 66u8, 185u8, 4u8,
+								30u8, 41u8, 177u8, 52u8, 245u8, 136u8, 70u8, 208u8, 29u8, 204u8,
+								139u8, 229u8, 253u8, 126u8, 121u8, 239u8, 69u8, 110u8, 95u8, 100u8,
+								249u8, 98u8,
 							],
 						)
 					}
@@ -12199,10 +12232,10 @@ pub mod api {
 							"force_batch",
 							super::ForceBatch { calls },
 							[
-								121u8, 32u8, 6u8, 67u8, 109u8, 3u8, 229u8, 99u8, 53u8, 31u8, 224u8,
-								29u8, 121u8, 164u8, 211u8, 181u8, 33u8, 137u8, 141u8, 180u8, 227u8,
-								74u8, 186u8, 156u8, 107u8, 87u8, 214u8, 71u8, 31u8, 187u8, 185u8,
-								229u8,
+								227u8, 160u8, 245u8, 80u8, 162u8, 165u8, 145u8, 253u8, 194u8, 62u8,
+								38u8, 79u8, 252u8, 213u8, 54u8, 194u8, 86u8, 236u8, 71u8, 217u8,
+								215u8, 25u8, 187u8, 117u8, 79u8, 105u8, 211u8, 186u8, 135u8, 182u8,
+								72u8, 251u8,
 							],
 						)
 					}
@@ -12219,10 +12252,10 @@ pub mod api {
 								weight,
 							},
 							[
-								197u8, 12u8, 127u8, 162u8, 154u8, 245u8, 180u8, 98u8, 126u8, 15u8,
-								159u8, 112u8, 191u8, 154u8, 124u8, 214u8, 35u8, 191u8, 46u8, 50u8,
-								210u8, 224u8, 36u8, 51u8, 171u8, 13u8, 216u8, 67u8, 27u8, 18u8,
-								5u8, 149u8,
+								192u8, 89u8, 118u8, 135u8, 239u8, 99u8, 188u8, 144u8, 21u8, 209u8,
+								163u8, 203u8, 102u8, 150u8, 27u8, 17u8, 255u8, 0u8, 86u8, 112u8,
+								120u8, 221u8, 12u8, 210u8, 181u8, 132u8, 105u8, 221u8, 190u8, 99u8,
+								254u8, 9u8,
 							],
 						)
 					}
@@ -12239,10 +12272,10 @@ pub mod api {
 								fallback: ::subxt::alloc::boxed::Box::new(fallback),
 							},
 							[
-								253u8, 186u8, 83u8, 245u8, 53u8, 9u8, 225u8, 252u8, 175u8, 45u8,
-								187u8, 96u8, 50u8, 127u8, 46u8, 10u8, 189u8, 156u8, 2u8, 192u8,
-								35u8, 34u8, 10u8, 124u8, 132u8, 29u8, 247u8, 122u8, 217u8, 226u8,
-								139u8, 109u8,
+								87u8, 167u8, 43u8, 154u8, 93u8, 139u8, 233u8, 199u8, 163u8, 45u8,
+								7u8, 6u8, 161u8, 5u8, 87u8, 84u8, 4u8, 13u8, 189u8, 126u8, 121u8,
+								113u8, 62u8, 242u8, 15u8, 10u8, 110u8, 42u8, 133u8, 69u8, 75u8,
+								3u8,
 							],
 						)
 					}
@@ -12259,10 +12292,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								202u8, 202u8, 217u8, 2u8, 216u8, 94u8, 76u8, 187u8, 180u8, 3u8,
-								171u8, 213u8, 244u8, 216u8, 158u8, 132u8, 211u8, 28u8, 43u8, 124u8,
-								199u8, 14u8, 244u8, 32u8, 135u8, 146u8, 5u8, 86u8, 67u8, 73u8,
-								169u8, 246u8,
+								88u8, 194u8, 116u8, 248u8, 104u8, 2u8, 54u8, 63u8, 204u8, 15u8,
+								42u8, 0u8, 247u8, 159u8, 224u8, 98u8, 139u8, 52u8, 102u8, 47u8,
+								143u8, 60u8, 81u8, 28u8, 4u8, 168u8, 75u8, 241u8, 148u8, 190u8,
+								103u8, 128u8,
 							],
 						)
 					}
@@ -12627,10 +12660,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								75u8, 114u8, 236u8, 181u8, 250u8, 147u8, 102u8, 199u8, 71u8, 15u8,
-								103u8, 98u8, 26u8, 194u8, 3u8, 219u8, 190u8, 44u8, 161u8, 242u8,
-								104u8, 7u8, 198u8, 68u8, 153u8, 44u8, 181u8, 27u8, 93u8, 50u8,
-								186u8, 161u8,
+								133u8, 52u8, 192u8, 120u8, 109u8, 45u8, 221u8, 29u8, 134u8, 168u8,
+								131u8, 240u8, 60u8, 174u8, 184u8, 228u8, 242u8, 76u8, 94u8, 49u8,
+								3u8, 117u8, 171u8, 222u8, 6u8, 53u8, 203u8, 156u8, 101u8, 162u8,
+								196u8, 41u8,
 							],
 						)
 					}
@@ -12653,10 +12686,10 @@ pub mod api {
 								max_weight,
 							},
 							[
-								37u8, 222u8, 15u8, 69u8, 115u8, 6u8, 205u8, 4u8, 77u8, 157u8, 83u8,
-								123u8, 242u8, 135u8, 187u8, 100u8, 81u8, 224u8, 31u8, 98u8, 88u8,
-								88u8, 121u8, 18u8, 26u8, 137u8, 189u8, 22u8, 68u8, 172u8, 168u8,
-								9u8,
+								169u8, 235u8, 159u8, 63u8, 163u8, 4u8, 14u8, 242u8, 35u8, 201u8,
+								160u8, 8u8, 138u8, 245u8, 128u8, 74u8, 43u8, 81u8, 14u8, 232u8,
+								214u8, 102u8, 139u8, 187u8, 127u8, 156u8, 232u8, 125u8, 90u8,
+								251u8, 243u8, 151u8,
 							],
 						)
 					}
@@ -13273,10 +13306,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								173u8, 4u8, 153u8, 247u8, 68u8, 63u8, 188u8, 84u8, 135u8, 211u8,
-								122u8, 221u8, 5u8, 144u8, 92u8, 71u8, 254u8, 65u8, 134u8, 47u8,
-								20u8, 115u8, 17u8, 144u8, 182u8, 139u8, 118u8, 102u8, 94u8, 39u8,
-								61u8, 250u8,
+								199u8, 36u8, 158u8, 144u8, 231u8, 4u8, 54u8, 152u8, 147u8, 243u8,
+								211u8, 99u8, 26u8, 122u8, 223u8, 117u8, 216u8, 35u8, 4u8, 34u8,
+								28u8, 189u8, 94u8, 215u8, 116u8, 209u8, 49u8, 184u8, 10u8, 234u8,
+								88u8, 35u8,
 							],
 						)
 					}
@@ -13437,10 +13470,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								148u8, 202u8, 161u8, 186u8, 192u8, 118u8, 119u8, 159u8, 120u8,
-								28u8, 210u8, 1u8, 25u8, 74u8, 161u8, 158u8, 73u8, 29u8, 6u8, 49u8,
-								108u8, 183u8, 211u8, 122u8, 31u8, 26u8, 137u8, 32u8, 164u8, 35u8,
-								194u8, 6u8,
+								243u8, 103u8, 137u8, 30u8, 56u8, 195u8, 176u8, 233u8, 6u8, 253u8,
+								185u8, 111u8, 10u8, 173u8, 118u8, 226u8, 174u8, 227u8, 119u8, 16u8,
+								189u8, 32u8, 194u8, 238u8, 186u8, 5u8, 248u8, 10u8, 172u8, 110u8,
+								23u8, 76u8,
 							],
 						)
 					}
@@ -13938,10 +13971,10 @@ pub mod api {
 								proof,
 							},
 							[
-								251u8, 101u8, 73u8, 213u8, 141u8, 14u8, 243u8, 60u8, 252u8, 191u8,
-								49u8, 47u8, 228u8, 119u8, 252u8, 17u8, 76u8, 132u8, 124u8, 109u8,
-								230u8, 131u8, 165u8, 164u8, 84u8, 110u8, 71u8, 252u8, 90u8, 120u8,
-								24u8, 41u8,
+								15u8, 63u8, 37u8, 56u8, 5u8, 192u8, 37u8, 85u8, 104u8, 247u8, 19u8,
+								238u8, 81u8, 141u8, 208u8, 153u8, 161u8, 3u8, 180u8, 131u8, 205u8,
+								90u8, 125u8, 78u8, 27u8, 255u8, 222u8, 141u8, 143u8, 95u8, 191u8,
+								237u8,
 							],
 						)
 					}
@@ -13978,10 +14011,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								222u8, 103u8, 212u8, 116u8, 96u8, 18u8, 4u8, 122u8, 93u8, 107u8,
-								141u8, 205u8, 204u8, 185u8, 211u8, 203u8, 174u8, 50u8, 236u8,
-								142u8, 116u8, 21u8, 41u8, 214u8, 191u8, 143u8, 213u8, 237u8, 108u8,
-								61u8, 40u8, 177u8,
+								71u8, 242u8, 206u8, 244u8, 185u8, 177u8, 251u8, 159u8, 53u8, 149u8,
+								251u8, 78u8, 115u8, 198u8, 24u8, 42u8, 219u8, 169u8, 51u8, 161u8,
+								178u8, 54u8, 78u8, 22u8, 53u8, 221u8, 133u8, 105u8, 125u8, 79u8,
+								193u8, 79u8,
 							],
 						)
 					}
@@ -29632,10 +29665,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								124u8, 198u8, 22u8, 195u8, 168u8, 111u8, 103u8, 220u8, 127u8,
-								221u8, 175u8, 67u8, 238u8, 53u8, 9u8, 12u8, 96u8, 231u8, 170u8,
-								13u8, 196u8, 36u8, 76u8, 213u8, 148u8, 69u8, 97u8, 164u8, 167u8,
-								169u8, 44u8, 71u8,
+								216u8, 85u8, 187u8, 61u8, 239u8, 148u8, 84u8, 218u8, 81u8, 61u8,
+								213u8, 21u8, 52u8, 94u8, 149u8, 100u8, 168u8, 239u8, 94u8, 31u8,
+								171u8, 249u8, 110u8, 14u8, 38u8, 238u8, 99u8, 177u8, 191u8, 119u8,
+								252u8, 206u8,
 							],
 						)
 					}
@@ -32325,6 +32358,7 @@ pub mod api {
 				pub transaction_encoded: eth_call::TransactionEncoded,
 				pub effective_gas_price: eth_call::EffectiveGasPrice,
 				pub encoded_len: eth_call::EncodedLen,
+				pub authorization_list: eth_call::AuthorizationList,
 			}
 			pub mod eth_call {
 				use super::runtime_types;
@@ -32336,6 +32370,9 @@ pub mod api {
 				pub type TransactionEncoded = ::subxt::alloc::vec::Vec<::core::primitive::u8>;
 				pub type EffectiveGasPrice = runtime_types::primitive_types::U256;
 				pub type EncodedLen = ::core::primitive::u32;
+				pub type AuthorizationList = ::subxt::alloc::vec::Vec<
+					runtime_types::pallet_revive::evm::api::transaction::AuthorizationListEntry,
+				>;
 			}
 			impl EthCall {
 				const PALLET_NAME: &'static str = "Revive";
@@ -32662,6 +32699,7 @@ pub mod api {
 						transaction_encoded: super::eth_call::TransactionEncoded,
 						effective_gas_price: super::eth_call::EffectiveGasPrice,
 						encoded_len: super::eth_call::EncodedLen,
+						authorization_list: super::eth_call::AuthorizationList,
 					) -> ::subxt::transactions::StaticPayload<super::EthCall> {
 						::subxt::transactions::StaticPayload::new_static(
 							"Revive",
@@ -32675,12 +32713,13 @@ pub mod api {
 								transaction_encoded,
 								effective_gas_price,
 								encoded_len,
+								authorization_list,
 							},
 							[
-								97u8, 28u8, 122u8, 24u8, 13u8, 232u8, 162u8, 111u8, 248u8, 56u8,
-								22u8, 226u8, 81u8, 141u8, 101u8, 71u8, 200u8, 149u8, 254u8, 189u8,
-								106u8, 122u8, 171u8, 223u8, 72u8, 16u8, 254u8, 92u8, 139u8, 188u8,
-								227u8, 76u8,
+								60u8, 16u8, 246u8, 203u8, 202u8, 97u8, 19u8, 185u8, 130u8, 232u8,
+								57u8, 19u8, 105u8, 65u8, 183u8, 28u8, 219u8, 152u8, 32u8, 149u8,
+								116u8, 19u8, 143u8, 180u8, 26u8, 67u8, 179u8, 176u8, 243u8, 128u8,
+								175u8, 17u8,
 							],
 						)
 					}
@@ -32697,10 +32736,10 @@ pub mod api {
 								transaction_encoded,
 							},
 							[
-								110u8, 29u8, 233u8, 244u8, 105u8, 183u8, 61u8, 234u8, 10u8, 78u8,
-								104u8, 16u8, 132u8, 155u8, 93u8, 91u8, 239u8, 147u8, 114u8, 55u8,
-								75u8, 162u8, 19u8, 14u8, 92u8, 106u8, 6u8, 76u8, 125u8, 33u8,
-								132u8, 166u8,
+								172u8, 201u8, 133u8, 102u8, 123u8, 202u8, 111u8, 92u8, 83u8, 146u8,
+								131u8, 193u8, 65u8, 249u8, 184u8, 52u8, 23u8, 131u8, 252u8, 5u8,
+								198u8, 219u8, 223u8, 94u8, 253u8, 80u8, 14u8, 140u8, 220u8, 204u8,
+								42u8, 213u8,
 							],
 						)
 					}
@@ -32812,10 +32851,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								124u8, 158u8, 38u8, 118u8, 252u8, 180u8, 2u8, 17u8, 206u8, 204u8,
-								139u8, 98u8, 197u8, 165u8, 81u8, 176u8, 229u8, 236u8, 157u8, 228u8,
-								223u8, 199u8, 37u8, 234u8, 138u8, 8u8, 168u8, 106u8, 125u8, 7u8,
-								241u8, 166u8,
+								238u8, 35u8, 55u8, 114u8, 248u8, 13u8, 154u8, 134u8, 11u8, 29u8,
+								253u8, 244u8, 184u8, 78u8, 40u8, 13u8, 205u8, 77u8, 95u8, 20u8,
+								102u8, 136u8, 70u8, 107u8, 169u8, 153u8, 173u8, 87u8, 9u8, 240u8,
+								163u8, 93u8,
 							],
 						)
 					}
@@ -32950,10 +32989,10 @@ pub mod api {
 						"Revive",
 						"AccountInfoOf",
 						[
-							109u8, 30u8, 33u8, 12u8, 186u8, 46u8, 154u8, 230u8, 151u8, 190u8,
-							117u8, 137u8, 228u8, 118u8, 79u8, 120u8, 187u8, 96u8, 188u8, 185u8,
-							207u8, 59u8, 117u8, 171u8, 32u8, 48u8, 7u8, 225u8, 86u8, 21u8, 239u8,
-							59u8,
+							123u8, 148u8, 217u8, 213u8, 222u8, 43u8, 19u8, 238u8, 249u8, 37u8,
+							107u8, 135u8, 23u8, 151u8, 166u8, 171u8, 229u8, 186u8, 39u8, 247u8,
+							160u8, 139u8, 91u8, 96u8, 241u8, 157u8, 250u8, 74u8, 134u8, 57u8, 83u8,
+							202u8,
 						],
 					)
 				}
@@ -33097,6 +33136,24 @@ pub mod api {
 						],
 					)
 				}
+				pub fn synthetic_receipt_info(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(),
+					synthetic_receipt_info::Output,
+					::subxt::utils::Yes,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Revive",
+						"SyntheticReceiptInfo",
+						[
+							164u8, 56u8, 217u8, 190u8, 221u8, 199u8, 140u8, 164u8, 219u8, 190u8,
+							6u8, 173u8, 202u8, 251u8, 90u8, 250u8, 123u8, 222u8, 207u8, 116u8,
+							239u8, 158u8, 20u8, 142u8, 165u8, 115u8, 237u8, 79u8, 216u8, 160u8,
+							66u8, 217u8,
+						],
+					)
+				}
 				pub fn receipt_logs_committed(
 					&self,
 				) -> ::subxt::storage::StaticAddress<
@@ -33147,6 +33204,42 @@ pub mod api {
 							166u8, 113u8, 73u8, 171u8, 38u8, 107u8, 112u8, 101u8, 244u8, 186u8,
 							102u8, 58u8, 85u8, 91u8, 213u8, 17u8, 231u8, 18u8, 242u8, 240u8, 94u8,
 							80u8,
+						],
+					)
+				}
+				pub fn outside_frame_logs(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(),
+					outside_frame_logs::Output,
+					::subxt::utils::Yes,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Revive",
+						"OutsideFrameLogs",
+						[
+							167u8, 241u8, 214u8, 249u8, 116u8, 191u8, 76u8, 182u8, 8u8, 162u8,
+							47u8, 150u8, 141u8, 166u8, 1u8, 58u8, 49u8, 221u8, 137u8, 118u8, 75u8,
+							189u8, 135u8, 152u8, 107u8, 179u8, 236u8, 111u8, 156u8, 52u8, 89u8,
+							170u8,
+						],
+					)
+				}
+				pub fn outside_frame_logs_bytes(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(),
+					outside_frame_logs_bytes::Output,
+					::subxt::utils::Yes,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Revive",
+						"OutsideFrameLogsBytes",
+						[
+							52u8, 143u8, 111u8, 205u8, 195u8, 57u8, 38u8, 103u8, 178u8, 162u8,
+							55u8, 179u8, 199u8, 38u8, 168u8, 145u8, 208u8, 13u8, 255u8, 62u8,
+							122u8, 70u8, 9u8, 99u8, 220u8, 79u8, 106u8, 177u8, 131u8, 199u8, 129u8,
+							248u8,
 						],
 					)
 				}
@@ -33258,6 +33351,14 @@ pub mod api {
 					runtime_types::pallet_revive::evm::block_hash::ReceiptGasInfo,
 				>;
 			}
+			pub mod synthetic_receipt_info {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output =
+					runtime_types::pallet_revive::evm::block_hash::SyntheticTransactionInfo;
+			}
 			pub mod receipt_logs_committed {
 				use super::{root_mod, runtime_types};
 				pub mod input {
@@ -33282,6 +33383,22 @@ pub mod api {
 					::subxt::alloc::vec::Vec<::core::primitive::u8>,
 					::subxt::alloc::vec::Vec<::core::primitive::u8>,
 				)>;
+			}
+			pub mod outside_frame_logs {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = ::subxt::alloc::vec::Vec<
+					runtime_types::pallet_revive::evm::block_hash::OutsideFrameLog,
+				>;
+			}
+			pub mod outside_frame_logs_bytes {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = ::core::primitive::u32;
 			}
 			pub mod debug_settings_of {
 				use super::{root_mod, runtime_types};
@@ -33438,6 +33555,20 @@ pub mod api {
 					::subxt::constants::StaticAddress::new_static(
 						"Revive",
 						"GasScale",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+				pub fn max_outside_frame_logs(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"Revive",
+						"MaxOutsideFrameLogs",
 						[
 							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
 							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
@@ -40675,6 +40806,35 @@ pub mod api {
 					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
 				}
 			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct ServicePointsCredited {
+				pub service: service_points_credited::Service,
+				pub era: service_points_credited::Era,
+				pub credited: service_points_credited::Credited,
+				pub dropped: service_points_credited::Dropped,
+			}
+			pub mod service_points_credited {
+				use super::runtime_types;
+				pub type Service = runtime_types::sp_staking::ServiceKind;
+				pub type Era = ::core::primitive::u32;
+				pub type Credited = ::core::primitive::u32;
+				pub type Dropped = ::core::primitive::u32;
+			}
+			impl ServicePointsCredited {
+				const PALLET_NAME: &'static str = "Staking";
+				const EVENT_NAME: &'static str = "ServicePointsCredited";
+			}
+			impl ::subxt::events::DecodeAsEvent for ServicePointsCredited {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
 		}
 		pub mod storage {
 			use super::{root_mod, runtime_types};
@@ -41333,6 +41493,26 @@ pub mod api {
 						],
 					)
 				}
+				pub fn eras_reward_points_by_service(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(
+						eras_reward_points_by_service::input::Param0,
+						eras_reward_points_by_service::input::Param1,
+					),
+					eras_reward_points_by_service::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Staking",
+						"ErasRewardPointsByService",
+						[
+							156u8, 196u8, 47u8, 154u8, 241u8, 158u8, 66u8, 5u8, 22u8, 89u8, 164u8,
+							38u8, 94u8, 114u8, 244u8, 210u8, 251u8, 96u8, 224u8, 130u8, 54u8,
+							163u8, 185u8, 49u8, 238u8, 51u8, 4u8, 135u8, 80u8, 38u8, 219u8, 3u8,
+						],
+					)
+				}
 				pub fn eras_total_stake(
 					&self,
 				) -> ::subxt::storage::StaticAddress<
@@ -41587,6 +41767,24 @@ pub mod api {
 						],
 					)
 				}
+				pub fn next_era_validators(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(),
+					next_era_validators::Output,
+					::subxt::utils::Yes,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Staking",
+						"NextEraValidators",
+						[
+							88u8, 194u8, 98u8, 42u8, 20u8, 212u8, 125u8, 182u8, 144u8, 206u8, 37u8,
+							206u8, 86u8, 246u8, 82u8, 248u8, 95u8, 113u8, 173u8, 114u8, 150u8,
+							234u8, 171u8, 63u8, 237u8, 219u8, 203u8, 137u8, 195u8, 89u8, 254u8,
+							211u8,
+						],
+					)
+				}
 				pub fn era_pruning_state(
 					&self,
 				) -> ::subxt::storage::StaticAddress<
@@ -41616,9 +41814,9 @@ pub mod api {
 						"Staking",
 						"ChillInactiveThreshold",
 						[
-							14u8, 216u8, 132u8, 249u8, 198u8, 103u8, 80u8, 93u8, 63u8, 58u8, 180u8,
-							163u8, 208u8, 31u8, 62u8, 24u8, 134u8, 54u8, 79u8, 142u8, 206u8, 92u8,
-							51u8, 128u8, 167u8, 37u8, 100u8, 48u8, 36u8, 248u8, 122u8, 120u8,
+							34u8, 106u8, 222u8, 150u8, 253u8, 101u8, 28u8, 189u8, 162u8, 48u8,
+							155u8, 8u8, 93u8, 165u8, 68u8, 140u8, 63u8, 76u8, 98u8, 148u8, 106u8,
+							56u8, 248u8, 60u8, 11u8, 196u8, 85u8, 248u8, 50u8, 57u8, 109u8, 136u8,
 						],
 					)
 				}
@@ -41923,6 +42121,15 @@ pub mod api {
 				}
 				pub type Output = runtime_types::pallet_staking_async::EraRewardPoints;
 			}
+			pub mod eras_reward_points_by_service {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::core::primitive::u32;
+					pub type Param1 = runtime_types::sp_staking::ServiceKind;
+				}
+				pub type Output = runtime_types::pallet_staking_async::EraRewardPoints;
+			}
 			pub mod eras_total_stake {
 				use super::{root_mod, runtime_types};
 				pub mod input {
@@ -42059,6 +42266,18 @@ pub mod api {
 					runtime_types::bounded_collections::bounded_btree_set::BoundedBTreeSet<
 						::subxt::utils::AccountId32,
 					>;
+			}
+			pub mod next_era_validators {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = (
+					::core::primitive::u32,
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::subxt::utils::AccountId32,
+					>,
+				);
 			}
 			pub mod era_pruning_state {
 				use super::{root_mod, runtime_types};
@@ -43813,6 +44032,29 @@ pub mod api {
 			)]
 			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
 			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct SlashSubmissionDeposit {
+				pub index: slash_submission_deposit::Index,
+			}
+			pub mod slash_submission_deposit {
+				use super::runtime_types;
+				pub type Index = ::core::primitive::u32;
+			}
+			impl SlashSubmissionDeposit {
+				const PALLET_NAME: &'static str = "Referenda";
+				const CALL_NAME: &'static str = "slash_submission_deposit";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for SlashSubmissionDeposit {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
 			pub struct SetMetadata {
 				pub index: set_metadata::Index,
 				pub maybe_hash: set_metadata::MaybeHash,
@@ -43965,6 +44207,22 @@ pub mod api {
 								23u8, 85u8, 100u8, 141u8, 126u8, 30u8, 160u8, 61u8, 46u8, 134u8,
 								98u8, 82u8, 38u8, 211u8, 124u8, 208u8, 222u8, 210u8, 10u8, 155u8,
 								122u8,
+							],
+						)
+					}
+					pub fn slash_submission_deposit(
+						&self,
+						index: super::slash_submission_deposit::Index,
+					) -> ::subxt::transactions::StaticPayload<super::SlashSubmissionDeposit> {
+						::subxt::transactions::StaticPayload::new_static(
+							"Referenda",
+							"slash_submission_deposit",
+							super::SlashSubmissionDeposit { index },
+							[
+								20u8, 244u8, 133u8, 131u8, 204u8, 24u8, 52u8, 232u8, 5u8, 51u8,
+								47u8, 186u8, 4u8, 220u8, 130u8, 52u8, 196u8, 184u8, 119u8, 152u8,
+								226u8, 192u8, 27u8, 188u8, 173u8, 75u8, 95u8, 139u8, 181u8, 7u8,
+								239u8, 162u8,
 							],
 						)
 					}
@@ -44839,10 +45097,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								4u8, 150u8, 33u8, 226u8, 37u8, 140u8, 90u8, 13u8, 19u8, 249u8,
-								143u8, 52u8, 73u8, 91u8, 169u8, 159u8, 2u8, 197u8, 228u8, 70u8,
-								121u8, 65u8, 153u8, 192u8, 229u8, 198u8, 46u8, 91u8, 234u8, 140u8,
-								123u8, 11u8,
+								106u8, 68u8, 141u8, 239u8, 237u8, 193u8, 151u8, 222u8, 70u8, 121u8,
+								37u8, 145u8, 105u8, 93u8, 12u8, 107u8, 145u8, 161u8, 232u8, 3u8,
+								177u8, 213u8, 27u8, 123u8, 50u8, 0u8, 199u8, 31u8, 126u8, 240u8,
+								89u8, 229u8,
 							],
 						)
 					}
@@ -46615,23 +46873,6 @@ pub mod api {
 			use super::{root_mod, runtime_types};
 			pub struct StorageApi;
 			impl StorageApi {
-				pub fn child_bounty_count(
-					&self,
-				) -> ::subxt::storage::StaticAddress<
-					(),
-					child_bounty_count::Output,
-					::subxt::utils::Yes,
-				> {
-					::subxt::storage::StaticAddress::new_static(
-						"ChildBounties",
-						"ChildBountyCount",
-						[
-							125u8, 210u8, 39u8, 252u8, 135u8, 219u8, 252u8, 0u8, 13u8, 47u8, 10u8,
-							8u8, 114u8, 135u8, 75u8, 126u8, 219u8, 142u8, 140u8, 47u8, 18u8, 116u8,
-							219u8, 249u8, 84u8, 92u8, 50u8, 114u8, 89u8, 85u8, 22u8, 201u8,
-						],
-					)
-				}
 				pub fn parent_child_bounties(
 					&self,
 				) -> ::subxt::storage::StaticAddress<
@@ -46740,13 +46981,6 @@ pub mod api {
 						],
 					)
 				}
-			}
-			pub mod child_bounty_count {
-				use super::{root_mod, runtime_types};
-				pub mod input {
-					use super::runtime_types;
-				}
-				pub type Output = ::core::primitive::u32;
 			}
 			pub mod parent_child_bounties {
 				use super::{root_mod, runtime_types};
@@ -50289,6 +50523,25 @@ pub mod api {
 				)]
 				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
 				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum InboundHrmpMessageId {
+					#[codec(index = 0)]
+                    Generic(
+                        runtime_types::cumulus_pallet_parachain_system::parachain_inherent::InboundMessageId,
+                    ),
+                    #[codec(index = 1)]
+                    Specific {
+                        sent_at: ::core::primitive::u32,
+                        sender: runtime_types::polkadot_parachain_primitives::primitives::Id,
+                        reverse_idx: ::core::primitive::u32,
+                    },
+                }
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
 				pub struct InboundMessageId {
 					pub sent_at: ::core::primitive::u32,
 					pub reverse_idx: ::core::primitive::u32,
@@ -50527,6 +50780,8 @@ pub mod api {
 					TooManyActiveOutboundChannels,
 					#[codec(index = 4)]
 					TooBig,
+					#[codec(index = 5)]
+					RetryPage,
 				}
 				#[derive(
 					::subxt::ext::scale_decode::DecodeAsType,
@@ -53167,6 +53422,12 @@ pub mod api {
 					},
 					#[codec(index = 5)]
 					force_unreserve {
+						who: ::subxt::utils::MultiAddress<::subxt::utils::AccountId32, ()>,
+						amount: ::core::primitive::u128,
+					},
+					#[codec(index = 11)]
+					force_unreserve_named {
+						id: [::core::primitive::u8; 8usize],
 						who: ::subxt::utils::MultiAddress<::subxt::utils::AccountId32, ()>,
 						amount: ::core::primitive::u128,
 					},
@@ -57970,6 +58231,8 @@ pub mod api {
 					one_fewer_deciding { track: ::core::primitive::u16 },
 					#[codec(index = 7)]
 					refund_submission_deposit { index: ::core::primitive::u32 },
+					#[codec(index = 9)]
+					slash_submission_deposit { index: ::core::primitive::u32 },
 					#[codec(index = 8)]
 					set_metadata {
 						index: ::core::primitive::u32,
@@ -58783,9 +59046,33 @@ pub mod api {
 					)]
 					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
 					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+					pub struct OutsideFrameLog {
+						pub event_index: ::core::primitive::u32,
+						pub contract: ::subxt::utils::H160,
+						pub topics: ::subxt::alloc::vec::Vec<::subxt::utils::H256>,
+						pub data: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
+					}
+					#[derive(
+						::subxt::ext::scale_decode::DecodeAsType,
+						::subxt::ext::scale_encode::EncodeAsType,
+						Debug,
+					)]
+					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
 					pub struct ReceiptGasInfo {
 						pub gas_used: runtime_types::primitive_types::U256,
 						pub effective_gas_price: runtime_types::primitive_types::U256,
+					}
+					#[derive(
+						::subxt::ext::scale_decode::DecodeAsType,
+						::subxt::ext::scale_encode::EncodeAsType,
+						Debug,
+					)]
+					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+					pub struct SyntheticTransactionInfo {
+						pub gas_info: runtime_types::pallet_revive::evm::block_hash::ReceiptGasInfo,
+						pub log_event_indices: ::subxt::alloc::vec::Vec<::core::primitive::u32>,
 					}
 				}
 				pub mod tx_extension {
@@ -58811,93 +59098,107 @@ pub mod api {
 				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
 				pub enum Call {
 					#[codec(index = 0)]
-					eth_transact { payload: ::subxt::alloc::vec::Vec<::core::primitive::u8> },
-					#[codec(index = 1)]
-					call {
-						dest: ::subxt::utils::H160,
-						#[codec(compact)]
-						value: ::core::primitive::u128,
-						weight_limit: runtime_types::sp_weights::weight_v2::Weight,
-						#[codec(compact)]
-						storage_deposit_limit: ::core::primitive::u128,
-						data: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
-					},
-					#[codec(index = 2)]
-					instantiate {
-						#[codec(compact)]
-						value: ::core::primitive::u128,
-						weight_limit: runtime_types::sp_weights::weight_v2::Weight,
-						#[codec(compact)]
-						storage_deposit_limit: ::core::primitive::u128,
-						code_hash: ::subxt::utils::H256,
-						data: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
-						salt: ::core::option::Option<[::core::primitive::u8; 32usize]>,
-					},
-					#[codec(index = 3)]
-					instantiate_with_code {
-						#[codec(compact)]
-						value: ::core::primitive::u128,
-						weight_limit: runtime_types::sp_weights::weight_v2::Weight,
-						#[codec(compact)]
-						storage_deposit_limit: ::core::primitive::u128,
-						code: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
-						data: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
-						salt: ::core::option::Option<[::core::primitive::u8; 32usize]>,
-					},
-					#[codec(index = 10)]
-					eth_instantiate_with_code {
-						value: runtime_types::primitive_types::U256,
-						weight_limit: runtime_types::sp_weights::weight_v2::Weight,
-						eth_gas_limit: runtime_types::primitive_types::U256,
-						code: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
-						data: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
-						transaction_encoded: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
-						effective_gas_price: runtime_types::primitive_types::U256,
-						encoded_len: ::core::primitive::u32,
-					},
-					#[codec(index = 11)]
-					eth_call {
-						dest: ::subxt::utils::H160,
-						value: runtime_types::primitive_types::U256,
-						weight_limit: runtime_types::sp_weights::weight_v2::Weight,
-						eth_gas_limit: runtime_types::primitive_types::U256,
-						data: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
-						transaction_encoded: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
-						effective_gas_price: runtime_types::primitive_types::U256,
-						encoded_len: ::core::primitive::u32,
-					},
-					#[codec(index = 12)]
-					eth_substrate_call {
-						call: ::subxt::alloc::boxed::Box<
-							runtime_types::asset_hub_kusama_runtime::RuntimeCall,
-						>,
-						transaction_encoded: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
-					},
-					#[codec(index = 4)]
-					upload_code {
-						code: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
-						#[codec(compact)]
-						storage_deposit_limit: ::core::primitive::u128,
-					},
-					#[codec(index = 5)]
-					remove_code { code_hash: ::subxt::utils::H256 },
-					#[codec(index = 6)]
-					set_code { dest: ::subxt::utils::H160, code_hash: ::subxt::utils::H256 },
-					#[codec(index = 7)]
-					map_account,
-					#[codec(index = 13)]
-					batch_map_accounts {
-						accounts: ::subxt::alloc::vec::Vec<::subxt::utils::AccountId32>,
-					},
-					#[codec(index = 8)]
-					unmap_account,
-					#[codec(index = 9)]
-					dispatch_as_fallback_account {
-						call: ::subxt::alloc::boxed::Box<
-							runtime_types::asset_hub_kusama_runtime::RuntimeCall,
-						>,
-					},
-				}
+                    eth_transact {
+                        payload: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
+                    },
+                    #[codec(index = 1)]
+                    call {
+                        dest: ::subxt::utils::H160,
+                        #[codec(compact)]
+                        value: ::core::primitive::u128,
+                        weight_limit: runtime_types::sp_weights::weight_v2::Weight,
+                        #[codec(compact)]
+                        storage_deposit_limit: ::core::primitive::u128,
+                        data: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
+                    },
+                    #[codec(index = 2)]
+                    instantiate {
+                        #[codec(compact)]
+                        value: ::core::primitive::u128,
+                        weight_limit: runtime_types::sp_weights::weight_v2::Weight,
+                        #[codec(compact)]
+                        storage_deposit_limit: ::core::primitive::u128,
+                        code_hash: ::subxt::utils::H256,
+                        data: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
+                        salt: ::core::option::Option<[::core::primitive::u8; 32usize]>,
+                    },
+                    #[codec(index = 3)]
+                    instantiate_with_code {
+                        #[codec(compact)]
+                        value: ::core::primitive::u128,
+                        weight_limit: runtime_types::sp_weights::weight_v2::Weight,
+                        #[codec(compact)]
+                        storage_deposit_limit: ::core::primitive::u128,
+                        code: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
+                        data: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
+                        salt: ::core::option::Option<[::core::primitive::u8; 32usize]>,
+                    },
+                    #[codec(index = 10)]
+                    eth_instantiate_with_code {
+                        value: runtime_types::primitive_types::U256,
+                        weight_limit: runtime_types::sp_weights::weight_v2::Weight,
+                        eth_gas_limit: runtime_types::primitive_types::U256,
+                        code: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
+                        data: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
+                        transaction_encoded: ::subxt::alloc::vec::Vec<
+                            ::core::primitive::u8,
+                        >,
+                        effective_gas_price: runtime_types::primitive_types::U256,
+                        encoded_len: ::core::primitive::u32,
+                    },
+                    #[codec(index = 11)]
+                    eth_call {
+                        dest: ::subxt::utils::H160,
+                        value: runtime_types::primitive_types::U256,
+                        weight_limit: runtime_types::sp_weights::weight_v2::Weight,
+                        eth_gas_limit: runtime_types::primitive_types::U256,
+                        data: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
+                        transaction_encoded: ::subxt::alloc::vec::Vec<
+                            ::core::primitive::u8,
+                        >,
+                        effective_gas_price: runtime_types::primitive_types::U256,
+                        encoded_len: ::core::primitive::u32,
+                        authorization_list: ::subxt::alloc::vec::Vec<
+                            runtime_types::pallet_revive::evm::api::transaction::AuthorizationListEntry,
+                        >,
+                    },
+                    #[codec(index = 12)]
+                    eth_substrate_call {
+                        call: ::subxt::alloc::boxed::Box<
+                            runtime_types::asset_hub_kusama_runtime::RuntimeCall,
+                        >,
+                        transaction_encoded: ::subxt::alloc::vec::Vec<
+                            ::core::primitive::u8,
+                        >,
+                    },
+                    #[codec(index = 4)]
+                    upload_code {
+                        code: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
+                        #[codec(compact)]
+                        storage_deposit_limit: ::core::primitive::u128,
+                    },
+                    #[codec(index = 5)]
+                    remove_code { code_hash: ::subxt::utils::H256 },
+                    #[codec(index = 6)]
+                    set_code {
+                        dest: ::subxt::utils::H160,
+                        code_hash: ::subxt::utils::H256,
+                    },
+                    #[codec(index = 7)]
+                    map_account,
+                    #[codec(index = 13)]
+                    batch_map_accounts {
+                        accounts: ::subxt::alloc::vec::Vec<::subxt::utils::AccountId32>,
+                    },
+                    #[codec(index = 8)]
+                    unmap_account,
+                    #[codec(index = 9)]
+                    dispatch_as_fallback_account {
+                        call: ::subxt::alloc::boxed::Box<
+                            runtime_types::asset_hub_kusama_runtime::RuntimeCall,
+                        >,
+                    },
+                }
 				#[derive(
 					::subxt::ext::scale_decode::DecodeAsType,
 					::subxt::ext::scale_encode::EncodeAsType,
@@ -59022,6 +59323,8 @@ pub mod api {
 					AutoMappingEnabled,
 					#[codec(index = 67)]
 					PendingDepositCleanup,
+					#[codec(index = 68)]
+					CannotTerminateDelegatedAccount,
 					#[codec(index = 69)]
 					ReceiptTooLarge,
 				}
@@ -59108,6 +59411,12 @@ pub mod api {
 					Contract(runtime_types::pallet_revive::storage::ContractInfo),
 					#[codec(index = 1)]
 					EOA,
+					#[codec(index = 2)]
+					DelegatedEOA {
+						delegate_target: ::core::option::Option<::subxt::utils::H160>,
+						contract_info: runtime_types::pallet_revive::storage::ContractInfo,
+						payer: ::core::option::Option<::subxt::utils::AccountId32>,
+					},
 				}
 				#[derive(
 					::subxt::ext::scale_decode::DecodeAsType,
@@ -60209,6 +60518,8 @@ pub mod api {
                         ),
                         #[codec(index = 39)]
                         InvalidChillInactiveThreshold,
+                        #[codec(index = 40)]
+                        ChillInactiveDisabled,
                     }
 					#[derive(
 						::subxt::ext::scale_decode::DecodeAsType,
@@ -60347,6 +60658,13 @@ pub mod api {
 							optimum_self_stake: ::core::primitive::u128,
 							hard_cap_self_stake: ::core::primitive::u128,
 							slope_factor: runtime_types::sp_arithmetic::per_things::Perbill,
+						},
+						#[codec(index = 27)]
+						ServicePointsCredited {
+							service: runtime_types::sp_staking::ServiceKind,
+							era: ::core::primitive::u32,
+							credited: ::core::primitive::u32,
+							dropped: ::core::primitive::u32,
 						},
 					}
 					#[derive(
@@ -63712,6 +64030,19 @@ pub mod api {
 				pub own: _0,
 				pub nominator_count: ::core::primitive::u32,
 				pub page_count: ::core::primitive::u32,
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub enum ServiceKind {
+				#[codec(index = 0)]
+				RelayConsensus,
+				#[codec(index = 1)]
+				Collation,
 			}
 		}
 		pub mod sp_trie {
