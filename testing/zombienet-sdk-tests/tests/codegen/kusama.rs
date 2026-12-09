@@ -19,7 +19,7 @@
 //! EXECUTED COMMAND:
 //! /__w/parity-bridges-common/parity-bridges-common/tools/runtime-codegen/target/release/
 //! runtime-codegen --full --from-wasm-file
-//! /tmp/tmp.HV833eT1aj/kusama_runtime-v2007000.compact.compressed.wasm
+//! /tmp/tmp.RLRuA6VKoY/kusama_runtime-v2007001.compact.compressed.wasm
 
 #[allow(dead_code, missing_docs, unused_imports, non_camel_case_types, unreachable_patterns)]
 #[allow(clippy::all)]
@@ -601,9 +601,9 @@ pub mod api {
 			.hash();
 		runtime_metadata_hash ==
 			[
-				211u8, 144u8, 157u8, 130u8, 34u8, 209u8, 203u8, 75u8, 172u8, 156u8, 11u8, 7u8,
-				168u8, 70u8, 176u8, 199u8, 36u8, 190u8, 47u8, 255u8, 133u8, 107u8, 211u8, 197u8,
-				88u8, 219u8, 4u8, 63u8, 20u8, 47u8, 157u8, 197u8,
+				77u8, 167u8, 69u8, 206u8, 88u8, 218u8, 233u8, 67u8, 216u8, 144u8, 59u8, 92u8,
+				247u8, 153u8, 175u8, 98u8, 235u8, 181u8, 100u8, 73u8, 57u8, 149u8, 187u8, 131u8,
+				151u8, 161u8, 119u8, 132u8, 93u8, 53u8, 12u8, 162u8,
 			]
 	}
 	pub mod system {
@@ -31819,6 +31819,23 @@ pub mod api {
 						],
 					)
 				}
+				pub fn pending_refunds(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(pending_refunds::input::Param0,),
+					pending_refunds::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Registrar",
+						"PendingRefunds",
+						[
+							190u8, 35u8, 137u8, 138u8, 54u8, 65u8, 114u8, 25u8, 227u8, 176u8, 37u8,
+							47u8, 149u8, 11u8, 97u8, 64u8, 222u8, 73u8, 235u8, 231u8, 88u8, 115u8,
+							19u8, 79u8, 183u8, 74u8, 136u8, 40u8, 219u8, 6u8, 229u8, 250u8,
+						],
+					)
+				}
 				pub fn next_free_para_id(
 					&self,
 				) -> ::subxt::storage::StaticAddress<
@@ -31846,6 +31863,17 @@ pub mod api {
 				pub type Output = runtime_types::polkadot_parachain_primitives::primitives::Id;
 			}
 			pub mod paras {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = runtime_types::polkadot_parachain_primitives::primitives::Id;
+				}
+				pub type Output = runtime_types::polkadot_runtime_common::paras_registrar::ParaInfo<
+					::subxt::utils::AccountId32,
+					::core::primitive::u128,
+				>;
+			}
+			pub mod pending_refunds {
 				use super::{root_mod, runtime_types};
 				pub mod input {
 					use super::runtime_types;
