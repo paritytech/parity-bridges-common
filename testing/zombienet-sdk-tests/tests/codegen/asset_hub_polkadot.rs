@@ -19,7 +19,7 @@
 //! EXECUTED COMMAND:
 //! /__w/parity-bridges-common/parity-bridges-common/tools/runtime-codegen/target/release/
 //! runtime-codegen --full --from-wasm-file
-//! /tmp/tmp.zUvshu7cuA/asset-hub-polkadot_runtime-v2007000.compact.compressed.wasm
+//! /tmp/tmp.msIibf3G8B/asset-hub-polkadot_runtime-v2007001.compact.compressed.wasm
 
 #[allow(dead_code, missing_docs, unused_imports, non_camel_case_types, unreachable_patterns)]
 #[allow(clippy::all)]
@@ -29,7 +29,7 @@ pub mod api {
 	mod root_mod {
 		pub use super::*;
 	}
-	pub static PALLETS: [&str; 70usize] = [
+	pub static PALLETS: [&str; 74usize] = [
 		"System",
 		"ParachainSystem",
 		"Timestamp",
@@ -50,6 +50,10 @@ pub mod api {
 		"Session",
 		"Aura",
 		"AuraExt",
+		"ValidatorCollators",
+		"ValidatorSetAnnouncer",
+		"AuthorityDiscovery",
+		"StakingPointsConverter",
 		"XcmpQueue",
 		"PolkadotXcm",
 		"CumulusXcm",
@@ -180,6 +184,14 @@ pub mod api {
 		}
 		pub fn aura(&self) -> aura::constants::ConstantsApi {
 			aura::constants::ConstantsApi
+		}
+		pub fn validator_collators(&self) -> validator_collators::constants::ConstantsApi {
+			validator_collators::constants::ConstantsApi
+		}
+		pub fn staking_points_converter(
+			&self,
+		) -> staking_points_converter::constants::ConstantsApi {
+			staking_points_converter::constants::ConstantsApi
 		}
 		pub fn xcmp_queue(&self) -> xcmp_queue::constants::ConstantsApi {
 			xcmp_queue::constants::ConstantsApi
@@ -340,6 +352,15 @@ pub mod api {
 		}
 		pub fn aura_ext(&self) -> aura_ext::storage::StorageApi {
 			aura_ext::storage::StorageApi
+		}
+		pub fn validator_collators(&self) -> validator_collators::storage::StorageApi {
+			validator_collators::storage::StorageApi
+		}
+		pub fn authority_discovery(&self) -> authority_discovery::storage::StorageApi {
+			authority_discovery::storage::StorageApi
+		}
+		pub fn staking_points_converter(&self) -> staking_points_converter::storage::StorageApi {
+			staking_points_converter::storage::StorageApi
 		}
 		pub fn xcmp_queue(&self) -> xcmp_queue::storage::StorageApi {
 			xcmp_queue::storage::StorageApi
@@ -521,6 +542,14 @@ pub mod api {
 		pub fn session(&self) -> session::calls::api::TransactionApi {
 			session::calls::api::TransactionApi
 		}
+		pub fn validator_collators(&self) -> validator_collators::calls::api::TransactionApi {
+			validator_collators::calls::api::TransactionApi
+		}
+		pub fn staking_points_converter(
+			&self,
+		) -> staking_points_converter::calls::api::TransactionApi {
+			staking_points_converter::calls::api::TransactionApi
+		}
 		pub fn xcmp_queue(&self) -> xcmp_queue::calls::api::TransactionApi {
 			xcmp_queue::calls::api::TransactionApi
 		}
@@ -664,9 +693,9 @@ pub mod api {
 			.hash();
 		runtime_metadata_hash ==
 			[
-				110u8, 219u8, 198u8, 82u8, 55u8, 246u8, 63u8, 20u8, 246u8, 174u8, 38u8, 92u8, 1u8,
-				136u8, 151u8, 19u8, 214u8, 203u8, 165u8, 156u8, 171u8, 53u8, 237u8, 242u8, 165u8,
-				200u8, 218u8, 38u8, 119u8, 125u8, 157u8, 218u8,
+				31u8, 239u8, 223u8, 134u8, 38u8, 91u8, 90u8, 140u8, 244u8, 21u8, 46u8, 89u8, 203u8,
+				78u8, 133u8, 35u8, 196u8, 212u8, 130u8, 37u8, 191u8, 92u8, 105u8, 192u8, 112u8,
+				186u8, 2u8, 135u8, 88u8, 149u8, 124u8, 212u8,
 			]
 	}
 	pub mod system {
@@ -1589,9 +1618,10 @@ pub mod api {
 						"System",
 						"Events",
 						[
-							112u8, 113u8, 181u8, 24u8, 125u8, 166u8, 37u8, 6u8, 191u8, 204u8, 55u8,
-							216u8, 197u8, 154u8, 75u8, 38u8, 67u8, 245u8, 122u8, 203u8, 215u8, 1u8,
-							210u8, 90u8, 61u8, 152u8, 6u8, 221u8, 16u8, 51u8, 248u8, 92u8,
+							202u8, 112u8, 39u8, 29u8, 107u8, 62u8, 152u8, 128u8, 123u8, 185u8,
+							150u8, 122u8, 85u8, 177u8, 49u8, 152u8, 156u8, 153u8, 228u8, 26u8,
+							227u8, 103u8, 152u8, 51u8, 32u8, 241u8, 230u8, 85u8, 176u8, 151u8,
+							188u8, 194u8,
 						],
 					)
 				}
@@ -3851,10 +3881,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								8u8, 97u8, 35u8, 196u8, 136u8, 229u8, 146u8, 210u8, 83u8, 227u8,
-								208u8, 225u8, 73u8, 196u8, 199u8, 115u8, 166u8, 108u8, 34u8, 14u8,
-								71u8, 156u8, 231u8, 195u8, 147u8, 33u8, 145u8, 103u8, 26u8, 203u8,
-								180u8, 177u8,
+								130u8, 162u8, 113u8, 246u8, 245u8, 227u8, 21u8, 31u8, 105u8, 243u8,
+								96u8, 243u8, 116u8, 30u8, 15u8, 80u8, 230u8, 123u8, 198u8, 83u8,
+								108u8, 147u8, 33u8, 153u8, 19u8, 126u8, 246u8, 117u8, 206u8, 10u8,
+								66u8, 71u8,
 							],
 						)
 					}
@@ -3894,10 +3924,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								252u8, 225u8, 229u8, 126u8, 82u8, 98u8, 245u8, 14u8, 255u8, 92u8,
-								51u8, 176u8, 116u8, 186u8, 4u8, 247u8, 75u8, 184u8, 28u8, 186u8,
-								142u8, 62u8, 220u8, 7u8, 139u8, 58u8, 49u8, 59u8, 114u8, 247u8,
-								16u8, 227u8,
+								172u8, 237u8, 104u8, 174u8, 214u8, 214u8, 196u8, 118u8, 198u8,
+								25u8, 194u8, 33u8, 207u8, 42u8, 241u8, 48u8, 14u8, 67u8, 4u8,
+								236u8, 157u8, 143u8, 195u8, 107u8, 140u8, 91u8, 28u8, 185u8, 74u8,
+								35u8, 88u8, 70u8,
 							],
 						)
 					}
@@ -3934,10 +3964,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								166u8, 196u8, 110u8, 77u8, 106u8, 198u8, 14u8, 54u8, 24u8, 79u8,
-								82u8, 3u8, 0u8, 43u8, 169u8, 102u8, 78u8, 31u8, 219u8, 6u8, 223u8,
-								164u8, 119u8, 72u8, 106u8, 13u8, 221u8, 23u8, 237u8, 95u8, 117u8,
-								193u8,
+								186u8, 157u8, 47u8, 216u8, 39u8, 1u8, 18u8, 254u8, 132u8, 58u8,
+								205u8, 116u8, 67u8, 187u8, 238u8, 130u8, 187u8, 233u8, 191u8,
+								115u8, 1u8, 84u8, 105u8, 127u8, 133u8, 188u8, 166u8, 16u8, 145u8,
+								34u8, 77u8, 78u8,
 							],
 						)
 					}
@@ -3960,10 +3990,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								124u8, 99u8, 153u8, 53u8, 134u8, 246u8, 114u8, 10u8, 7u8, 18u8,
-								137u8, 192u8, 162u8, 211u8, 97u8, 124u8, 248u8, 218u8, 207u8,
-								243u8, 81u8, 103u8, 203u8, 36u8, 9u8, 90u8, 130u8, 4u8, 189u8,
-								213u8, 52u8, 203u8,
+								206u8, 106u8, 196u8, 64u8, 68u8, 183u8, 142u8, 126u8, 240u8, 144u8,
+								78u8, 173u8, 21u8, 168u8, 190u8, 123u8, 102u8, 94u8, 214u8, 141u8,
+								206u8, 56u8, 1u8, 211u8, 4u8, 79u8, 89u8, 250u8, 235u8, 23u8,
+								220u8, 160u8,
 							],
 						)
 					}
@@ -4494,10 +4524,10 @@ pub mod api {
 							"set_parameter",
 							super::SetParameter { key_value },
 							[
-								127u8, 17u8, 123u8, 26u8, 123u8, 133u8, 18u8, 1u8, 63u8, 144u8,
-								2u8, 62u8, 55u8, 118u8, 2u8, 177u8, 169u8, 110u8, 114u8, 141u8,
-								185u8, 27u8, 72u8, 125u8, 60u8, 86u8, 141u8, 214u8, 72u8, 207u8,
-								19u8, 196u8,
+								81u8, 53u8, 162u8, 102u8, 241u8, 205u8, 135u8, 79u8, 72u8, 81u8,
+								65u8, 171u8, 51u8, 241u8, 204u8, 145u8, 231u8, 251u8, 65u8, 88u8,
+								54u8, 255u8, 225u8, 237u8, 22u8, 61u8, 148u8, 255u8, 53u8, 178u8,
+								80u8, 124u8,
 							],
 						)
 					}
@@ -4554,10 +4584,10 @@ pub mod api {
 						"Parameters",
 						"Parameters",
 						[
-							16u8, 250u8, 250u8, 147u8, 234u8, 11u8, 165u8, 242u8, 81u8, 168u8,
-							18u8, 235u8, 41u8, 226u8, 216u8, 243u8, 66u8, 151u8, 185u8, 212u8,
-							73u8, 177u8, 42u8, 250u8, 124u8, 11u8, 58u8, 216u8, 53u8, 43u8, 236u8,
-							4u8,
+							82u8, 130u8, 68u8, 230u8, 119u8, 78u8, 116u8, 44u8, 103u8, 128u8,
+							182u8, 107u8, 18u8, 218u8, 26u8, 67u8, 80u8, 146u8, 32u8, 46u8, 158u8,
+							223u8, 183u8, 202u8, 29u8, 132u8, 164u8, 185u8, 220u8, 10u8, 143u8,
+							239u8,
 						],
 					)
 				}
@@ -8703,10 +8733,10 @@ pub mod api {
 							"set_keys",
 							super::SetKeys { keys, proof },
 							[
-								219u8, 63u8, 235u8, 242u8, 176u8, 248u8, 204u8, 20u8, 121u8, 176u8,
-								105u8, 242u8, 190u8, 124u8, 153u8, 219u8, 12u8, 224u8, 196u8, 18u8,
-								183u8, 159u8, 33u8, 97u8, 44u8, 64u8, 0u8, 10u8, 52u8, 181u8, 70u8,
-								206u8,
+								143u8, 91u8, 16u8, 100u8, 74u8, 173u8, 119u8, 116u8, 240u8, 49u8,
+								75u8, 1u8, 33u8, 107u8, 132u8, 97u8, 181u8, 223u8, 43u8, 251u8,
+								90u8, 153u8, 107u8, 219u8, 65u8, 235u8, 78u8, 114u8, 200u8, 74u8,
+								97u8, 18u8,
 							],
 						)
 					}
@@ -8875,10 +8905,9 @@ pub mod api {
 						"Session",
 						"QueuedKeys",
 						[
-							139u8, 123u8, 45u8, 229u8, 213u8, 243u8, 223u8, 201u8, 175u8, 186u8,
-							242u8, 98u8, 82u8, 101u8, 116u8, 118u8, 194u8, 172u8, 122u8, 161u8,
-							251u8, 84u8, 55u8, 220u8, 142u8, 80u8, 6u8, 60u8, 151u8, 187u8, 85u8,
-							85u8,
+							137u8, 227u8, 139u8, 227u8, 43u8, 194u8, 80u8, 8u8, 36u8, 202u8, 116u8,
+							2u8, 229u8, 2u8, 88u8, 215u8, 84u8, 208u8, 158u8, 0u8, 0u8, 51u8, 4u8,
+							87u8, 162u8, 119u8, 69u8, 157u8, 199u8, 239u8, 203u8, 75u8,
 						],
 					)
 				}
@@ -8910,10 +8939,10 @@ pub mod api {
 						"Session",
 						"NextKeys",
 						[
-							34u8, 38u8, 243u8, 192u8, 227u8, 125u8, 180u8, 94u8, 241u8, 140u8,
-							152u8, 50u8, 45u8, 189u8, 110u8, 149u8, 144u8, 90u8, 168u8, 110u8,
-							55u8, 91u8, 75u8, 78u8, 136u8, 228u8, 95u8, 173u8, 91u8, 147u8, 91u8,
-							210u8,
+							168u8, 228u8, 203u8, 176u8, 220u8, 153u8, 99u8, 223u8, 223u8, 13u8,
+							36u8, 141u8, 191u8, 168u8, 36u8, 230u8, 141u8, 123u8, 61u8, 246u8,
+							119u8, 83u8, 18u8, 171u8, 201u8, 253u8, 177u8, 155u8, 49u8, 162u8,
+							171u8, 222u8,
 						],
 					)
 				}
@@ -9168,6 +9197,1214 @@ pub mod api {
 					use super::runtime_types;
 				}
 				pub type Output = (runtime_types::sp_consensus_slots::Slot, ::core::primitive::u32);
+			}
+		}
+	}
+	pub mod validator_collators {
+		use super::{root_mod, runtime_types};
+		pub type Error = runtime_types::pallet_validator_collators::pallet::Error;
+		pub type Call = runtime_types::pallet_validator_collators::pallet::Call;
+		pub mod calls {
+			use super::{root_mod, runtime_types};
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct SetValidators {
+				pub era: set_validators::Era,
+				pub validators: set_validators::Validators,
+			}
+			pub mod set_validators {
+				use super::runtime_types;
+				pub type Era = ::core::primitive::u32;
+				pub type Validators =
+					runtime_types::bounded_collections::bounded_btree_set::BoundedBTreeSet<
+						::subxt::utils::AccountId32,
+					>;
+			}
+			impl SetValidators {
+				const PALLET_NAME: &'static str = "ValidatorCollators";
+				const CALL_NAME: &'static str = "set_validators";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for SetValidators {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct SetMaxCollators {
+				pub max: set_max_collators::Max,
+			}
+			pub mod set_max_collators {
+				use super::runtime_types;
+				pub type Max = runtime_types::pallet_validator_collators::pallet::CollatorDraw;
+			}
+			impl SetMaxCollators {
+				const PALLET_NAME: &'static str = "ValidatorCollators";
+				const CALL_NAME: &'static str = "set_max_collators";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for SetMaxCollators {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct SetReportPeriod {
+				pub period: set_report_period::Period,
+			}
+			pub mod set_report_period {
+				use super::runtime_types;
+				pub type Period = ::core::primitive::u32;
+			}
+			impl SetReportPeriod {
+				const PALLET_NAME: &'static str = "ValidatorCollators";
+				const CALL_NAME: &'static str = "set_report_period";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for SetReportPeriod {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct SetExpectedEraDuration {
+				pub duration: set_expected_era_duration::Duration,
+			}
+			pub mod set_expected_era_duration {
+				use super::runtime_types;
+				pub type Duration = ::core::primitive::u64;
+			}
+			impl SetExpectedEraDuration {
+				const PALLET_NAME: &'static str = "ValidatorCollators";
+				const CALL_NAME: &'static str = "set_expected_era_duration";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for SetExpectedEraDuration {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct SetReportMargin {
+				pub margin: set_report_margin::Margin,
+			}
+			pub mod set_report_margin {
+				use super::runtime_types;
+				pub type Margin = ::core::primitive::u64;
+			}
+			impl SetReportMargin {
+				const PALLET_NAME: &'static str = "ValidatorCollators";
+				const CALL_NAME: &'static str = "set_report_margin";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for SetReportMargin {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			pub mod api {
+				pub struct TransactionApi;
+				impl TransactionApi {
+					pub fn set_validators(
+						&self,
+						era: super::set_validators::Era,
+						validators: super::set_validators::Validators,
+					) -> ::subxt::transactions::StaticPayload<super::SetValidators> {
+						::subxt::transactions::StaticPayload::new_static(
+							"ValidatorCollators",
+							"set_validators",
+							super::SetValidators { era, validators },
+							[
+								62u8, 25u8, 200u8, 35u8, 176u8, 185u8, 96u8, 8u8, 226u8, 107u8,
+								186u8, 213u8, 211u8, 126u8, 6u8, 212u8, 116u8, 183u8, 202u8, 40u8,
+								253u8, 219u8, 200u8, 80u8, 218u8, 68u8, 47u8, 50u8, 203u8, 92u8,
+								5u8, 29u8,
+							],
+						)
+					}
+					pub fn set_max_collators(
+						&self,
+						max: super::set_max_collators::Max,
+					) -> ::subxt::transactions::StaticPayload<super::SetMaxCollators> {
+						::subxt::transactions::StaticPayload::new_static(
+							"ValidatorCollators",
+							"set_max_collators",
+							super::SetMaxCollators { max },
+							[
+								166u8, 46u8, 51u8, 236u8, 154u8, 27u8, 153u8, 214u8, 248u8, 210u8,
+								226u8, 118u8, 235u8, 150u8, 232u8, 52u8, 62u8, 251u8, 101u8, 46u8,
+								82u8, 166u8, 71u8, 48u8, 151u8, 216u8, 127u8, 117u8, 176u8, 165u8,
+								252u8, 16u8,
+							],
+						)
+					}
+					pub fn set_report_period(
+						&self,
+						period: super::set_report_period::Period,
+					) -> ::subxt::transactions::StaticPayload<super::SetReportPeriod> {
+						::subxt::transactions::StaticPayload::new_static(
+							"ValidatorCollators",
+							"set_report_period",
+							super::SetReportPeriod { period },
+							[
+								97u8, 95u8, 208u8, 3u8, 215u8, 196u8, 173u8, 164u8, 214u8, 114u8,
+								176u8, 79u8, 62u8, 42u8, 179u8, 177u8, 236u8, 82u8, 183u8, 30u8,
+								179u8, 67u8, 127u8, 117u8, 15u8, 103u8, 99u8, 5u8, 40u8, 255u8,
+								89u8, 215u8,
+							],
+						)
+					}
+					pub fn set_expected_era_duration(
+						&self,
+						duration: super::set_expected_era_duration::Duration,
+					) -> ::subxt::transactions::StaticPayload<super::SetExpectedEraDuration> {
+						::subxt::transactions::StaticPayload::new_static(
+							"ValidatorCollators",
+							"set_expected_era_duration",
+							super::SetExpectedEraDuration { duration },
+							[
+								4u8, 226u8, 255u8, 211u8, 40u8, 245u8, 35u8, 92u8, 177u8, 152u8,
+								159u8, 159u8, 137u8, 0u8, 236u8, 202u8, 191u8, 224u8, 83u8, 243u8,
+								187u8, 251u8, 0u8, 127u8, 114u8, 98u8, 84u8, 175u8, 138u8, 40u8,
+								221u8, 34u8,
+							],
+						)
+					}
+					pub fn set_report_margin(
+						&self,
+						margin: super::set_report_margin::Margin,
+					) -> ::subxt::transactions::StaticPayload<super::SetReportMargin> {
+						::subxt::transactions::StaticPayload::new_static(
+							"ValidatorCollators",
+							"set_report_margin",
+							super::SetReportMargin { margin },
+							[
+								170u8, 9u8, 157u8, 89u8, 18u8, 34u8, 254u8, 82u8, 215u8, 116u8,
+								56u8, 193u8, 214u8, 149u8, 14u8, 199u8, 167u8, 186u8, 228u8, 140u8,
+								41u8, 183u8, 237u8, 186u8, 206u8, 12u8, 5u8, 27u8, 123u8, 55u8,
+								214u8, 109u8,
+							],
+						)
+					}
+				}
+			}
+		}
+		pub type Event = runtime_types::pallet_validator_collators::pallet::Event;
+		pub mod events {
+			use super::runtime_types;
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct ValidatorSetReceived {
+				pub era: validator_set_received::Era,
+				pub count: validator_set_received::Count,
+			}
+			pub mod validator_set_received {
+				use super::runtime_types;
+				pub type Era = ::core::primitive::u32;
+				pub type Count = ::core::primitive::u32;
+			}
+			impl ValidatorSetReceived {
+				const PALLET_NAME: &'static str = "ValidatorCollators";
+				const EVENT_NAME: &'static str = "ValidatorSetReceived";
+			}
+			impl ::subxt::events::DecodeAsEvent for ValidatorSetReceived {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct MaxCollatorsSet {
+				pub max: max_collators_set::Max,
+			}
+			pub mod max_collators_set {
+				use super::runtime_types;
+				pub type Max = runtime_types::pallet_validator_collators::pallet::CollatorDraw;
+			}
+			impl MaxCollatorsSet {
+				const PALLET_NAME: &'static str = "ValidatorCollators";
+				const EVENT_NAME: &'static str = "MaxCollatorsSet";
+			}
+			impl ::subxt::events::DecodeAsEvent for MaxCollatorsSet {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct NothingToDraw;
+			impl NothingToDraw {
+				const PALLET_NAME: &'static str = "ValidatorCollators";
+				const EVENT_NAME: &'static str = "NothingToDraw";
+			}
+			impl ::subxt::events::DecodeAsEvent for NothingToDraw {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CollatorsDrawn {
+				pub era: collators_drawn::Era,
+				pub external_len: collators_drawn::ExternalLen,
+				pub drawn_len: collators_drawn::DrawnLen,
+				pub new_external: collators_drawn::NewExternal,
+			}
+			pub mod collators_drawn {
+				use super::runtime_types;
+				pub type Era = ::core::primitive::u32;
+				pub type ExternalLen = ::core::primitive::u32;
+				pub type DrawnLen = ::core::primitive::u32;
+				pub type NewExternal = ::core::primitive::bool;
+			}
+			impl CollatorsDrawn {
+				const PALLET_NAME: &'static str = "ValidatorCollators";
+				const EVENT_NAME: &'static str = "CollatorsDrawn";
+			}
+			impl ::subxt::events::DecodeAsEvent for CollatorsDrawn {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct ReportPeriodSet {
+				pub period: report_period_set::Period,
+			}
+			pub mod report_period_set {
+				use super::runtime_types;
+				pub type Period = ::core::primitive::u32;
+			}
+			impl ReportPeriodSet {
+				const PALLET_NAME: &'static str = "ValidatorCollators";
+				const EVENT_NAME: &'static str = "ReportPeriodSet";
+			}
+			impl ::subxt::events::DecodeAsEvent for ReportPeriodSet {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct BlocksReported {
+				pub authors: blocks_reported::Authors,
+				pub reported: blocks_reported::Reported,
+			}
+			pub mod blocks_reported {
+				use super::runtime_types;
+				pub type Authors = ::core::primitive::u32;
+				pub type Reported = ::core::primitive::u32;
+			}
+			impl BlocksReported {
+				const PALLET_NAME: &'static str = "ValidatorCollators";
+				const EVENT_NAME: &'static str = "BlocksReported";
+			}
+			impl ::subxt::events::DecodeAsEvent for BlocksReported {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct BlocksReportFailed {
+				pub kept: blocks_report_failed::Kept,
+				pub dropped: blocks_report_failed::Dropped,
+			}
+			pub mod blocks_report_failed {
+				use super::runtime_types;
+				pub type Kept = ::core::primitive::u32;
+				pub type Dropped = ::core::primitive::u32;
+			}
+			impl BlocksReportFailed {
+				const PALLET_NAME: &'static str = "ValidatorCollators";
+				const EVENT_NAME: &'static str = "BlocksReportFailed";
+			}
+			impl ::subxt::events::DecodeAsEvent for BlocksReportFailed {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct ExpectedEraDurationSet {
+				pub duration: expected_era_duration_set::Duration,
+			}
+			pub mod expected_era_duration_set {
+				use super::runtime_types;
+				pub type Duration = ::core::primitive::u64;
+			}
+			impl ExpectedEraDurationSet {
+				const PALLET_NAME: &'static str = "ValidatorCollators";
+				const EVENT_NAME: &'static str = "ExpectedEraDurationSet";
+			}
+			impl ::subxt::events::DecodeAsEvent for ExpectedEraDurationSet {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct ReportMarginSet {
+				pub margin: report_margin_set::Margin,
+			}
+			pub mod report_margin_set {
+				use super::runtime_types;
+				pub type Margin = ::core::primitive::u64;
+			}
+			impl ReportMarginSet {
+				const PALLET_NAME: &'static str = "ValidatorCollators";
+				const EVENT_NAME: &'static str = "ReportMarginSet";
+			}
+			impl ::subxt::events::DecodeAsEvent for ReportMarginSet {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct Unexpected(pub unexpected::Field0);
+			pub mod unexpected {
+				use super::runtime_types;
+				pub type Field0 = runtime_types::pallet_validator_collators::pallet::UnexpectedKind;
+			}
+			impl Unexpected {
+				const PALLET_NAME: &'static str = "ValidatorCollators";
+				const EVENT_NAME: &'static str = "Unexpected";
+			}
+			impl ::subxt::events::DecodeAsEvent for Unexpected {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+		}
+		pub mod storage {
+			use super::{root_mod, runtime_types};
+			pub struct StorageApi;
+			impl StorageApi {
+				pub fn external_validator_set(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(),
+					external_validator_set::Output,
+					::subxt::utils::Yes,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"ValidatorCollators",
+						"ExternalValidatorSet",
+						[
+							87u8, 226u8, 4u8, 185u8, 234u8, 102u8, 64u8, 213u8, 55u8, 116u8, 174u8,
+							184u8, 6u8, 145u8, 19u8, 224u8, 223u8, 59u8, 196u8, 178u8, 44u8, 59u8,
+							140u8, 252u8, 150u8, 2u8, 74u8, 96u8, 139u8, 156u8, 250u8, 61u8,
+						],
+					)
+				}
+				pub fn external_set_received_at(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(),
+					external_set_received_at::Output,
+					::subxt::utils::Yes,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"ValidatorCollators",
+						"ExternalSetReceivedAt",
+						[
+							110u8, 82u8, 131u8, 196u8, 189u8, 234u8, 250u8, 85u8, 129u8, 45u8,
+							188u8, 58u8, 153u8, 81u8, 1u8, 95u8, 17u8, 204u8, 233u8, 48u8, 70u8,
+							217u8, 162u8, 124u8, 136u8, 108u8, 136u8, 156u8, 206u8, 168u8, 170u8,
+							80u8,
+						],
+					)
+				}
+				pub fn max_collators(
+					&self,
+				) -> ::subxt::storage::StaticAddress<(), max_collators::Output, ::subxt::utils::Yes>
+				{
+					::subxt::storage::StaticAddress::new_static(
+						"ValidatorCollators",
+						"MaxCollators",
+						[
+							5u8, 205u8, 32u8, 8u8, 195u8, 75u8, 171u8, 12u8, 170u8, 170u8, 61u8,
+							33u8, 230u8, 11u8, 216u8, 109u8, 193u8, 106u8, 27u8, 64u8, 35u8, 60u8,
+							137u8, 176u8, 119u8, 158u8, 251u8, 102u8, 232u8, 207u8, 210u8, 50u8,
+						],
+					)
+				}
+				pub fn drawn_collators(
+					&self,
+				) -> ::subxt::storage::StaticAddress<(), drawn_collators::Output, ::subxt::utils::Yes>
+				{
+					::subxt::storage::StaticAddress::new_static(
+						"ValidatorCollators",
+						"DrawnCollators",
+						[
+							241u8, 17u8, 83u8, 21u8, 192u8, 203u8, 129u8, 195u8, 204u8, 234u8,
+							36u8, 198u8, 167u8, 190u8, 65u8, 75u8, 233u8, 18u8, 140u8, 151u8,
+							173u8, 200u8, 248u8, 89u8, 252u8, 5u8, 253u8, 164u8, 34u8, 107u8, 54u8,
+							92u8,
+						],
+					)
+				}
+				pub fn pending_rotation(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(),
+					pending_rotation::Output,
+					::subxt::utils::Yes,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"ValidatorCollators",
+						"PendingRotation",
+						[
+							218u8, 151u8, 8u8, 9u8, 229u8, 157u8, 92u8, 64u8, 184u8, 145u8, 21u8,
+							108u8, 222u8, 13u8, 118u8, 215u8, 111u8, 222u8, 136u8, 153u8, 66u8,
+							240u8, 209u8, 56u8, 161u8, 135u8, 170u8, 177u8, 76u8, 219u8, 205u8,
+							237u8,
+						],
+					)
+				}
+				pub fn epoch_randomness(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(),
+					epoch_randomness::Output,
+					::subxt::utils::Yes,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"ValidatorCollators",
+						"EpochRandomness",
+						[
+							197u8, 109u8, 161u8, 173u8, 207u8, 8u8, 76u8, 62u8, 234u8, 191u8, 43u8,
+							134u8, 5u8, 246u8, 234u8, 252u8, 247u8, 5u8, 16u8, 54u8, 157u8, 172u8,
+							3u8, 236u8, 216u8, 105u8, 16u8, 142u8, 180u8, 19u8, 93u8, 176u8,
+						],
+					)
+				}
+				pub fn report_period(
+					&self,
+				) -> ::subxt::storage::StaticAddress<(), report_period::Output, ::subxt::utils::Yes>
+				{
+					::subxt::storage::StaticAddress::new_static(
+						"ValidatorCollators",
+						"ReportPeriod",
+						[
+							130u8, 244u8, 174u8, 43u8, 204u8, 147u8, 90u8, 24u8, 14u8, 236u8, 99u8,
+							26u8, 146u8, 211u8, 14u8, 241u8, 68u8, 154u8, 120u8, 246u8, 25u8, 13u8,
+							9u8, 1u8, 102u8, 89u8, 181u8, 119u8, 148u8, 130u8, 234u8, 194u8,
+						],
+					)
+				}
+				pub fn authored_blocks(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(authored_blocks::input::Param0,),
+					authored_blocks::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"ValidatorCollators",
+						"AuthoredBlocks",
+						[
+							198u8, 10u8, 34u8, 62u8, 144u8, 27u8, 237u8, 110u8, 219u8, 230u8,
+							117u8, 226u8, 235u8, 68u8, 219u8, 114u8, 206u8, 236u8, 254u8, 195u8,
+							158u8, 168u8, 112u8, 110u8, 154u8, 124u8, 167u8, 32u8, 29u8, 99u8,
+							192u8, 10u8,
+						],
+					)
+				}
+				pub fn counter_for_authored_blocks(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(),
+					counter_for_authored_blocks::Output,
+					::subxt::utils::Yes,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"ValidatorCollators",
+						"CounterForAuthoredBlocks",
+						[
+							217u8, 213u8, 194u8, 112u8, 129u8, 154u8, 159u8, 234u8, 145u8, 234u8,
+							202u8, 60u8, 158u8, 119u8, 134u8, 64u8, 130u8, 212u8, 201u8, 54u8,
+							242u8, 156u8, 7u8, 33u8, 94u8, 192u8, 218u8, 251u8, 72u8, 151u8, 96u8,
+							250u8,
+						],
+					)
+				}
+				pub fn expected_era_duration(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(),
+					expected_era_duration::Output,
+					::subxt::utils::Yes,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"ValidatorCollators",
+						"ExpectedEraDuration",
+						[
+							9u8, 0u8, 31u8, 183u8, 118u8, 194u8, 217u8, 0u8, 142u8, 179u8, 181u8,
+							50u8, 175u8, 121u8, 152u8, 220u8, 93u8, 187u8, 21u8, 103u8, 169u8,
+							168u8, 26u8, 240u8, 126u8, 64u8, 49u8, 188u8, 82u8, 9u8, 143u8, 203u8,
+						],
+					)
+				}
+				pub fn report_margin(
+					&self,
+				) -> ::subxt::storage::StaticAddress<(), report_margin::Output, ::subxt::utils::Yes>
+				{
+					::subxt::storage::StaticAddress::new_static(
+						"ValidatorCollators",
+						"ReportMargin",
+						[
+							241u8, 185u8, 136u8, 86u8, 151u8, 110u8, 1u8, 100u8, 67u8, 207u8,
+							138u8, 229u8, 51u8, 64u8, 193u8, 207u8, 22u8, 63u8, 80u8, 186u8, 55u8,
+							175u8, 189u8, 160u8, 21u8, 14u8, 17u8, 100u8, 241u8, 202u8, 133u8,
+							244u8,
+						],
+					)
+				}
+			}
+			pub mod external_validator_set {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output =
+					runtime_types::pallet_validator_collators::pallet::EraValidatorSet;
+			}
+			pub mod external_set_received_at {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = ::core::primitive::u64;
+			}
+			pub mod max_collators {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = runtime_types::pallet_validator_collators::pallet::CollatorDraw;
+			}
+			pub mod drawn_collators {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = runtime_types::pallet_validator_collators::pallet::EraCollators;
+			}
+			pub mod pending_rotation {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = runtime_types::pallet_validator_collators::pallet::RotationState;
+			}
+			pub mod epoch_randomness {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = [::core::primitive::u8; 32usize];
+			}
+			pub mod report_period {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = ::core::primitive::u32;
+			}
+			pub mod authored_blocks {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::subxt::utils::AccountId32;
+				}
+				pub type Output = ::core::primitive::u32;
+			}
+			pub mod counter_for_authored_blocks {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = ::core::primitive::u32;
+			}
+			pub mod expected_era_duration {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = ::core::primitive::u64;
+			}
+			pub mod report_margin {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = ::core::primitive::u64;
+			}
+		}
+		pub mod constants {
+			use super::runtime_types;
+			pub struct ConstantsApi;
+			impl ConstantsApi {
+				pub fn max_validators(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"ValidatorCollators",
+						"MaxValidators",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+				pub fn max_entries_per_report(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"ValidatorCollators",
+						"MaxEntriesPerReport",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+				pub fn default_max_collators(
+					&self,
+				) -> ::subxt::constants::StaticAddress<
+					runtime_types::pallet_validator_collators::pallet::CollatorDraw,
+				> {
+					::subxt::constants::StaticAddress::new_static(
+						"ValidatorCollators",
+						"DefaultMaxCollators",
+						[
+							83u8, 131u8, 32u8, 143u8, 89u8, 81u8, 84u8, 34u8, 169u8, 108u8, 196u8,
+							46u8, 55u8, 48u8, 31u8, 25u8, 153u8, 53u8, 72u8, 210u8, 16u8, 40u8,
+							61u8, 221u8, 5u8, 72u8, 39u8, 166u8, 242u8, 251u8, 53u8, 148u8,
+						],
+					)
+				}
+				pub fn default_report_period(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"ValidatorCollators",
+						"DefaultReportPeriod",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+				pub fn default_expected_era_duration(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u64> {
+					::subxt::constants::StaticAddress::new_static(
+						"ValidatorCollators",
+						"DefaultExpectedEraDuration",
+						[
+							128u8, 214u8, 205u8, 242u8, 181u8, 142u8, 124u8, 231u8, 190u8, 146u8,
+							59u8, 226u8, 157u8, 101u8, 103u8, 117u8, 249u8, 65u8, 18u8, 191u8,
+							103u8, 119u8, 53u8, 85u8, 81u8, 96u8, 220u8, 42u8, 184u8, 239u8, 42u8,
+							246u8,
+						],
+					)
+				}
+				pub fn default_report_margin(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u64> {
+					::subxt::constants::StaticAddress::new_static(
+						"ValidatorCollators",
+						"DefaultReportMargin",
+						[
+							128u8, 214u8, 205u8, 242u8, 181u8, 142u8, 124u8, 231u8, 190u8, 146u8,
+							59u8, 226u8, 157u8, 101u8, 103u8, 117u8, 249u8, 65u8, 18u8, 191u8,
+							103u8, 119u8, 53u8, 85u8, 81u8, 96u8, 220u8, 42u8, 184u8, 239u8, 42u8,
+							246u8,
+						],
+					)
+				}
+				pub fn max_report_margin(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u64> {
+					::subxt::constants::StaticAddress::new_static(
+						"ValidatorCollators",
+						"MaxReportMargin",
+						[
+							128u8, 214u8, 205u8, 242u8, 181u8, 142u8, 124u8, 231u8, 190u8, 146u8,
+							59u8, 226u8, 157u8, 101u8, 103u8, 117u8, 249u8, 65u8, 18u8, 191u8,
+							103u8, 119u8, 53u8, 85u8, 81u8, 96u8, 220u8, 42u8, 184u8, 239u8, 42u8,
+							246u8,
+						],
+					)
+				}
+			}
+		}
+	}
+	pub mod validator_set_announcer {
+		use super::{root_mod, runtime_types};
+		pub type Event = runtime_types::pallet_validator_set_announcer::pallet::Event;
+		pub mod events {
+			use super::runtime_types;
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct AnnouncementSent {
+				pub destination: announcement_sent::Destination,
+				pub era: announcement_sent::Era,
+			}
+			pub mod announcement_sent {
+				use super::runtime_types;
+				pub type Destination = runtime_types::polkadot_parachain_primitives::primitives::Id;
+				pub type Era = ::core::primitive::u32;
+			}
+			impl AnnouncementSent {
+				const PALLET_NAME: &'static str = "ValidatorSetAnnouncer";
+				const EVENT_NAME: &'static str = "AnnouncementSent";
+			}
+			impl ::subxt::events::DecodeAsEvent for AnnouncementSent {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct AnnouncementFailed {
+				pub destination: announcement_failed::Destination,
+				pub era: announcement_failed::Era,
+			}
+			pub mod announcement_failed {
+				use super::runtime_types;
+				pub type Destination = runtime_types::polkadot_parachain_primitives::primitives::Id;
+				pub type Era = ::core::primitive::u32;
+			}
+			impl AnnouncementFailed {
+				const PALLET_NAME: &'static str = "ValidatorSetAnnouncer";
+				const EVENT_NAME: &'static str = "AnnouncementFailed";
+			}
+			impl ::subxt::events::DecodeAsEvent for AnnouncementFailed {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct AnnouncementRejected {
+				pub era: announcement_rejected::Era,
+				pub error: announcement_rejected::Error,
+			}
+			pub mod announcement_rejected {
+				use super::runtime_types;
+				pub type Era = ::core::primitive::u32;
+				pub type Error = runtime_types::sp_runtime::DispatchError;
+			}
+			impl AnnouncementRejected {
+				const PALLET_NAME: &'static str = "ValidatorSetAnnouncer";
+				const EVENT_NAME: &'static str = "AnnouncementRejected";
+			}
+			impl ::subxt::events::DecodeAsEvent for AnnouncementRejected {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+		}
+	}
+	pub mod authority_discovery {
+		use super::{root_mod, runtime_types};
+		pub mod storage {
+			use super::{root_mod, runtime_types};
+			pub struct StorageApi;
+			impl StorageApi {
+				pub fn keys(
+					&self,
+				) -> ::subxt::storage::StaticAddress<(), keys::Output, ::subxt::utils::Yes> {
+					::subxt::storage::StaticAddress::new_static(
+						"AuthorityDiscovery",
+						"Keys",
+						[
+							187u8, 234u8, 131u8, 183u8, 0u8, 196u8, 9u8, 140u8, 237u8, 138u8, 88u8,
+							216u8, 76u8, 181u8, 31u8, 11u8, 228u8, 92u8, 42u8, 203u8, 31u8, 185u8,
+							237u8, 12u8, 135u8, 194u8, 67u8, 244u8, 100u8, 192u8, 13u8, 202u8,
+						],
+					)
+				}
+				pub fn next_keys(
+					&self,
+				) -> ::subxt::storage::StaticAddress<(), next_keys::Output, ::subxt::utils::Yes>
+				{
+					::subxt::storage::StaticAddress::new_static(
+						"AuthorityDiscovery",
+						"NextKeys",
+						[
+							153u8, 172u8, 81u8, 46u8, 31u8, 183u8, 84u8, 239u8, 194u8, 111u8,
+							225u8, 130u8, 129u8, 170u8, 176u8, 0u8, 97u8, 82u8, 104u8, 186u8, 79u8,
+							78u8, 144u8, 68u8, 86u8, 190u8, 225u8, 204u8, 111u8, 137u8, 29u8,
+							188u8,
+						],
+					)
+				}
+			}
+			pub mod keys {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output =
+					runtime_types::bounded_collections::weak_bounded_vec::WeakBoundedVec<
+						runtime_types::sp_authority_discovery::app::Public,
+					>;
+			}
+			pub mod next_keys {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output =
+					runtime_types::bounded_collections::weak_bounded_vec::WeakBoundedVec<
+						runtime_types::sp_authority_discovery::app::Public,
+					>;
+			}
+		}
+	}
+	pub mod staking_points_converter {
+		use super::{root_mod, runtime_types};
+		pub type Error = runtime_types::pallet_staking_async_points_converter::pallet::Error;
+		pub type Call = runtime_types::pallet_staking_async_points_converter::pallet::Call;
+		pub mod calls {
+			use super::{root_mod, runtime_types};
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct SetPointsPerService {
+				pub source: set_points_per_service::Source,
+				pub service: set_points_per_service::Service,
+				pub points: set_points_per_service::Points,
+			}
+			pub mod set_points_per_service {
+				use super::runtime_types;
+				pub type Source = runtime_types::polkadot_parachain_primitives::primitives::Id;
+				pub type Service = runtime_types::sp_staking::ServiceKind;
+				pub type Points = ::core::primitive::u32;
+			}
+			impl SetPointsPerService {
+				const PALLET_NAME: &'static str = "StakingPointsConverter";
+				const CALL_NAME: &'static str = "set_points_per_service";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for SetPointsPerService {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct ReportAuthoredBlocks {
+				pub blocks: report_authored_blocks::Blocks,
+			}
+			pub mod report_authored_blocks {
+				use super::runtime_types;
+				pub type Blocks =
+					::subxt::alloc::vec::Vec<(::subxt::utils::AccountId32, ::core::primitive::u32)>;
+			}
+			impl ReportAuthoredBlocks {
+				const PALLET_NAME: &'static str = "StakingPointsConverter";
+				const CALL_NAME: &'static str = "report_authored_blocks";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for ReportAuthoredBlocks {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			pub mod api {
+				pub struct TransactionApi;
+				impl TransactionApi {
+					pub fn set_points_per_service(
+						&self,
+						source: super::set_points_per_service::Source,
+						service: super::set_points_per_service::Service,
+						points: super::set_points_per_service::Points,
+					) -> ::subxt::transactions::StaticPayload<super::SetPointsPerService> {
+						::subxt::transactions::StaticPayload::new_static(
+							"StakingPointsConverter",
+							"set_points_per_service",
+							super::SetPointsPerService { source, service, points },
+							[
+								173u8, 35u8, 216u8, 37u8, 20u8, 30u8, 171u8, 137u8, 158u8, 95u8,
+								196u8, 94u8, 121u8, 54u8, 233u8, 225u8, 229u8, 195u8, 123u8, 142u8,
+								90u8, 237u8, 9u8, 154u8, 167u8, 26u8, 194u8, 138u8, 30u8, 53u8,
+								193u8, 232u8,
+							],
+						)
+					}
+					pub fn report_authored_blocks(
+						&self,
+						blocks: super::report_authored_blocks::Blocks,
+					) -> ::subxt::transactions::StaticPayload<super::ReportAuthoredBlocks> {
+						::subxt::transactions::StaticPayload::new_static(
+							"StakingPointsConverter",
+							"report_authored_blocks",
+							super::ReportAuthoredBlocks { blocks },
+							[
+								8u8, 233u8, 118u8, 131u8, 161u8, 212u8, 3u8, 78u8, 66u8, 87u8,
+								171u8, 69u8, 201u8, 42u8, 131u8, 211u8, 41u8, 116u8, 17u8, 47u8,
+								156u8, 223u8, 103u8, 42u8, 155u8, 164u8, 202u8, 16u8, 31u8, 164u8,
+								122u8, 10u8,
+							],
+						)
+					}
+				}
+			}
+		}
+		pub type Event = runtime_types::pallet_staking_async_points_converter::pallet::Event;
+		pub mod events {
+			use super::runtime_types;
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct PointsPerServiceSet {
+				pub source: points_per_service_set::Source,
+				pub service: points_per_service_set::Service,
+				pub points: points_per_service_set::Points,
+			}
+			pub mod points_per_service_set {
+				use super::runtime_types;
+				pub type Source = runtime_types::polkadot_parachain_primitives::primitives::Id;
+				pub type Service = runtime_types::sp_staking::ServiceKind;
+				pub type Points = ::core::primitive::u32;
+			}
+			impl PointsPerServiceSet {
+				const PALLET_NAME: &'static str = "StakingPointsConverter";
+				const EVENT_NAME: &'static str = "PointsPerServiceSet";
+			}
+			impl ::subxt::events::DecodeAsEvent for PointsPerServiceSet {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct BlocksCredited {
+				pub source: blocks_credited::Source,
+				pub blocks: blocks_credited::Blocks,
+			}
+			pub mod blocks_credited {
+				use super::runtime_types;
+				pub type Source = runtime_types::polkadot_parachain_primitives::primitives::Id;
+				pub type Blocks = ::core::primitive::u32;
+			}
+			impl BlocksCredited {
+				const PALLET_NAME: &'static str = "StakingPointsConverter";
+				const EVENT_NAME: &'static str = "BlocksCredited";
+			}
+			impl ::subxt::events::DecodeAsEvent for BlocksCredited {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct BlocksIgnored {
+				pub source: blocks_ignored::Source,
+				pub blocks: blocks_ignored::Blocks,
+			}
+			pub mod blocks_ignored {
+				use super::runtime_types;
+				pub type Source = runtime_types::polkadot_parachain_primitives::primitives::Id;
+				pub type Blocks = ::core::primitive::u32;
+			}
+			impl BlocksIgnored {
+				const PALLET_NAME: &'static str = "StakingPointsConverter";
+				const EVENT_NAME: &'static str = "BlocksIgnored";
+			}
+			impl ::subxt::events::DecodeAsEvent for BlocksIgnored {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+		}
+		pub mod storage {
+			use super::{root_mod, runtime_types};
+			pub struct StorageApi;
+			impl StorageApi {
+				pub fn points_per_service(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(points_per_service::input::Param0, points_per_service::input::Param1),
+					points_per_service::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"StakingPointsConverter",
+						"PointsPerService",
+						[
+							56u8, 245u8, 52u8, 74u8, 61u8, 11u8, 192u8, 185u8, 182u8, 113u8, 118u8,
+							210u8, 22u8, 67u8, 115u8, 247u8, 186u8, 192u8, 227u8, 152u8, 65u8,
+							45u8, 209u8, 220u8, 223u8, 47u8, 208u8, 242u8, 155u8, 189u8, 222u8,
+							25u8,
+						],
+					)
+				}
+			}
+			pub mod points_per_service {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = runtime_types::polkadot_parachain_primitives::primitives::Id;
+					pub type Param1 = runtime_types::sp_staking::ServiceKind;
+				}
+				pub type Output = ::core::primitive::u32;
+			}
+		}
+		pub mod constants {
+			use super::runtime_types;
+			pub struct ConstantsApi;
+			impl ConstantsApi {
+				pub fn max_points_per_service(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"StakingPointsConverter",
+						"MaxPointsPerService",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+				pub fn max_blocks_per_entry(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"StakingPointsConverter",
+						"MaxBlocksPerEntry",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
 			}
 		}
 	}
@@ -12718,10 +13955,10 @@ pub mod api {
 							"batch",
 							super::Batch { calls },
 							[
-								168u8, 79u8, 14u8, 245u8, 72u8, 88u8, 195u8, 80u8, 193u8, 198u8,
-								97u8, 133u8, 116u8, 128u8, 228u8, 217u8, 229u8, 28u8, 200u8, 173u8,
-								117u8, 80u8, 85u8, 125u8, 67u8, 73u8, 222u8, 241u8, 208u8, 27u8,
-								230u8, 182u8,
+								242u8, 136u8, 207u8, 105u8, 17u8, 82u8, 41u8, 9u8, 164u8, 140u8,
+								32u8, 208u8, 243u8, 169u8, 181u8, 93u8, 43u8, 164u8, 157u8, 247u8,
+								151u8, 234u8, 156u8, 151u8, 237u8, 241u8, 81u8, 196u8, 157u8,
+								239u8, 117u8, 21u8,
 							],
 						)
 					}
@@ -12738,10 +13975,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								208u8, 251u8, 209u8, 205u8, 70u8, 123u8, 122u8, 19u8, 165u8, 56u8,
-								26u8, 36u8, 182u8, 132u8, 122u8, 221u8, 166u8, 123u8, 41u8, 121u8,
-								190u8, 164u8, 27u8, 133u8, 44u8, 132u8, 229u8, 214u8, 134u8, 87u8,
-								56u8, 208u8,
+								72u8, 74u8, 51u8, 32u8, 53u8, 26u8, 74u8, 123u8, 84u8, 221u8,
+								105u8, 238u8, 194u8, 145u8, 87u8, 66u8, 29u8, 244u8, 247u8, 167u8,
+								174u8, 154u8, 30u8, 62u8, 11u8, 109u8, 44u8, 9u8, 164u8, 152u8,
+								174u8, 106u8,
 							],
 						)
 					}
@@ -12754,10 +13991,10 @@ pub mod api {
 							"batch_all",
 							super::BatchAll { calls },
 							[
-								146u8, 210u8, 185u8, 119u8, 213u8, 32u8, 54u8, 123u8, 94u8, 201u8,
-								192u8, 92u8, 215u8, 129u8, 181u8, 154u8, 28u8, 223u8, 30u8, 228u8,
-								85u8, 126u8, 117u8, 172u8, 97u8, 190u8, 214u8, 43u8, 31u8, 236u8,
-								163u8, 36u8,
+								251u8, 170u8, 37u8, 99u8, 80u8, 57u8, 84u8, 226u8, 115u8, 21u8,
+								3u8, 136u8, 82u8, 169u8, 148u8, 154u8, 209u8, 88u8, 109u8, 74u8,
+								235u8, 141u8, 88u8, 159u8, 165u8, 60u8, 65u8, 137u8, 5u8, 191u8,
+								91u8, 166u8,
 							],
 						)
 					}
@@ -12774,10 +14011,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								14u8, 139u8, 98u8, 119u8, 71u8, 184u8, 239u8, 200u8, 20u8, 137u8,
-								248u8, 111u8, 84u8, 98u8, 60u8, 235u8, 149u8, 218u8, 103u8, 224u8,
-								125u8, 31u8, 156u8, 117u8, 171u8, 190u8, 202u8, 104u8, 49u8, 11u8,
-								200u8, 33u8,
+								171u8, 172u8, 139u8, 28u8, 109u8, 153u8, 42u8, 68u8, 13u8, 46u8,
+								95u8, 101u8, 245u8, 114u8, 144u8, 131u8, 154u8, 105u8, 148u8,
+								246u8, 101u8, 221u8, 180u8, 103u8, 122u8, 44u8, 68u8, 116u8, 74u8,
+								157u8, 37u8, 121u8,
 							],
 						)
 					}
@@ -12790,10 +14027,10 @@ pub mod api {
 							"force_batch",
 							super::ForceBatch { calls },
 							[
-								116u8, 157u8, 153u8, 21u8, 236u8, 84u8, 172u8, 41u8, 217u8, 110u8,
-								78u8, 207u8, 113u8, 105u8, 57u8, 49u8, 53u8, 93u8, 192u8, 220u8,
-								19u8, 106u8, 105u8, 48u8, 75u8, 172u8, 52u8, 200u8, 119u8, 0u8,
-								72u8, 24u8,
+								213u8, 33u8, 25u8, 157u8, 61u8, 212u8, 201u8, 193u8, 126u8, 70u8,
+								43u8, 146u8, 150u8, 50u8, 231u8, 236u8, 236u8, 114u8, 95u8, 85u8,
+								127u8, 131u8, 167u8, 88u8, 141u8, 14u8, 16u8, 84u8, 90u8, 98u8,
+								77u8, 223u8,
 							],
 						)
 					}
@@ -12810,10 +14047,10 @@ pub mod api {
 								weight,
 							},
 							[
-								134u8, 191u8, 6u8, 183u8, 143u8, 175u8, 92u8, 162u8, 229u8, 232u8,
-								12u8, 27u8, 118u8, 107u8, 112u8, 91u8, 132u8, 133u8, 30u8, 108u8,
-								230u8, 101u8, 47u8, 39u8, 144u8, 159u8, 16u8, 47u8, 74u8, 245u8,
-								121u8, 73u8,
+								220u8, 92u8, 43u8, 214u8, 235u8, 113u8, 40u8, 224u8, 245u8, 29u8,
+								8u8, 174u8, 117u8, 0u8, 183u8, 104u8, 87u8, 29u8, 150u8, 210u8,
+								213u8, 205u8, 165u8, 235u8, 205u8, 152u8, 77u8, 44u8, 183u8, 157u8,
+								186u8, 218u8,
 							],
 						)
 					}
@@ -12830,10 +14067,10 @@ pub mod api {
 								fallback: ::subxt::alloc::boxed::Box::new(fallback),
 							},
 							[
-								16u8, 173u8, 76u8, 63u8, 34u8, 122u8, 118u8, 151u8, 4u8, 78u8,
-								96u8, 177u8, 185u8, 243u8, 2u8, 65u8, 39u8, 217u8, 66u8, 241u8,
-								251u8, 135u8, 175u8, 48u8, 157u8, 87u8, 136u8, 62u8, 101u8, 214u8,
-								205u8, 204u8,
+								2u8, 250u8, 195u8, 189u8, 236u8, 90u8, 45u8, 57u8, 47u8, 113u8,
+								90u8, 233u8, 126u8, 154u8, 129u8, 189u8, 243u8, 97u8, 86u8, 210u8,
+								21u8, 215u8, 179u8, 95u8, 91u8, 114u8, 80u8, 113u8, 254u8, 73u8,
+								101u8, 26u8,
 							],
 						)
 					}
@@ -12850,10 +14087,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								193u8, 139u8, 50u8, 114u8, 194u8, 168u8, 97u8, 65u8, 134u8, 59u8,
-								33u8, 136u8, 66u8, 255u8, 219u8, 248u8, 141u8, 139u8, 152u8, 110u8,
-								43u8, 252u8, 51u8, 178u8, 176u8, 21u8, 113u8, 136u8, 31u8, 26u8,
-								237u8, 70u8,
+								95u8, 42u8, 179u8, 113u8, 234u8, 91u8, 90u8, 126u8, 136u8, 198u8,
+								214u8, 209u8, 105u8, 7u8, 133u8, 166u8, 179u8, 232u8, 222u8, 4u8,
+								68u8, 164u8, 245u8, 246u8, 167u8, 85u8, 230u8, 66u8, 3u8, 89u8,
+								242u8, 39u8,
 							],
 						)
 					}
@@ -13218,10 +14455,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								66u8, 112u8, 181u8, 107u8, 74u8, 202u8, 98u8, 115u8, 206u8, 61u8,
-								90u8, 54u8, 124u8, 141u8, 12u8, 3u8, 34u8, 71u8, 87u8, 103u8,
-								246u8, 149u8, 247u8, 51u8, 81u8, 219u8, 147u8, 9u8, 253u8, 239u8,
-								52u8, 210u8,
+								162u8, 118u8, 153u8, 246u8, 11u8, 249u8, 222u8, 223u8, 120u8,
+								178u8, 211u8, 183u8, 225u8, 98u8, 91u8, 159u8, 13u8, 239u8, 121u8,
+								193u8, 92u8, 224u8, 36u8, 112u8, 84u8, 10u8, 237u8, 76u8, 220u8,
+								170u8, 56u8, 158u8,
 							],
 						)
 					}
@@ -13244,10 +14481,10 @@ pub mod api {
 								max_weight,
 							},
 							[
-								182u8, 145u8, 157u8, 75u8, 250u8, 96u8, 92u8, 95u8, 168u8, 106u8,
-								167u8, 114u8, 173u8, 121u8, 122u8, 204u8, 219u8, 128u8, 131u8,
-								156u8, 61u8, 177u8, 239u8, 166u8, 234u8, 79u8, 68u8, 204u8, 170u8,
-								230u8, 65u8, 197u8,
+								145u8, 10u8, 205u8, 2u8, 173u8, 88u8, 148u8, 254u8, 207u8, 51u8,
+								127u8, 119u8, 54u8, 118u8, 149u8, 228u8, 248u8, 111u8, 221u8, 68u8,
+								171u8, 81u8, 91u8, 169u8, 246u8, 170u8, 189u8, 183u8, 83u8, 237u8,
+								79u8, 203u8,
 							],
 						)
 					}
@@ -13864,10 +15101,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								12u8, 88u8, 210u8, 87u8, 26u8, 117u8, 96u8, 252u8, 43u8, 49u8,
-								120u8, 131u8, 244u8, 55u8, 98u8, 29u8, 154u8, 133u8, 58u8, 8u8,
-								73u8, 212u8, 235u8, 227u8, 204u8, 203u8, 208u8, 232u8, 159u8,
-								179u8, 161u8, 252u8,
+								213u8, 39u8, 226u8, 142u8, 232u8, 81u8, 228u8, 88u8, 8u8, 173u8,
+								206u8, 217u8, 79u8, 17u8, 248u8, 216u8, 8u8, 84u8, 140u8, 97u8,
+								113u8, 107u8, 89u8, 119u8, 26u8, 230u8, 20u8, 145u8, 84u8, 192u8,
+								203u8, 76u8,
 							],
 						)
 					}
@@ -14028,10 +15265,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								37u8, 84u8, 195u8, 95u8, 0u8, 8u8, 132u8, 47u8, 59u8, 132u8, 93u8,
-								25u8, 212u8, 111u8, 4u8, 126u8, 100u8, 218u8, 168u8, 177u8, 7u8,
-								206u8, 56u8, 42u8, 100u8, 241u8, 11u8, 141u8, 59u8, 94u8, 120u8,
-								178u8,
+								124u8, 189u8, 116u8, 12u8, 218u8, 44u8, 182u8, 41u8, 147u8, 216u8,
+								231u8, 230u8, 3u8, 178u8, 212u8, 125u8, 64u8, 160u8, 128u8, 105u8,
+								72u8, 132u8, 46u8, 203u8, 148u8, 19u8, 18u8, 155u8, 82u8, 252u8,
+								51u8, 169u8,
 							],
 						)
 					}
@@ -33635,10 +34872,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								7u8, 60u8, 226u8, 5u8, 236u8, 74u8, 211u8, 173u8, 200u8, 13u8,
-								157u8, 236u8, 73u8, 37u8, 163u8, 90u8, 166u8, 165u8, 11u8, 74u8,
-								208u8, 53u8, 12u8, 25u8, 233u8, 69u8, 245u8, 17u8, 248u8, 190u8,
-								217u8, 250u8,
+								3u8, 234u8, 112u8, 179u8, 70u8, 236u8, 102u8, 243u8, 138u8, 9u8,
+								5u8, 209u8, 207u8, 7u8, 52u8, 197u8, 7u8, 212u8, 252u8, 184u8,
+								132u8, 67u8, 142u8, 36u8, 231u8, 22u8, 25u8, 145u8, 196u8, 43u8,
+								207u8, 111u8,
 							],
 						)
 					}
@@ -46242,10 +47479,10 @@ pub mod api {
 								transaction_encoded,
 							},
 							[
-								176u8, 72u8, 127u8, 169u8, 81u8, 181u8, 183u8, 203u8, 167u8, 47u8,
-								189u8, 113u8, 44u8, 39u8, 243u8, 237u8, 126u8, 176u8, 245u8, 87u8,
-								189u8, 38u8, 25u8, 136u8, 80u8, 137u8, 23u8, 98u8, 250u8, 40u8,
-								102u8, 154u8,
+								39u8, 204u8, 180u8, 47u8, 202u8, 168u8, 80u8, 82u8, 119u8, 115u8,
+								101u8, 132u8, 87u8, 73u8, 35u8, 124u8, 178u8, 9u8, 148u8, 95u8,
+								250u8, 2u8, 230u8, 169u8, 68u8, 153u8, 244u8, 119u8, 200u8, 165u8,
+								213u8, 79u8,
 							],
 						)
 					}
@@ -46357,10 +47594,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								137u8, 243u8, 234u8, 4u8, 136u8, 49u8, 235u8, 128u8, 24u8, 73u8,
-								31u8, 126u8, 135u8, 48u8, 10u8, 169u8, 189u8, 210u8, 207u8, 246u8,
-								214u8, 65u8, 144u8, 125u8, 88u8, 220u8, 200u8, 146u8, 178u8, 153u8,
-								248u8, 225u8,
+								27u8, 117u8, 139u8, 54u8, 105u8, 230u8, 21u8, 159u8, 144u8, 206u8,
+								212u8, 21u8, 217u8, 10u8, 85u8, 114u8, 19u8, 163u8, 208u8, 63u8,
+								82u8, 56u8, 84u8, 127u8, 66u8, 197u8, 115u8, 223u8, 29u8, 241u8,
+								162u8, 106u8,
 							],
 						)
 					}
@@ -50988,6 +52225,55 @@ pub mod api {
 					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
 					pub struct UnsignedPhase;
 				}
+				pub mod validator_collation {
+					use super::runtime_types;
+					#[derive(
+						::subxt::ext::scale_decode::DecodeAsType,
+						::subxt::ext::scale_encode::EncodeAsType,
+						Debug,
+					)]
+					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+					pub struct Enabled;
+					#[derive(
+						::subxt::ext::scale_decode::DecodeAsType,
+						::subxt::ext::scale_encode::EncodeAsType,
+						Debug,
+					)]
+					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+					pub enum Parameters {
+						#[codec(index = 0)]
+                        Enabled(
+                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::validator_collation::Enabled,
+                            ::core::option::Option<::core::primitive::bool>,
+                        ),
+                    }
+					#[derive(
+						::subxt::ext::scale_decode::DecodeAsType,
+						::subxt::ext::scale_encode::EncodeAsType,
+						Debug,
+					)]
+					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+					pub enum ParametersKey {
+						#[codec(index = 0)]
+                        Enabled(
+                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::validator_collation::Enabled,
+                        ),
+                    }
+					#[derive(
+						::subxt::ext::scale_decode::DecodeAsType,
+						::subxt::ext::scale_encode::EncodeAsType,
+						Debug,
+					)]
+					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+					pub enum ParametersValue {
+						#[codec(index = 0)]
+						Enabled(::core::primitive::bool),
+					}
+				}
 			}
 			pub mod governance {
 				use super::runtime_types;
@@ -51337,6 +52623,14 @@ pub mod api {
                 ),
                 #[codec(index = 22)]
                 Session(runtime_types::pallet_session::pallet::Call),
+                #[codec(index = 25)]
+                ValidatorCollators(
+                    runtime_types::pallet_validator_collators::pallet::Call,
+                ),
+                #[codec(index = 28)]
+                StakingPointsConverter(
+                    runtime_types::pallet_staking_async_points_converter::pallet::Call,
+                ),
                 #[codec(index = 30)]
                 XcmpQueue(runtime_types::cumulus_pallet_xcmp_queue::pallet::Call),
                 #[codec(index = 31)]
@@ -51470,6 +52764,12 @@ pub mod api {
 				CollatorSelection(runtime_types::pallet_collator_selection::pallet::Error),
 				#[codec(index = 22)]
 				Session(runtime_types::pallet_session::pallet::Error),
+				#[codec(index = 25)]
+				ValidatorCollators(runtime_types::pallet_validator_collators::pallet::Error),
+				#[codec(index = 28)]
+				StakingPointsConverter(
+					runtime_types::pallet_staking_async_points_converter::pallet::Error,
+				),
 				#[codec(index = 30)]
 				XcmpQueue(runtime_types::cumulus_pallet_xcmp_queue::pallet::Error),
 				#[codec(index = 31)]
@@ -51605,6 +52905,18 @@ pub mod api {
                 ),
                 #[codec(index = 22)]
                 Session(runtime_types::pallet_session::pallet::Event),
+                #[codec(index = 25)]
+                ValidatorCollators(
+                    runtime_types::pallet_validator_collators::pallet::Event,
+                ),
+                #[codec(index = 26)]
+                ValidatorSetAnnouncer(
+                    runtime_types::pallet_validator_set_announcer::pallet::Event,
+                ),
+                #[codec(index = 28)]
+                StakingPointsConverter(
+                    runtime_types::pallet_staking_async_points_converter::pallet::Event,
+                ),
                 #[codec(index = 30)]
                 XcmpQueue(runtime_types::cumulus_pallet_xcmp_queue::pallet::Event),
                 #[codec(index = 31)]
@@ -51780,6 +53092,10 @@ pub mod api {
                 Individuality(
                     runtime_types::asset_hub_polkadot_runtime::dynamic_params::individuality::Parameters,
                 ),
+                #[codec(index = 4)]
+                ValidatorCollation(
+                    runtime_types::asset_hub_polkadot_runtime::dynamic_params::validator_collation::Parameters,
+                ),
             }
 			#[derive(
 				::subxt::ext::scale_decode::DecodeAsType,
@@ -51804,6 +53120,10 @@ pub mod api {
                 #[codec(index = 3)]
                 Individuality(
                     runtime_types::asset_hub_polkadot_runtime::dynamic_params::individuality::ParametersKey,
+                ),
+                #[codec(index = 4)]
+                ValidatorCollation(
+                    runtime_types::asset_hub_polkadot_runtime::dynamic_params::validator_collation::ParametersKey,
                 ),
             }
 			#[derive(
@@ -51830,6 +53150,10 @@ pub mod api {
                 Individuality(
                     runtime_types::asset_hub_polkadot_runtime::dynamic_params::individuality::ParametersValue,
                 ),
+                #[codec(index = 4)]
+                ValidatorCollation(
+                    runtime_types::asset_hub_polkadot_runtime::dynamic_params::validator_collation::ParametersValue,
+                ),
             }
 			#[derive(
 				::subxt::ext::scale_decode::DecodeAsType,
@@ -51848,6 +53172,7 @@ pub mod api {
 			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
 			pub struct SessionKeys {
 				pub aura: runtime_types::sp_consensus_aura::ed25519::app_ed25519::Public,
+				pub authority_discovery: runtime_types::sp_authority_discovery::app::Public,
 			}
 		}
 		pub mod assets_common {
@@ -63048,6 +64373,72 @@ pub mod api {
 				pub blocked: ::core::primitive::bool,
 			}
 		}
+		pub mod pallet_staking_async_points_converter {
+			use super::runtime_types;
+			pub mod pallet {
+				use super::runtime_types;
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Call {
+					#[codec(index = 0)]
+					set_points_per_service {
+						source: runtime_types::polkadot_parachain_primitives::primitives::Id,
+						service: runtime_types::sp_staking::ServiceKind,
+						points: ::core::primitive::u32,
+					},
+					#[codec(index = 1)]
+					report_authored_blocks {
+						blocks: ::subxt::alloc::vec::Vec<(
+							::subxt::utils::AccountId32,
+							::core::primitive::u32,
+						)>,
+					},
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Error {
+					#[codec(index = 0)]
+					PointsPerServiceTooHigh,
+					#[codec(index = 1)]
+					RelayConsensusNotWeighted,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Event {
+					#[codec(index = 0)]
+					PointsPerServiceSet {
+						source: runtime_types::polkadot_parachain_primitives::primitives::Id,
+						service: runtime_types::sp_staking::ServiceKind,
+						points: ::core::primitive::u32,
+					},
+					#[codec(index = 1)]
+					BlocksCredited {
+						source: runtime_types::polkadot_parachain_primitives::primitives::Id,
+						blocks: ::core::primitive::u32,
+					},
+					#[codec(index = 2)]
+					BlocksIgnored {
+						source: runtime_types::polkadot_parachain_primitives::primitives::Id,
+						blocks: ::core::primitive::u32,
+					},
+				}
+			}
+		}
 		pub mod pallet_staking_async_rc_client {
 			use super::runtime_types;
 			pub mod pallet {
@@ -64006,6 +65397,205 @@ pub mod api {
 					IfElseMainSuccess,
 					#[codec(index = 7)]
 					IfElseFallbackCalled { main_error: runtime_types::sp_runtime::DispatchError },
+				}
+			}
+		}
+		pub mod pallet_validator_collators {
+			use super::runtime_types;
+			pub mod pallet {
+				use super::runtime_types;
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Call {
+					#[codec(index = 0)]
+					set_validators {
+						era: ::core::primitive::u32,
+						validators:
+							runtime_types::bounded_collections::bounded_btree_set::BoundedBTreeSet<
+								::subxt::utils::AccountId32,
+							>,
+					},
+					#[codec(index = 1)]
+					set_max_collators {
+						max: runtime_types::pallet_validator_collators::pallet::CollatorDraw,
+					},
+					#[codec(index = 2)]
+					set_report_period { period: ::core::primitive::u32 },
+					#[codec(index = 3)]
+					set_expected_era_duration { duration: ::core::primitive::u64 },
+					#[codec(index = 4)]
+					set_report_margin { margin: ::core::primitive::u64 },
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum CollatorDraw {
+					#[codec(index = 0)]
+					All,
+					#[codec(index = 1)]
+					UpTo(::core::primitive::u32),
+					#[codec(index = 2)]
+					None,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub struct EraCollators {
+					pub era: ::core::primitive::u32,
+					pub collators: runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::subxt::utils::AccountId32,
+					>,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub struct EraValidatorSet {
+					pub era: ::core::primitive::u32,
+					pub validators:
+						runtime_types::bounded_collections::bounded_btree_set::BoundedBTreeSet<
+							::subxt::utils::AccountId32,
+						>,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Error {
+					#[codec(index = 0)]
+					StaleEra,
+					#[codec(index = 1)]
+					TooManyValidators,
+					#[codec(index = 2)]
+					ZeroReportPeriod,
+					#[codec(index = 3)]
+					ZeroExpectedEraDuration,
+					#[codec(index = 4)]
+					ZeroReportMargin,
+					#[codec(index = 5)]
+					ReportMarginTooHigh,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Event {
+					#[codec(index = 0)]
+					ValidatorSetReceived {
+						era: ::core::primitive::u32,
+						count: ::core::primitive::u32,
+					},
+					#[codec(index = 1)]
+					MaxCollatorsSet {
+						max: runtime_types::pallet_validator_collators::pallet::CollatorDraw,
+					},
+					#[codec(index = 2)]
+					NothingToDraw,
+					#[codec(index = 3)]
+					CollatorsDrawn {
+						era: ::core::primitive::u32,
+						external_len: ::core::primitive::u32,
+						drawn_len: ::core::primitive::u32,
+						new_external: ::core::primitive::bool,
+					},
+					#[codec(index = 4)]
+					ReportPeriodSet { period: ::core::primitive::u32 },
+					#[codec(index = 5)]
+					BlocksReported {
+						authors: ::core::primitive::u32,
+						reported: ::core::primitive::u32,
+					},
+					#[codec(index = 6)]
+					BlocksReportFailed {
+						kept: ::core::primitive::u32,
+						dropped: ::core::primitive::u32,
+					},
+					#[codec(index = 7)]
+					ExpectedEraDurationSet { duration: ::core::primitive::u64 },
+					#[codec(index = 8)]
+					ReportMarginSet { margin: ::core::primitive::u64 },
+					#[codec(index = 9)]
+					Unexpected(runtime_types::pallet_validator_collators::pallet::UnexpectedKind),
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum RotationState {
+					#[codec(index = 0)]
+					Idle,
+					#[codec(index = 1)]
+					AwaitingQueue,
+					#[codec(index = 2)]
+					AwaitingEnactment,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum UnexpectedKind {
+					#[codec(index = 0)]
+					NoPreviousDrawSet,
+					#[codec(index = 1)]
+					StoredSetUndecodable,
+				}
+			}
+		}
+		pub mod pallet_validator_set_announcer {
+			use super::runtime_types;
+			pub mod pallet {
+				use super::runtime_types;
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Event {
+					#[codec(index = 0)]
+					AnnouncementSent {
+						destination: runtime_types::polkadot_parachain_primitives::primitives::Id,
+						era: ::core::primitive::u32,
+					},
+					#[codec(index = 1)]
+					AnnouncementFailed {
+						destination: runtime_types::polkadot_parachain_primitives::primitives::Id,
+						era: ::core::primitive::u32,
+					},
+					#[codec(index = 2)]
+					AnnouncementRejected {
+						era: ::core::primitive::u32,
+						error: runtime_types::sp_runtime::DispatchError,
+					},
 				}
 			}
 		}
@@ -65412,6 +67002,20 @@ pub mod api {
 				Overflow,
 				#[codec(index = 2)]
 				DivisionByZero,
+			}
+		}
+		pub mod sp_authority_discovery {
+			use super::runtime_types;
+			pub mod app {
+				use super::runtime_types;
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub struct Public(pub [::core::primitive::u8; 32usize]);
 			}
 		}
 		pub mod sp_consensus_aura {
