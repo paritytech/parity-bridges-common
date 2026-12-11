@@ -19,7 +19,7 @@
 //! EXECUTED COMMAND:
 //! /__w/parity-bridges-common/parity-bridges-common/tools/runtime-codegen/target/release/
 //! runtime-codegen --full --from-wasm-file
-//! /tmp/tmp.msIibf3G8B/bridge-hub-polkadot_runtime-v2007001.compact.compressed.wasm
+//! /tmp/tmp.vob1NjApXC/bridge-hub-polkadot_runtime-v2007002.compact.compressed.wasm
 
 #[allow(dead_code, missing_docs, unused_imports, non_camel_case_types, unreachable_patterns)]
 #[allow(clippy::all)]
