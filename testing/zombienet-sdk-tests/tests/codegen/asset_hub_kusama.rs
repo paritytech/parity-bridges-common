@@ -19,7 +19,7 @@
 //! EXECUTED COMMAND:
 //! /__w/parity-bridges-common/parity-bridges-common/tools/runtime-codegen/target/release/
 //! runtime-codegen --full --from-wasm-file
-//! /tmp/tmp.RLRuA6VKoY/asset-hub-kusama_runtime-v2007001.compact.compressed.wasm
+//! /tmp/tmp.sTmjwcwrm5/asset-hub-kusama_runtime-v2007002.compact.compressed.wasm
 
 #[allow(dead_code, missing_docs, unused_imports, non_camel_case_types, unreachable_patterns)]
 #[allow(clippy::all)]
@@ -612,9 +612,9 @@ pub mod api {
 			.hash();
 		runtime_metadata_hash ==
 			[
-				47u8, 10u8, 230u8, 151u8, 221u8, 136u8, 177u8, 180u8, 222u8, 81u8, 108u8, 191u8,
-				64u8, 146u8, 108u8, 103u8, 78u8, 59u8, 212u8, 35u8, 7u8, 17u8, 222u8, 5u8, 233u8,
-				99u8, 190u8, 223u8, 34u8, 107u8, 149u8, 207u8,
+				42u8, 19u8, 125u8, 234u8, 40u8, 173u8, 175u8, 30u8, 249u8, 66u8, 11u8, 100u8,
+				193u8, 196u8, 29u8, 61u8, 92u8, 180u8, 131u8, 22u8, 30u8, 195u8, 40u8, 35u8, 162u8,
+				220u8, 124u8, 89u8, 161u8, 111u8, 111u8, 212u8,
 			]
 	}
 	pub mod system {
@@ -33049,10 +33049,9 @@ pub mod api {
 						"Revive",
 						"AccountInfoOf",
 						[
-							123u8, 148u8, 217u8, 213u8, 222u8, 43u8, 19u8, 238u8, 249u8, 37u8,
-							107u8, 135u8, 23u8, 151u8, 166u8, 171u8, 229u8, 186u8, 39u8, 247u8,
-							160u8, 139u8, 91u8, 96u8, 241u8, 157u8, 250u8, 74u8, 134u8, 57u8, 83u8,
-							202u8,
+							224u8, 148u8, 166u8, 97u8, 67u8, 49u8, 65u8, 92u8, 220u8, 32u8, 224u8,
+							35u8, 248u8, 33u8, 81u8, 129u8, 78u8, 160u8, 53u8, 66u8, 114u8, 109u8,
+							171u8, 9u8, 251u8, 88u8, 64u8, 36u8, 128u8, 131u8, 31u8, 180u8,
 						],
 					)
 				}
@@ -33067,10 +33066,10 @@ pub mod api {
 						"Revive",
 						"NativeDepositOf",
 						[
-							25u8, 77u8, 255u8, 79u8, 112u8, 172u8, 99u8, 104u8, 53u8, 32u8, 76u8,
-							159u8, 2u8, 181u8, 149u8, 115u8, 236u8, 67u8, 100u8, 122u8, 22u8,
-							137u8, 197u8, 109u8, 59u8, 179u8, 88u8, 181u8, 168u8, 104u8, 135u8,
-							127u8,
+							244u8, 211u8, 219u8, 107u8, 72u8, 250u8, 46u8, 168u8, 141u8, 20u8,
+							27u8, 55u8, 242u8, 21u8, 36u8, 195u8, 200u8, 100u8, 101u8, 207u8,
+							150u8, 45u8, 201u8, 46u8, 219u8, 107u8, 127u8, 63u8, 116u8, 48u8,
+							154u8, 39u8,
 						],
 					)
 				}
@@ -59388,6 +59387,8 @@ pub mod api {
 					CannotTerminateDelegatedAccount,
 					#[codec(index = 69)]
 					ReceiptTooLarge,
+					#[codec(index = 70)]
+					MigrationsOngoing,
 				}
 				#[derive(
 					::subxt::ext::scale_decode::DecodeAsType,
