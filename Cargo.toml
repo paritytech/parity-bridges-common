@@ -83,9 +83,9 @@ tokio = { version = "1", features = ["macros", "process", "rt-multi-thread", "ti
 zombienet-sdk = "=0.7.2"
 zombienet-orchestrator = "=0.7.2"
 zombienet-provider = "=0.7.2"
-zombienet-configuration = "=0.7.2"
-zombienet-support = "=0.7.3"
-zombienet-prom-metrics-parser = "=0.7.3"
+zombienet-configuration = "=0.7.3"
+zombienet-support = "=0.7.4"
+zombienet-prom-metrics-parser = "=0.7.4"
 bp-bridge-hub-polkadot = { path = "./chains/chain-bridge-hub-polkadot" }
 bp-header-chain = { git = "https://github.com/paritytech/polkadot-sdk", branch = "master" }
 bp-messages = { git = "https://github.com/paritytech/polkadot-sdk", branch = "master" }
