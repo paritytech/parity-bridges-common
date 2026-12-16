@@ -15,6 +15,11 @@ on:
           - 'BridgeHubPolkadot'
           - 'BridgeHubKusama'
         default: 'BridgeHubKusama'
+      relayer_version:
+        description: 'substrate-relay version (e.g. 1.8.42). Empty = next free patch version.'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -179,30 +184,83 @@ jobs:
           echo "Pinned ${tag_var}=${RUNTIME_VERSION}:"
           grep FELLOWS_RUNTIMES_TAG .github/env
 
-      - name: Bump minor version in Cargo.toml
+      - name: Bump substrate-relay version
         id: bump-version
+        env:
+          REQUESTED_VERSION: ${{ github.event.inputs.relayer_version }}
+          RUNTIME_NAME: ${{ env.RUNTIME_NAME }}
+          RUNTIME_VERSION: ${{ env.RUNTIME_VERSION }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -eu
           # Populate the cargo cache (incl. polkadot-sdk git deps) so the offline
           # `cargo update` below can resolve. Runs before the version bump so the
           # `--locked` check still sees a matching Cargo.lock. No recompile.
           cargo fetch --locked
 
-          # Get current version and bump minor version
-          current_version=$(grep '^version = ' substrate-relay/Cargo.toml | cut -d'"' -f2)
-          major=$(echo "$current_version" | cut -d. -f1)
-          minor=$(echo "$current_version" | cut -d. -f2)
-          patch=$(echo "$current_version" | cut -d. -f3)
+          version_of() { sed -n 's/^version = "\(.*\)"/\1/p' | head -n1; }
+          max_version() { printf '%s\n' "$@" | sort -V | tail -n1; }
 
-          # Increment patch version
-          new_patch=$((patch + 1))
-          new_version="$major.$minor.$new_patch"
-          echo "RELAYER_VERSION=$new_version" >> $GITHUB_OUTPUT
+          current_version=$(version_of < substrate-relay/Cargo.toml)
+          echo "Current substrate-relay version on master: $current_version"
 
-          echo "Bumping relayer version from $current_version to $new_version"
-          sed -i "s/version = \"$current_version\"/version = \"$new_version\"/" substrate-relay/Cargo.toml
+          # Versions taken by other open release PRs, so parallel runs don't pick the same one.
+          own_branch="release/${RUNTIME_NAME}-${RUNTIME_VERSION}"
+          pending_versions=""
+          for branch in $(gh pr list --repo "$GITHUB_REPOSITORY" --state open --base master \
+              --json headRefName --jq '.[].headRefName | select(startswith("release/"))'); do
+            [ "$branch" = "$own_branch" ] && continue
+            v=$(gh api -H 'Accept: application/vnd.github.raw' \
+              "repos/$GITHUB_REPOSITORY/contents/substrate-relay/Cargo.toml?ref=$branch" | version_of)
+            if [ -z "$v" ]; then
+              echo "::error::Could not read the substrate-relay version of open release PR $branch"
+              exit 1
+            fi
+            echo "Open release PR $branch claims substrate-relay $v"
+            pending_versions="$pending_versions $v"
+          done
+          highest_claimed=$(max_version "$current_version" $pending_versions)
+
+          if [ -n "$REQUESTED_VERSION" ]; then
+            new_version="${REQUESTED_VERSION#v}"
+            if ! echo "$new_version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+              echo "::error::relayer_version '$REQUESTED_VERSION' is not of the form X.Y.Z"
+              exit 1
+            fi
+            if [ "$new_version" = "$current_version" ] \
+                || [ "$(max_version "$current_version" "$new_version")" != "$new_version" ]; then
+              echo "::error::relayer_version $new_version must be greater than master's $current_version"
+              exit 1
+            fi
+            for v in $pending_versions; do
+              if [ "$v" = "$new_version" ]; then
+                echo "::error::relayer_version $new_version is already claimed by an open release PR"
+                exit 1
+              fi
+            done
+          else
+            major=$(echo "$highest_claimed" | cut -d. -f1)
+            minor=$(echo "$highest_claimed" | cut -d. -f2)
+            patch=$(echo "$highest_claimed" | cut -d. -f3)
+            new_version="$major.$minor.$((patch + 1))"
+          fi
+
+          echo "Bumping substrate-relay version from $current_version to $new_version"
+          sed -i "0,/^version = \".*\"/s//version = \"$new_version\"/" substrate-relay/Cargo.toml
+          if [ "$(version_of < substrate-relay/Cargo.toml)" != "$new_version" ]; then
+            echo "::error::Failed to set substrate-relay version to $new_version"
+            exit 1
+          fi
 
           # Refresh Cargo.lock for the bumped workspace member only (no network, no recompile).
           cargo update -p substrate-relay --offline
+          if ! grep -A1 '^name = "substrate-relay"$' Cargo.lock | grep -qx "version = \"$new_version\""; then
+            echo "::error::Cargo.lock does not record substrate-relay $new_version"
+            exit 1
+          fi
+
+          echo "RELAYER_VERSION=$new_version" >> "$GITHUB_ENV"
+          echo "RELAYER_VERSION=$new_version" >> "$GITHUB_OUTPUT"
 
       - name: Format code
         run: cargo +nightly fmt --all
@@ -233,7 +291,7 @@ jobs:
 
             Changes:
             - Updated spec version in client files
-            - Bumped substrate-relay minor version
+            - Bumped substrate-relay version to v${{ env.RELAYER_VERSION }}
             - Regenerated runtime code
             - Regenerated zombienet test codegen and pinned the Fellows runtimes tag in `.github/env`
             - Applied formatting fixes
