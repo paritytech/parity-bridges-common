@@ -19,7 +19,7 @@
 //! EXECUTED COMMAND:
 //! /__w/parity-bridges-common/parity-bridges-common/tools/runtime-codegen/target/release/
 //! runtime-codegen --full --from-wasm-file
-//! /tmp/tmp.msIibf3G8B/asset-hub-polkadot_runtime-v2007001.compact.compressed.wasm
+//! /tmp/tmp.vob1NjApXC/asset-hub-polkadot_runtime-v2007002.compact.compressed.wasm
 
 #[allow(dead_code, missing_docs, unused_imports, non_camel_case_types, unreachable_patterns)]
 #[allow(clippy::all)]
@@ -29,7 +29,7 @@ pub mod api {
 	mod root_mod {
 		pub use super::*;
 	}
-	pub static PALLETS: [&str; 74usize] = [
+	pub static PALLETS: [&str; 76usize] = [
 		"System",
 		"ParachainSystem",
 		"Timestamp",
@@ -103,6 +103,8 @@ pub mod api {
 		"OriginRestriction",
 		"NetworkSuffix",
 		"PgasAllowance",
+		"TxPause",
+		"KillSwitch",
 		"AhOps",
 	];
 	pub static RUNTIME_APIS: [&str; 0usize] = [];
@@ -295,6 +297,12 @@ pub mod api {
 		}
 		pub fn dotns_gateway(&self) -> dotns_gateway::constants::ConstantsApi {
 			dotns_gateway::constants::ConstantsApi
+		}
+		pub fn tx_pause(&self) -> tx_pause::constants::ConstantsApi {
+			tx_pause::constants::ConstantsApi
+		}
+		pub fn kill_switch(&self) -> kill_switch::constants::ConstantsApi {
+			kill_switch::constants::ConstantsApi
 		}
 	}
 	pub struct StorageApi;
@@ -494,6 +502,12 @@ pub mod api {
 		pub fn network_suffix(&self) -> network_suffix::storage::StorageApi {
 			network_suffix::storage::StorageApi
 		}
+		pub fn tx_pause(&self) -> tx_pause::storage::StorageApi {
+			tx_pause::storage::StorageApi
+		}
+		pub fn kill_switch(&self) -> kill_switch::storage::StorageApi {
+			kill_switch::storage::StorageApi
+		}
 		pub fn ah_ops(&self) -> ah_ops::storage::StorageApi {
 			ah_ops::storage::StorageApi
 		}
@@ -678,6 +692,12 @@ pub mod api {
 		pub fn network_suffix(&self) -> network_suffix::calls::api::TransactionApi {
 			network_suffix::calls::api::TransactionApi
 		}
+		pub fn tx_pause(&self) -> tx_pause::calls::api::TransactionApi {
+			tx_pause::calls::api::TransactionApi
+		}
+		pub fn kill_switch(&self) -> kill_switch::calls::api::TransactionApi {
+			kill_switch::calls::api::TransactionApi
+		}
 		pub fn ah_ops(&self) -> ah_ops::calls::api::TransactionApi {
 			ah_ops::calls::api::TransactionApi
 		}
@@ -693,9 +713,9 @@ pub mod api {
 			.hash();
 		runtime_metadata_hash ==
 			[
-				31u8, 239u8, 223u8, 134u8, 38u8, 91u8, 90u8, 140u8, 244u8, 21u8, 46u8, 89u8, 203u8,
-				78u8, 133u8, 35u8, 196u8, 212u8, 130u8, 37u8, 191u8, 92u8, 105u8, 192u8, 112u8,
-				186u8, 2u8, 135u8, 88u8, 149u8, 124u8, 212u8,
+				220u8, 101u8, 192u8, 160u8, 208u8, 248u8, 180u8, 210u8, 116u8, 129u8, 163u8, 138u8,
+				254u8, 219u8, 119u8, 237u8, 105u8, 98u8, 207u8, 90u8, 132u8, 68u8, 147u8, 92u8,
+				242u8, 218u8, 2u8, 240u8, 234u8, 119u8, 220u8, 201u8,
 			]
 	}
 	pub mod system {
@@ -1618,10 +1638,10 @@ pub mod api {
 						"System",
 						"Events",
 						[
-							202u8, 112u8, 39u8, 29u8, 107u8, 62u8, 152u8, 128u8, 123u8, 185u8,
-							150u8, 122u8, 85u8, 177u8, 49u8, 152u8, 156u8, 153u8, 228u8, 26u8,
-							227u8, 103u8, 152u8, 51u8, 32u8, 241u8, 230u8, 85u8, 176u8, 151u8,
-							188u8, 194u8,
+							49u8, 136u8, 234u8, 244u8, 21u8, 251u8, 115u8, 48u8, 109u8, 185u8,
+							216u8, 238u8, 118u8, 93u8, 123u8, 36u8, 29u8, 107u8, 13u8, 32u8, 74u8,
+							21u8, 108u8, 174u8, 86u8, 82u8, 54u8, 202u8, 174u8, 242u8, 130u8,
+							147u8,
 						],
 					)
 				}
@@ -3881,10 +3901,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								130u8, 162u8, 113u8, 246u8, 245u8, 227u8, 21u8, 31u8, 105u8, 243u8,
-								96u8, 243u8, 116u8, 30u8, 15u8, 80u8, 230u8, 123u8, 198u8, 83u8,
-								108u8, 147u8, 33u8, 153u8, 19u8, 126u8, 246u8, 117u8, 206u8, 10u8,
-								66u8, 71u8,
+								211u8, 176u8, 185u8, 1u8, 33u8, 202u8, 206u8, 154u8, 11u8, 156u8,
+								64u8, 111u8, 45u8, 28u8, 215u8, 95u8, 72u8, 219u8, 40u8, 84u8,
+								57u8, 99u8, 125u8, 205u8, 41u8, 182u8, 124u8, 51u8, 58u8, 161u8,
+								8u8, 217u8,
 							],
 						)
 					}
@@ -3924,10 +3944,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								172u8, 237u8, 104u8, 174u8, 214u8, 214u8, 196u8, 118u8, 198u8,
-								25u8, 194u8, 33u8, 207u8, 42u8, 241u8, 48u8, 14u8, 67u8, 4u8,
-								236u8, 157u8, 143u8, 195u8, 107u8, 140u8, 91u8, 28u8, 185u8, 74u8,
-								35u8, 88u8, 70u8,
+								147u8, 21u8, 67u8, 245u8, 139u8, 122u8, 36u8, 188u8, 182u8, 3u8,
+								41u8, 49u8, 74u8, 182u8, 131u8, 6u8, 32u8, 82u8, 128u8, 107u8,
+								192u8, 93u8, 229u8, 188u8, 164u8, 50u8, 105u8, 134u8, 40u8, 26u8,
+								109u8, 235u8,
 							],
 						)
 					}
@@ -3964,10 +3984,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								186u8, 157u8, 47u8, 216u8, 39u8, 1u8, 18u8, 254u8, 132u8, 58u8,
-								205u8, 116u8, 67u8, 187u8, 238u8, 130u8, 187u8, 233u8, 191u8,
-								115u8, 1u8, 84u8, 105u8, 127u8, 133u8, 188u8, 166u8, 16u8, 145u8,
-								34u8, 77u8, 78u8,
+								155u8, 253u8, 195u8, 121u8, 199u8, 7u8, 244u8, 221u8, 182u8, 253u8,
+								75u8, 66u8, 99u8, 159u8, 33u8, 200u8, 148u8, 127u8, 104u8, 179u8,
+								155u8, 68u8, 42u8, 156u8, 124u8, 184u8, 40u8, 164u8, 97u8, 12u8,
+								59u8, 143u8,
 							],
 						)
 					}
@@ -3990,10 +4010,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								206u8, 106u8, 196u8, 64u8, 68u8, 183u8, 142u8, 126u8, 240u8, 144u8,
-								78u8, 173u8, 21u8, 168u8, 190u8, 123u8, 102u8, 94u8, 214u8, 141u8,
-								206u8, 56u8, 1u8, 211u8, 4u8, 79u8, 89u8, 250u8, 235u8, 23u8,
-								220u8, 160u8,
+								157u8, 4u8, 138u8, 127u8, 192u8, 30u8, 2u8, 186u8, 211u8, 179u8,
+								194u8, 141u8, 79u8, 40u8, 195u8, 158u8, 79u8, 161u8, 83u8, 96u8,
+								175u8, 29u8, 71u8, 191u8, 221u8, 127u8, 225u8, 195u8, 25u8, 109u8,
+								254u8, 202u8,
 							],
 						)
 					}
@@ -4524,10 +4544,10 @@ pub mod api {
 							"set_parameter",
 							super::SetParameter { key_value },
 							[
-								81u8, 53u8, 162u8, 102u8, 241u8, 205u8, 135u8, 79u8, 72u8, 81u8,
-								65u8, 171u8, 51u8, 241u8, 204u8, 145u8, 231u8, 251u8, 65u8, 88u8,
-								54u8, 255u8, 225u8, 237u8, 22u8, 61u8, 148u8, 255u8, 53u8, 178u8,
-								80u8, 124u8,
+								63u8, 40u8, 111u8, 2u8, 57u8, 207u8, 29u8, 219u8, 88u8, 69u8,
+								140u8, 158u8, 10u8, 117u8, 18u8, 192u8, 137u8, 148u8, 175u8, 166u8,
+								241u8, 228u8, 72u8, 82u8, 190u8, 156u8, 252u8, 84u8, 212u8, 110u8,
+								118u8, 111u8,
 							],
 						)
 					}
@@ -4584,10 +4604,10 @@ pub mod api {
 						"Parameters",
 						"Parameters",
 						[
-							82u8, 130u8, 68u8, 230u8, 119u8, 78u8, 116u8, 44u8, 103u8, 128u8,
-							182u8, 107u8, 18u8, 218u8, 26u8, 67u8, 80u8, 146u8, 32u8, 46u8, 158u8,
-							223u8, 183u8, 202u8, 29u8, 132u8, 164u8, 185u8, 220u8, 10u8, 143u8,
-							239u8,
+							192u8, 121u8, 159u8, 170u8, 217u8, 153u8, 200u8, 110u8, 80u8, 72u8,
+							18u8, 17u8, 82u8, 149u8, 64u8, 15u8, 132u8, 192u8, 138u8, 190u8, 172u8,
+							185u8, 28u8, 76u8, 61u8, 154u8, 249u8, 229u8, 211u8, 121u8, 101u8,
+							61u8,
 						],
 					)
 				}
@@ -13955,10 +13975,10 @@ pub mod api {
 							"batch",
 							super::Batch { calls },
 							[
-								242u8, 136u8, 207u8, 105u8, 17u8, 82u8, 41u8, 9u8, 164u8, 140u8,
-								32u8, 208u8, 243u8, 169u8, 181u8, 93u8, 43u8, 164u8, 157u8, 247u8,
-								151u8, 234u8, 156u8, 151u8, 237u8, 241u8, 81u8, 196u8, 157u8,
-								239u8, 117u8, 21u8,
+								196u8, 200u8, 108u8, 191u8, 84u8, 86u8, 252u8, 197u8, 123u8, 4u8,
+								187u8, 181u8, 23u8, 145u8, 213u8, 143u8, 148u8, 73u8, 177u8, 50u8,
+								94u8, 222u8, 37u8, 169u8, 237u8, 194u8, 192u8, 250u8, 244u8, 85u8,
+								187u8, 151u8,
 							],
 						)
 					}
@@ -13975,10 +13995,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								72u8, 74u8, 51u8, 32u8, 53u8, 26u8, 74u8, 123u8, 84u8, 221u8,
-								105u8, 238u8, 194u8, 145u8, 87u8, 66u8, 29u8, 244u8, 247u8, 167u8,
-								174u8, 154u8, 30u8, 62u8, 11u8, 109u8, 44u8, 9u8, 164u8, 152u8,
-								174u8, 106u8,
+								167u8, 184u8, 60u8, 75u8, 249u8, 235u8, 18u8, 158u8, 63u8, 33u8,
+								139u8, 81u8, 77u8, 134u8, 183u8, 100u8, 155u8, 65u8, 250u8, 232u8,
+								86u8, 126u8, 20u8, 140u8, 22u8, 109u8, 108u8, 72u8, 248u8, 120u8,
+								122u8, 47u8,
 							],
 						)
 					}
@@ -13991,10 +14011,10 @@ pub mod api {
 							"batch_all",
 							super::BatchAll { calls },
 							[
-								251u8, 170u8, 37u8, 99u8, 80u8, 57u8, 84u8, 226u8, 115u8, 21u8,
-								3u8, 136u8, 82u8, 169u8, 148u8, 154u8, 209u8, 88u8, 109u8, 74u8,
-								235u8, 141u8, 88u8, 159u8, 165u8, 60u8, 65u8, 137u8, 5u8, 191u8,
-								91u8, 166u8,
+								49u8, 213u8, 94u8, 207u8, 14u8, 105u8, 210u8, 139u8, 28u8, 147u8,
+								13u8, 36u8, 96u8, 97u8, 179u8, 106u8, 109u8, 174u8, 41u8, 177u8,
+								173u8, 43u8, 118u8, 214u8, 92u8, 143u8, 49u8, 128u8, 14u8, 203u8,
+								69u8, 76u8,
 							],
 						)
 					}
@@ -14011,10 +14031,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								171u8, 172u8, 139u8, 28u8, 109u8, 153u8, 42u8, 68u8, 13u8, 46u8,
-								95u8, 101u8, 245u8, 114u8, 144u8, 131u8, 154u8, 105u8, 148u8,
-								246u8, 101u8, 221u8, 180u8, 103u8, 122u8, 44u8, 68u8, 116u8, 74u8,
-								157u8, 37u8, 121u8,
+								26u8, 191u8, 161u8, 163u8, 80u8, 233u8, 82u8, 99u8, 155u8, 224u8,
+								251u8, 119u8, 203u8, 205u8, 31u8, 3u8, 27u8, 71u8, 149u8, 2u8,
+								106u8, 120u8, 191u8, 176u8, 93u8, 90u8, 200u8, 53u8, 86u8, 140u8,
+								102u8, 206u8,
 							],
 						)
 					}
@@ -14027,10 +14047,10 @@ pub mod api {
 							"force_batch",
 							super::ForceBatch { calls },
 							[
-								213u8, 33u8, 25u8, 157u8, 61u8, 212u8, 201u8, 193u8, 126u8, 70u8,
-								43u8, 146u8, 150u8, 50u8, 231u8, 236u8, 236u8, 114u8, 95u8, 85u8,
-								127u8, 131u8, 167u8, 88u8, 141u8, 14u8, 16u8, 84u8, 90u8, 98u8,
-								77u8, 223u8,
+								178u8, 179u8, 218u8, 131u8, 91u8, 87u8, 192u8, 119u8, 17u8, 5u8,
+								254u8, 236u8, 3u8, 193u8, 254u8, 214u8, 57u8, 48u8, 54u8, 20u8,
+								128u8, 41u8, 5u8, 32u8, 144u8, 149u8, 189u8, 129u8, 159u8, 207u8,
+								22u8, 73u8,
 							],
 						)
 					}
@@ -14047,10 +14067,10 @@ pub mod api {
 								weight,
 							},
 							[
-								220u8, 92u8, 43u8, 214u8, 235u8, 113u8, 40u8, 224u8, 245u8, 29u8,
-								8u8, 174u8, 117u8, 0u8, 183u8, 104u8, 87u8, 29u8, 150u8, 210u8,
-								213u8, 205u8, 165u8, 235u8, 205u8, 152u8, 77u8, 44u8, 183u8, 157u8,
-								186u8, 218u8,
+								50u8, 171u8, 244u8, 251u8, 86u8, 192u8, 132u8, 27u8, 181u8, 144u8,
+								39u8, 253u8, 41u8, 55u8, 218u8, 185u8, 144u8, 149u8, 210u8, 22u8,
+								141u8, 131u8, 62u8, 60u8, 54u8, 225u8, 105u8, 169u8, 216u8, 152u8,
+								235u8, 39u8,
 							],
 						)
 					}
@@ -14067,10 +14087,10 @@ pub mod api {
 								fallback: ::subxt::alloc::boxed::Box::new(fallback),
 							},
 							[
-								2u8, 250u8, 195u8, 189u8, 236u8, 90u8, 45u8, 57u8, 47u8, 113u8,
-								90u8, 233u8, 126u8, 154u8, 129u8, 189u8, 243u8, 97u8, 86u8, 210u8,
-								21u8, 215u8, 179u8, 95u8, 91u8, 114u8, 80u8, 113u8, 254u8, 73u8,
-								101u8, 26u8,
+								54u8, 223u8, 133u8, 163u8, 182u8, 254u8, 249u8, 32u8, 68u8, 30u8,
+								200u8, 243u8, 71u8, 138u8, 134u8, 232u8, 189u8, 106u8, 125u8,
+								126u8, 1u8, 182u8, 158u8, 222u8, 19u8, 86u8, 83u8, 113u8, 80u8,
+								159u8, 193u8, 236u8,
 							],
 						)
 					}
@@ -14087,10 +14107,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								95u8, 42u8, 179u8, 113u8, 234u8, 91u8, 90u8, 126u8, 136u8, 198u8,
-								214u8, 209u8, 105u8, 7u8, 133u8, 166u8, 179u8, 232u8, 222u8, 4u8,
-								68u8, 164u8, 245u8, 246u8, 167u8, 85u8, 230u8, 66u8, 3u8, 89u8,
-								242u8, 39u8,
+								192u8, 173u8, 241u8, 95u8, 73u8, 99u8, 19u8, 140u8, 251u8, 88u8,
+								114u8, 142u8, 142u8, 168u8, 76u8, 126u8, 110u8, 114u8, 83u8, 255u8,
+								244u8, 141u8, 244u8, 83u8, 35u8, 190u8, 14u8, 98u8, 207u8, 146u8,
+								186u8, 196u8,
 							],
 						)
 					}
@@ -14455,10 +14475,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								162u8, 118u8, 153u8, 246u8, 11u8, 249u8, 222u8, 223u8, 120u8,
-								178u8, 211u8, 183u8, 225u8, 98u8, 91u8, 159u8, 13u8, 239u8, 121u8,
-								193u8, 92u8, 224u8, 36u8, 112u8, 84u8, 10u8, 237u8, 76u8, 220u8,
-								170u8, 56u8, 158u8,
+								2u8, 173u8, 208u8, 57u8, 175u8, 238u8, 239u8, 49u8, 23u8, 252u8,
+								177u8, 27u8, 236u8, 74u8, 84u8, 197u8, 204u8, 202u8, 109u8, 24u8,
+								177u8, 62u8, 144u8, 97u8, 157u8, 146u8, 204u8, 28u8, 143u8, 229u8,
+								55u8, 221u8,
 							],
 						)
 					}
@@ -14481,10 +14501,10 @@ pub mod api {
 								max_weight,
 							},
 							[
-								145u8, 10u8, 205u8, 2u8, 173u8, 88u8, 148u8, 254u8, 207u8, 51u8,
-								127u8, 119u8, 54u8, 118u8, 149u8, 228u8, 248u8, 111u8, 221u8, 68u8,
-								171u8, 81u8, 91u8, 169u8, 246u8, 170u8, 189u8, 183u8, 83u8, 237u8,
-								79u8, 203u8,
+								98u8, 69u8, 10u8, 241u8, 222u8, 73u8, 60u8, 156u8, 32u8, 231u8,
+								118u8, 170u8, 172u8, 24u8, 90u8, 196u8, 165u8, 174u8, 8u8, 145u8,
+								32u8, 71u8, 189u8, 120u8, 21u8, 208u8, 150u8, 132u8, 172u8, 223u8,
+								146u8, 20u8,
 							],
 						)
 					}
@@ -15101,10 +15121,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								213u8, 39u8, 226u8, 142u8, 232u8, 81u8, 228u8, 88u8, 8u8, 173u8,
-								206u8, 217u8, 79u8, 17u8, 248u8, 216u8, 8u8, 84u8, 140u8, 97u8,
-								113u8, 107u8, 89u8, 119u8, 26u8, 230u8, 20u8, 145u8, 84u8, 192u8,
-								203u8, 76u8,
+								137u8, 75u8, 132u8, 202u8, 244u8, 168u8, 197u8, 157u8, 8u8, 56u8,
+								19u8, 146u8, 198u8, 40u8, 195u8, 82u8, 58u8, 147u8, 108u8, 80u8,
+								113u8, 204u8, 225u8, 85u8, 149u8, 216u8, 29u8, 23u8, 146u8, 235u8,
+								160u8, 22u8,
 							],
 						)
 					}
@@ -15265,10 +15285,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								124u8, 189u8, 116u8, 12u8, 218u8, 44u8, 182u8, 41u8, 147u8, 216u8,
-								231u8, 230u8, 3u8, 178u8, 212u8, 125u8, 64u8, 160u8, 128u8, 105u8,
-								72u8, 132u8, 46u8, 203u8, 148u8, 19u8, 18u8, 155u8, 82u8, 252u8,
-								51u8, 169u8,
+								23u8, 100u8, 8u8, 0u8, 130u8, 39u8, 121u8, 246u8, 172u8, 156u8,
+								60u8, 152u8, 2u8, 16u8, 83u8, 31u8, 56u8, 18u8, 244u8, 104u8,
+								115u8, 179u8, 9u8, 69u8, 195u8, 206u8, 117u8, 147u8, 166u8, 245u8,
+								239u8, 105u8,
 							],
 						)
 					}
@@ -34872,10 +34892,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								3u8, 234u8, 112u8, 179u8, 70u8, 236u8, 102u8, 243u8, 138u8, 9u8,
-								5u8, 209u8, 207u8, 7u8, 52u8, 197u8, 7u8, 212u8, 252u8, 184u8,
-								132u8, 67u8, 142u8, 36u8, 231u8, 22u8, 25u8, 145u8, 196u8, 43u8,
-								207u8, 111u8,
+								59u8, 46u8, 107u8, 68u8, 192u8, 255u8, 0u8, 142u8, 122u8, 181u8,
+								145u8, 67u8, 51u8, 228u8, 185u8, 61u8, 127u8, 116u8, 14u8, 86u8,
+								78u8, 251u8, 88u8, 153u8, 14u8, 255u8, 52u8, 151u8, 87u8, 28u8,
+								125u8, 226u8,
 							],
 						)
 					}
@@ -47479,10 +47499,10 @@ pub mod api {
 								transaction_encoded,
 							},
 							[
-								39u8, 204u8, 180u8, 47u8, 202u8, 168u8, 80u8, 82u8, 119u8, 115u8,
-								101u8, 132u8, 87u8, 73u8, 35u8, 124u8, 178u8, 9u8, 148u8, 95u8,
-								250u8, 2u8, 230u8, 169u8, 68u8, 153u8, 244u8, 119u8, 200u8, 165u8,
-								213u8, 79u8,
+								132u8, 25u8, 72u8, 85u8, 87u8, 62u8, 204u8, 163u8, 58u8, 197u8,
+								66u8, 32u8, 210u8, 26u8, 194u8, 53u8, 184u8, 74u8, 17u8, 73u8,
+								216u8, 119u8, 142u8, 228u8, 161u8, 60u8, 173u8, 195u8, 54u8, 40u8,
+								153u8, 234u8,
 							],
 						)
 					}
@@ -47594,10 +47614,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								27u8, 117u8, 139u8, 54u8, 105u8, 230u8, 21u8, 159u8, 144u8, 206u8,
-								212u8, 21u8, 217u8, 10u8, 85u8, 114u8, 19u8, 163u8, 208u8, 63u8,
-								82u8, 56u8, 84u8, 127u8, 66u8, 197u8, 115u8, 223u8, 29u8, 241u8,
-								162u8, 106u8,
+								210u8, 67u8, 246u8, 203u8, 95u8, 126u8, 213u8, 32u8, 243u8, 54u8,
+								192u8, 158u8, 58u8, 249u8, 245u8, 15u8, 77u8, 223u8, 5u8, 149u8,
+								88u8, 163u8, 253u8, 142u8, 64u8, 145u8, 78u8, 215u8, 235u8, 101u8,
+								41u8, 191u8,
 							],
 						)
 					}
@@ -47732,10 +47752,9 @@ pub mod api {
 						"Revive",
 						"AccountInfoOf",
 						[
-							123u8, 148u8, 217u8, 213u8, 222u8, 43u8, 19u8, 238u8, 249u8, 37u8,
-							107u8, 135u8, 23u8, 151u8, 166u8, 171u8, 229u8, 186u8, 39u8, 247u8,
-							160u8, 139u8, 91u8, 96u8, 241u8, 157u8, 250u8, 74u8, 134u8, 57u8, 83u8,
-							202u8,
+							224u8, 148u8, 166u8, 97u8, 67u8, 49u8, 65u8, 92u8, 220u8, 32u8, 224u8,
+							35u8, 248u8, 33u8, 81u8, 129u8, 78u8, 160u8, 53u8, 66u8, 114u8, 109u8,
+							171u8, 9u8, 251u8, 88u8, 64u8, 36u8, 128u8, 131u8, 31u8, 180u8,
 						],
 					)
 				}
@@ -47750,10 +47769,10 @@ pub mod api {
 						"Revive",
 						"NativeDepositOf",
 						[
-							25u8, 77u8, 255u8, 79u8, 112u8, 172u8, 99u8, 104u8, 53u8, 32u8, 76u8,
-							159u8, 2u8, 181u8, 149u8, 115u8, 236u8, 67u8, 100u8, 122u8, 22u8,
-							137u8, 197u8, 109u8, 59u8, 179u8, 88u8, 181u8, 168u8, 104u8, 135u8,
-							127u8,
+							244u8, 211u8, 219u8, 107u8, 72u8, 250u8, 46u8, 168u8, 141u8, 20u8,
+							27u8, 55u8, 242u8, 21u8, 36u8, 195u8, 200u8, 100u8, 101u8, 207u8,
+							150u8, 45u8, 201u8, 46u8, 219u8, 107u8, 127u8, 63u8, 116u8, 48u8,
+							154u8, 39u8,
 						],
 					)
 				}
@@ -51146,6 +51165,803 @@ pub mod api {
 			}
 		}
 	}
+	pub mod tx_pause {
+		use super::{root_mod, runtime_types};
+		pub type Error = runtime_types::pallet_tx_pause::pallet::Error;
+		pub type Call = runtime_types::pallet_tx_pause::pallet::Call;
+		pub mod calls {
+			use super::{root_mod, runtime_types};
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct Pause {
+				pub full_name: pause::FullName,
+			}
+			pub mod pause {
+				use super::runtime_types;
+				pub type FullName = (
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+				);
+			}
+			impl Pause {
+				const PALLET_NAME: &'static str = "TxPause";
+				const CALL_NAME: &'static str = "pause";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for Pause {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct Unpause {
+				pub ident: unpause::Ident,
+			}
+			pub mod unpause {
+				use super::runtime_types;
+				pub type Ident = (
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+				);
+			}
+			impl Unpause {
+				const PALLET_NAME: &'static str = "TxPause";
+				const CALL_NAME: &'static str = "unpause";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for Unpause {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			pub mod api {
+				pub struct TransactionApi;
+				impl TransactionApi {
+					pub fn pause(
+						&self,
+						full_name: super::pause::FullName,
+					) -> ::subxt::transactions::StaticPayload<super::Pause> {
+						::subxt::transactions::StaticPayload::new_static(
+							"TxPause",
+							"pause",
+							super::Pause { full_name },
+							[
+								244u8, 112u8, 104u8, 148u8, 17u8, 164u8, 228u8, 229u8, 103u8,
+								212u8, 137u8, 16u8, 194u8, 167u8, 150u8, 148u8, 151u8, 233u8, 15u8,
+								2u8, 54u8, 96u8, 158u8, 43u8, 222u8, 128u8, 199u8, 87u8, 74u8,
+								38u8, 6u8, 215u8,
+							],
+						)
+					}
+					pub fn unpause(
+						&self,
+						ident: super::unpause::Ident,
+					) -> ::subxt::transactions::StaticPayload<super::Unpause> {
+						::subxt::transactions::StaticPayload::new_static(
+							"TxPause",
+							"unpause",
+							super::Unpause { ident },
+							[
+								213u8, 245u8, 75u8, 131u8, 24u8, 188u8, 101u8, 168u8, 39u8, 246u8,
+								228u8, 155u8, 255u8, 146u8, 245u8, 218u8, 68u8, 102u8, 75u8, 133u8,
+								54u8, 142u8, 191u8, 87u8, 148u8, 59u8, 99u8, 11u8, 33u8, 184u8,
+								24u8, 179u8,
+							],
+						)
+					}
+				}
+			}
+		}
+		pub type Event = runtime_types::pallet_tx_pause::pallet::Event;
+		pub mod events {
+			use super::runtime_types;
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CallPaused {
+				pub full_name: call_paused::FullName,
+			}
+			pub mod call_paused {
+				use super::runtime_types;
+				pub type FullName = (
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+				);
+			}
+			impl CallPaused {
+				const PALLET_NAME: &'static str = "TxPause";
+				const EVENT_NAME: &'static str = "CallPaused";
+			}
+			impl ::subxt::events::DecodeAsEvent for CallPaused {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CallUnpaused {
+				pub full_name: call_unpaused::FullName,
+			}
+			pub mod call_unpaused {
+				use super::runtime_types;
+				pub type FullName = (
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+				);
+			}
+			impl CallUnpaused {
+				const PALLET_NAME: &'static str = "TxPause";
+				const EVENT_NAME: &'static str = "CallUnpaused";
+			}
+			impl ::subxt::events::DecodeAsEvent for CallUnpaused {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+		}
+		pub mod storage {
+			use super::{root_mod, runtime_types};
+			pub struct StorageApi;
+			impl StorageApi {
+				pub fn paused_calls(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(paused_calls::input::Param0,),
+					paused_calls::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"TxPause",
+						"PausedCalls",
+						[
+							211u8, 243u8, 56u8, 13u8, 95u8, 239u8, 69u8, 134u8, 89u8, 242u8, 140u8,
+							231u8, 87u8, 31u8, 83u8, 164u8, 216u8, 55u8, 239u8, 32u8, 31u8, 29u8,
+							66u8, 51u8, 115u8, 179u8, 194u8, 60u8, 39u8, 12u8, 224u8, 136u8,
+						],
+					)
+				}
+			}
+			pub mod paused_calls {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = (
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+					);
+				}
+				pub type Output = ();
+			}
+		}
+		pub mod constants {
+			use super::runtime_types;
+			pub struct ConstantsApi;
+			impl ConstantsApi {
+				pub fn max_name_len(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"TxPause",
+						"MaxNameLen",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+			}
+		}
+	}
+	pub mod kill_switch {
+		use super::{root_mod, runtime_types};
+		pub type Error = runtime_types::pallet_kill_switch::pallet::Error;
+		pub type Call = runtime_types::pallet_kill_switch::pallet::Call;
+		pub mod calls {
+			use super::{root_mod, runtime_types};
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct Pause {
+				pub target: pause::Target,
+			}
+			pub mod pause {
+				use super::runtime_types;
+				pub type Target = runtime_types::pallet_kill_switch::Target<
+					runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+					(
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+					),
+				>;
+			}
+			impl Pause {
+				const PALLET_NAME: &'static str = "KillSwitch";
+				const CALL_NAME: &'static str = "pause";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for Pause {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct Unpause {
+				pub target: unpause::Target,
+			}
+			pub mod unpause {
+				use super::runtime_types;
+				pub type Target = runtime_types::pallet_kill_switch::Target<
+					runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+					(
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+					),
+				>;
+			}
+			impl Unpause {
+				const PALLET_NAME: &'static str = "KillSwitch";
+				const CALL_NAME: &'static str = "unpause";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for Unpause {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct ClearCooldown {
+				pub target: clear_cooldown::Target,
+			}
+			pub mod clear_cooldown {
+				use super::runtime_types;
+				pub type Target = runtime_types::pallet_kill_switch::Target<
+					runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+					(
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+					),
+				>;
+			}
+			impl ClearCooldown {
+				const PALLET_NAME: &'static str = "KillSwitch";
+				const CALL_NAME: &'static str = "clear_cooldown";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for ClearCooldown {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			pub mod api {
+				pub struct TransactionApi;
+				impl TransactionApi {
+					pub fn pause(
+						&self,
+						target: super::pause::Target,
+					) -> ::subxt::transactions::StaticPayload<super::Pause> {
+						::subxt::transactions::StaticPayload::new_static(
+							"KillSwitch",
+							"pause",
+							super::Pause { target },
+							[
+								181u8, 150u8, 4u8, 203u8, 85u8, 43u8, 153u8, 97u8, 2u8, 133u8,
+								196u8, 20u8, 254u8, 151u8, 4u8, 168u8, 135u8, 124u8, 254u8, 184u8,
+								83u8, 200u8, 193u8, 21u8, 194u8, 94u8, 131u8, 169u8, 185u8, 200u8,
+								71u8, 36u8,
+							],
+						)
+					}
+					pub fn unpause(
+						&self,
+						target: super::unpause::Target,
+					) -> ::subxt::transactions::StaticPayload<super::Unpause> {
+						::subxt::transactions::StaticPayload::new_static(
+							"KillSwitch",
+							"unpause",
+							super::Unpause { target },
+							[
+								14u8, 189u8, 152u8, 250u8, 246u8, 56u8, 136u8, 213u8, 148u8, 107u8,
+								58u8, 247u8, 41u8, 219u8, 222u8, 79u8, 185u8, 120u8, 157u8, 218u8,
+								243u8, 203u8, 74u8, 87u8, 247u8, 180u8, 229u8, 137u8, 148u8, 239u8,
+								204u8, 98u8,
+							],
+						)
+					}
+					pub fn clear_cooldown(
+						&self,
+						target: super::clear_cooldown::Target,
+					) -> ::subxt::transactions::StaticPayload<super::ClearCooldown> {
+						::subxt::transactions::StaticPayload::new_static(
+							"KillSwitch",
+							"clear_cooldown",
+							super::ClearCooldown { target },
+							[
+								216u8, 220u8, 211u8, 207u8, 86u8, 182u8, 58u8, 21u8, 191u8, 169u8,
+								78u8, 173u8, 209u8, 45u8, 246u8, 6u8, 120u8, 44u8, 158u8, 8u8,
+								158u8, 254u8, 22u8, 155u8, 127u8, 3u8, 240u8, 191u8, 130u8, 249u8,
+								179u8, 186u8,
+							],
+						)
+					}
+				}
+			}
+		}
+		pub type Event = runtime_types::pallet_kill_switch::pallet::Event;
+		pub mod events {
+			use super::runtime_types;
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct Paused {
+				pub target: paused::Target,
+				pub level: paused::Level,
+				pub until: paused::Until,
+			}
+			pub mod paused {
+				use super::runtime_types;
+				pub type Target = runtime_types::pallet_kill_switch::Target<
+					runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+					(
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+					),
+				>;
+				pub type Level = ::core::primitive::u8;
+				pub type Until = ::core::option::Option<::core::primitive::u32>;
+			}
+			impl Paused {
+				const PALLET_NAME: &'static str = "KillSwitch";
+				const EVENT_NAME: &'static str = "Paused";
+			}
+			impl ::subxt::events::DecodeAsEvent for Paused {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct Raised {
+				pub target: raised::Target,
+				pub level: raised::Level,
+				pub until: raised::Until,
+			}
+			pub mod raised {
+				use super::runtime_types;
+				pub type Target = runtime_types::pallet_kill_switch::Target<
+					runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+					(
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+					),
+				>;
+				pub type Level = ::core::primitive::u8;
+				pub type Until = ::core::option::Option<::core::primitive::u32>;
+			}
+			impl Raised {
+				const PALLET_NAME: &'static str = "KillSwitch";
+				const EVENT_NAME: &'static str = "Raised";
+			}
+			impl ::subxt::events::DecodeAsEvent for Raised {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct Unpaused {
+				pub target: unpaused::Target,
+				pub level: unpaused::Level,
+				pub cooldown_until: unpaused::CooldownUntil,
+			}
+			pub mod unpaused {
+				use super::runtime_types;
+				pub type Target = runtime_types::pallet_kill_switch::Target<
+					runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+					(
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+					),
+				>;
+				pub type Level = ::core::primitive::u8;
+				pub type CooldownUntil = ::core::primitive::u32;
+			}
+			impl Unpaused {
+				const PALLET_NAME: &'static str = "KillSwitch";
+				const EVENT_NAME: &'static str = "Unpaused";
+			}
+			impl ::subxt::events::DecodeAsEvent for Unpaused {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct Expired {
+				pub target: expired::Target,
+				pub level: expired::Level,
+				pub cooldown_until: expired::CooldownUntil,
+			}
+			pub mod expired {
+				use super::runtime_types;
+				pub type Target = runtime_types::pallet_kill_switch::Target<
+					runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+					(
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+					),
+				>;
+				pub type Level = ::core::primitive::u8;
+				pub type CooldownUntil = ::core::primitive::u32;
+			}
+			impl Expired {
+				const PALLET_NAME: &'static str = "KillSwitch";
+				const EVENT_NAME: &'static str = "Expired";
+			}
+			impl ::subxt::events::DecodeAsEvent for Expired {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CooldownCleared {
+				pub target: cooldown_cleared::Target,
+				pub level: cooldown_cleared::Level,
+			}
+			pub mod cooldown_cleared {
+				use super::runtime_types;
+				pub type Target = runtime_types::pallet_kill_switch::Target<
+					runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+					(
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+					),
+				>;
+				pub type Level = ::core::primitive::u8;
+			}
+			impl CooldownCleared {
+				const PALLET_NAME: &'static str = "KillSwitch";
+				const EVENT_NAME: &'static str = "CooldownCleared";
+			}
+			impl ::subxt::events::DecodeAsEvent for CooldownCleared {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+		}
+		pub mod storage {
+			use super::{root_mod, runtime_types};
+			pub struct StorageApi;
+			impl StorageApi {
+				pub fn pauses(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(pauses::input::Param0,),
+					pauses::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"KillSwitch",
+						"Pauses",
+						[
+							24u8, 73u8, 117u8, 87u8, 17u8, 225u8, 66u8, 15u8, 224u8, 242u8, 56u8,
+							204u8, 19u8, 116u8, 134u8, 86u8, 183u8, 130u8, 41u8, 90u8, 84u8, 243u8,
+							45u8, 84u8, 109u8, 68u8, 77u8, 14u8, 133u8, 10u8, 217u8, 71u8,
+						],
+					)
+				}
+				pub fn pause_targets(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(pause_targets::input::Param0,),
+					pause_targets::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"KillSwitch",
+						"PauseTargets",
+						[
+							103u8, 189u8, 143u8, 17u8, 186u8, 138u8, 122u8, 228u8, 236u8, 78u8,
+							49u8, 221u8, 15u8, 96u8, 119u8, 14u8, 51u8, 176u8, 148u8, 100u8, 5u8,
+							197u8, 19u8, 109u8, 45u8, 231u8, 187u8, 180u8, 232u8, 247u8, 225u8,
+							81u8,
+						],
+					)
+				}
+				pub fn next_pause_id(
+					&self,
+				) -> ::subxt::storage::StaticAddress<(), next_pause_id::Output, ::subxt::utils::Yes>
+				{
+					::subxt::storage::StaticAddress::new_static(
+						"KillSwitch",
+						"NextPauseId",
+						[
+							36u8, 137u8, 104u8, 155u8, 19u8, 143u8, 242u8, 132u8, 233u8, 247u8,
+							208u8, 197u8, 151u8, 207u8, 57u8, 98u8, 85u8, 59u8, 40u8, 228u8, 112u8,
+							84u8, 7u8, 48u8, 83u8, 35u8, 250u8, 28u8, 29u8, 156u8, 73u8, 172u8,
+						],
+					)
+				}
+				pub fn expiries(
+					&self,
+				) -> ::subxt::storage::StaticAddress<(), expiries::Output, ::subxt::utils::Yes>
+				{
+					::subxt::storage::StaticAddress::new_static(
+						"KillSwitch",
+						"Expiries",
+						[
+							197u8, 62u8, 2u8, 114u8, 202u8, 46u8, 102u8, 44u8, 253u8, 115u8, 29u8,
+							232u8, 18u8, 150u8, 213u8, 163u8, 148u8, 131u8, 158u8, 29u8, 111u8,
+							129u8, 14u8, 223u8, 111u8, 243u8, 19u8, 209u8, 99u8, 219u8, 70u8, 54u8,
+						],
+					)
+				}
+				pub fn paused_calls(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(paused_calls::input::Param0,),
+					paused_calls::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"KillSwitch",
+						"PausedCalls",
+						[
+							217u8, 87u8, 237u8, 129u8, 20u8, 204u8, 84u8, 109u8, 137u8, 73u8,
+							114u8, 159u8, 73u8, 138u8, 26u8, 82u8, 134u8, 247u8, 68u8, 242u8, 3u8,
+							177u8, 212u8, 13u8, 231u8, 197u8, 192u8, 252u8, 6u8, 197u8, 245u8,
+							249u8,
+						],
+					)
+				}
+				pub fn cooldowns(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(cooldowns::input::Param0,),
+					cooldowns::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"KillSwitch",
+						"Cooldowns",
+						[
+							12u8, 32u8, 117u8, 25u8, 33u8, 28u8, 140u8, 78u8, 207u8, 56u8, 221u8,
+							84u8, 182u8, 223u8, 9u8, 52u8, 232u8, 14u8, 62u8, 67u8, 157u8, 132u8,
+							165u8, 74u8, 158u8, 72u8, 159u8, 52u8, 250u8, 69u8, 63u8, 243u8,
+						],
+					)
+				}
+			}
+			pub mod pauses {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = runtime_types::pallet_kill_switch::Target<
+						runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+						(
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+						),
+					>;
+				}
+				pub type Output = runtime_types::pallet_kill_switch::PauseInfo;
+			}
+			pub mod pause_targets {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::core::primitive::u32;
+				}
+				pub type Output = runtime_types::pallet_kill_switch::Target<
+					runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+					(
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+					),
+				>;
+			}
+			pub mod next_pause_id {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = ::core::primitive::u32;
+			}
+			pub mod expiries {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+					runtime_types::pallet_kill_switch::Expiry<::core::primitive::u32>,
+				>;
+			}
+			pub mod paused_calls {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = (
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+						runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+					);
+				}
+				pub type Output = ::core::primitive::u32;
+			}
+			pub mod cooldowns {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = runtime_types::pallet_kill_switch::Target<
+						runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+						(
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+						),
+					>;
+				}
+				pub type Output = runtime_types::pallet_kill_switch::CooldownInfo;
+			}
+		}
+		pub mod constants {
+			use super::runtime_types;
+			pub struct ConstantsApi;
+			impl ConstantsApi {
+				pub fn max_calls_per_target(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"KillSwitch",
+						"MaxCallsPerTarget",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+				pub fn max_active_pauses(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"KillSwitch",
+						"MaxActivePauses",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+			}
+		}
+	}
 	pub mod ah_ops {
 		use super::{root_mod, runtime_types};
 		pub type Error = runtime_types::pallet_ah_ops::pallet::Error;
@@ -51912,6 +52728,131 @@ pub mod api {
 					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
 					pub struct StaleAliasSweepInterval;
 				}
+				pub mod kill_switch {
+					use super::runtime_types;
+					#[derive(
+						::subxt::ext::scale_decode::DecodeAsType,
+						::subxt::ext::scale_encode::EncodeAsType,
+						Debug,
+					)]
+					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+					pub struct BotPauseDuration;
+					#[derive(
+						::subxt::ext::scale_decode::DecodeAsType,
+						::subxt::ext::scale_encode::EncodeAsType,
+						Debug,
+					)]
+					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+					pub struct Cooldown;
+					#[derive(
+						::subxt::ext::scale_decode::DecodeAsType,
+						::subxt::ext::scale_encode::EncodeAsType,
+						Debug,
+					)]
+					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+					pub struct FastPauseDuration;
+					#[derive(
+						::subxt::ext::scale_decode::DecodeAsType,
+						::subxt::ext::scale_encode::EncodeAsType,
+						Debug,
+					)]
+					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+					pub struct FellowshipPauseDuration;
+					#[derive(
+						::subxt::ext::scale_decode::DecodeAsType,
+						::subxt::ext::scale_encode::EncodeAsType,
+						Debug,
+					)]
+					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+					pub enum Parameters {
+						#[codec(index = 0)]
+                        BotPauseDuration(
+                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::kill_switch::BotPauseDuration,
+                            ::core::option::Option<::core::primitive::u32>,
+                        ),
+                        #[codec(index = 1)]
+                        FastPauseDuration(
+                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::kill_switch::FastPauseDuration,
+                            ::core::option::Option<::core::primitive::u32>,
+                        ),
+                        #[codec(index = 2)]
+                        WidePauseDuration(
+                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::kill_switch::WidePauseDuration,
+                            ::core::option::Option<::core::primitive::u32>,
+                        ),
+                        #[codec(index = 3)]
+                        FellowshipPauseDuration(
+                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::kill_switch::FellowshipPauseDuration,
+                            ::core::option::Option<::core::primitive::u32>,
+                        ),
+                        #[codec(index = 4)]
+                        Cooldown(
+                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::kill_switch::Cooldown,
+                            ::core::option::Option<::core::primitive::u32>,
+                        ),
+                    }
+					#[derive(
+						::subxt::ext::scale_decode::DecodeAsType,
+						::subxt::ext::scale_encode::EncodeAsType,
+						Debug,
+					)]
+					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+					pub enum ParametersKey {
+						#[codec(index = 0)]
+                        BotPauseDuration(
+                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::kill_switch::BotPauseDuration,
+                        ),
+                        #[codec(index = 1)]
+                        FastPauseDuration(
+                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::kill_switch::FastPauseDuration,
+                        ),
+                        #[codec(index = 2)]
+                        WidePauseDuration(
+                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::kill_switch::WidePauseDuration,
+                        ),
+                        #[codec(index = 3)]
+                        FellowshipPauseDuration(
+                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::kill_switch::FellowshipPauseDuration,
+                        ),
+                        #[codec(index = 4)]
+                        Cooldown(
+                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::kill_switch::Cooldown,
+                        ),
+                    }
+					#[derive(
+						::subxt::ext::scale_decode::DecodeAsType,
+						::subxt::ext::scale_encode::EncodeAsType,
+						Debug,
+					)]
+					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+					pub enum ParametersValue {
+						#[codec(index = 0)]
+						BotPauseDuration(::core::primitive::u32),
+						#[codec(index = 1)]
+						FastPauseDuration(::core::primitive::u32),
+						#[codec(index = 2)]
+						WidePauseDuration(::core::primitive::u32),
+						#[codec(index = 3)]
+						FellowshipPauseDuration(::core::primitive::u32),
+						#[codec(index = 4)]
+						Cooldown(::core::primitive::u32),
+					}
+					#[derive(
+						::subxt::ext::scale_decode::DecodeAsType,
+						::subxt::ext::scale_encode::EncodeAsType,
+						Debug,
+					)]
+					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+					pub struct WidePauseDuration;
+				}
 				pub mod message_queue {
 					use super::runtime_types;
 					#[derive(
@@ -52341,6 +53282,30 @@ pub mod api {
 					DotnsPersonRegistration([::core::primitive::u8; 32usize]),
 				}
 			}
+			pub mod kill_switch {
+				use super::runtime_types;
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum KillSwitchGroup {
+					#[codec(index = 0)]
+					PsmMint,
+					#[codec(index = 1)]
+					Swaps,
+					#[codec(index = 2)]
+					AssetTransfers,
+					#[codec(index = 3)]
+					XcmTransfers,
+					#[codec(index = 4)]
+					PsmRedeem,
+					#[codec(index = 5)]
+					Staking,
+				}
+			}
 			pub mod staking {
 				use super::runtime_types;
 				#[derive(
@@ -52731,6 +53696,10 @@ pub mod api {
                 ),
                 #[codec(index = 154)]
                 NetworkSuffix(runtime_types::indiv_pallet_network_suffix::pallet::Call),
+                #[codec(index = 101)]
+                TxPause(runtime_types::pallet_tx_pause::pallet::Call),
+                #[codec(index = 102)]
+                KillSwitch(runtime_types::pallet_kill_switch::pallet::Call),
                 #[codec(index = 254)]
                 AhOps(runtime_types::pallet_ah_ops::pallet::Call),
             }
@@ -52858,6 +53827,10 @@ pub mod api {
 				OriginRestriction(runtime_types::indiv_pallet_origin_restriction::pallet::Error),
 				#[codec(index = 154)]
 				NetworkSuffix(runtime_types::indiv_pallet_network_suffix::pallet::Error),
+				#[codec(index = 101)]
+				TxPause(runtime_types::pallet_tx_pause::pallet::Error),
+				#[codec(index = 102)]
+				KillSwitch(runtime_types::pallet_kill_switch::pallet::Error),
 				#[codec(index = 254)]
 				AhOps(runtime_types::pallet_ah_ops::pallet::Error),
 			}
@@ -53021,6 +53994,10 @@ pub mod api {
                 NetworkSuffix(runtime_types::indiv_pallet_network_suffix::pallet::Event),
                 #[codec(index = 252)]
                 PgasAllowance(runtime_types::pallet_pgas_allowance::pallet::Event),
+                #[codec(index = 101)]
+                TxPause(runtime_types::pallet_tx_pause::pallet::Event),
+                #[codec(index = 102)]
+                KillSwitch(runtime_types::pallet_kill_switch::pallet::Event),
                 #[codec(index = 254)]
                 AhOps(runtime_types::pallet_ah_ops::pallet::Event),
             }
@@ -53096,6 +54073,10 @@ pub mod api {
                 ValidatorCollation(
                     runtime_types::asset_hub_polkadot_runtime::dynamic_params::validator_collation::Parameters,
                 ),
+                #[codec(index = 5)]
+                KillSwitch(
+                    runtime_types::asset_hub_polkadot_runtime::dynamic_params::kill_switch::Parameters,
+                ),
             }
 			#[derive(
 				::subxt::ext::scale_decode::DecodeAsType,
@@ -53125,6 +54106,10 @@ pub mod api {
                 ValidatorCollation(
                     runtime_types::asset_hub_polkadot_runtime::dynamic_params::validator_collation::ParametersKey,
                 ),
+                #[codec(index = 5)]
+                KillSwitch(
+                    runtime_types::asset_hub_polkadot_runtime::dynamic_params::kill_switch::ParametersKey,
+                ),
             }
 			#[derive(
 				::subxt::ext::scale_decode::DecodeAsType,
@@ -53153,6 +54138,10 @@ pub mod api {
                 #[codec(index = 4)]
                 ValidatorCollation(
                     runtime_types::asset_hub_polkadot_runtime::dynamic_params::validator_collation::ParametersValue,
+                ),
+                #[codec(index = 5)]
+                KillSwitch(
+                    runtime_types::asset_hub_polkadot_runtime::dynamic_params::kill_switch::ParametersValue,
                 ),
             }
 			#[derive(
@@ -58971,6 +59960,235 @@ pub mod api {
 				}
 			}
 		}
+		pub mod pallet_kill_switch {
+			use super::runtime_types;
+			pub mod pallet {
+				use super::runtime_types;
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Call {
+					#[codec(index = 0)]
+					pause {
+						target: runtime_types::pallet_kill_switch::Target<
+							runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+							(
+								runtime_types::bounded_collections::bounded_vec::BoundedVec<
+									::core::primitive::u8,
+								>,
+								runtime_types::bounded_collections::bounded_vec::BoundedVec<
+									::core::primitive::u8,
+								>,
+							),
+						>,
+					},
+					#[codec(index = 1)]
+					unpause {
+						target: runtime_types::pallet_kill_switch::Target<
+							runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+							(
+								runtime_types::bounded_collections::bounded_vec::BoundedVec<
+									::core::primitive::u8,
+								>,
+								runtime_types::bounded_collections::bounded_vec::BoundedVec<
+									::core::primitive::u8,
+								>,
+							),
+						>,
+					},
+					#[codec(index = 2)]
+					clear_cooldown {
+						target: runtime_types::pallet_kill_switch::Target<
+							runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+							(
+								runtime_types::bounded_collections::bounded_vec::BoundedVec<
+									::core::primitive::u8,
+								>,
+								runtime_types::bounded_collections::bounded_vec::BoundedVec<
+									::core::primitive::u8,
+								>,
+							),
+						>,
+					},
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Error {
+					#[codec(index = 0)]
+					NotPausable,
+					#[codec(index = 1)]
+					InvalidCall,
+					#[codec(index = 2)]
+					AlreadyPaused,
+					#[codec(index = 3)]
+					NotPaused,
+					#[codec(index = 4)]
+					CoolingDown,
+					#[codec(index = 5)]
+					NoCooldown,
+					#[codec(index = 6)]
+					LevelTooLow,
+					#[codec(index = 7)]
+					PauseFailed,
+					#[codec(index = 8)]
+					TooManyPauses,
+					#[codec(index = 9)]
+					TooManyCalls,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Event {
+					#[codec(index = 0)]
+					Paused {
+						target: runtime_types::pallet_kill_switch::Target<
+							runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+							(
+								runtime_types::bounded_collections::bounded_vec::BoundedVec<
+									::core::primitive::u8,
+								>,
+								runtime_types::bounded_collections::bounded_vec::BoundedVec<
+									::core::primitive::u8,
+								>,
+							),
+						>,
+						level: ::core::primitive::u8,
+						until: ::core::option::Option<::core::primitive::u32>,
+					},
+					#[codec(index = 1)]
+					Raised {
+						target: runtime_types::pallet_kill_switch::Target<
+							runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+							(
+								runtime_types::bounded_collections::bounded_vec::BoundedVec<
+									::core::primitive::u8,
+								>,
+								runtime_types::bounded_collections::bounded_vec::BoundedVec<
+									::core::primitive::u8,
+								>,
+							),
+						>,
+						level: ::core::primitive::u8,
+						until: ::core::option::Option<::core::primitive::u32>,
+					},
+					#[codec(index = 2)]
+					Unpaused {
+						target: runtime_types::pallet_kill_switch::Target<
+							runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+							(
+								runtime_types::bounded_collections::bounded_vec::BoundedVec<
+									::core::primitive::u8,
+								>,
+								runtime_types::bounded_collections::bounded_vec::BoundedVec<
+									::core::primitive::u8,
+								>,
+							),
+						>,
+						level: ::core::primitive::u8,
+						cooldown_until: ::core::primitive::u32,
+					},
+					#[codec(index = 3)]
+					Expired {
+						target: runtime_types::pallet_kill_switch::Target<
+							runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+							(
+								runtime_types::bounded_collections::bounded_vec::BoundedVec<
+									::core::primitive::u8,
+								>,
+								runtime_types::bounded_collections::bounded_vec::BoundedVec<
+									::core::primitive::u8,
+								>,
+							),
+						>,
+						level: ::core::primitive::u8,
+						cooldown_until: ::core::primitive::u32,
+					},
+					#[codec(index = 4)]
+					CooldownCleared {
+						target: runtime_types::pallet_kill_switch::Target<
+							runtime_types::asset_hub_polkadot_runtime::kill_switch::KillSwitchGroup,
+							(
+								runtime_types::bounded_collections::bounded_vec::BoundedVec<
+									::core::primitive::u8,
+								>,
+								runtime_types::bounded_collections::bounded_vec::BoundedVec<
+									::core::primitive::u8,
+								>,
+							),
+						>,
+						level: ::core::primitive::u8,
+					},
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CooldownInfo {
+				pub level: ::core::primitive::u8,
+				pub until: ::core::primitive::u32,
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct Expiry<_0> {
+				pub at: _0,
+				pub id: ::core::primitive::u32,
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct PauseInfo {
+				pub id: ::core::primitive::u32,
+				pub calls: runtime_types::bounded_collections::bounded_vec::BoundedVec<(
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+				)>,
+				pub until: ::core::option::Option<::core::primitive::u32>,
+				pub level: ::core::primitive::u8,
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub enum Target<_0, _1> {
+				#[codec(index = 0)]
+				Group(_0),
+				#[codec(index = 1)]
+				Call(_1),
+			}
+		}
 		pub mod pallet_message_queue {
 			use super::runtime_types;
 			pub mod pallet {
@@ -63168,6 +64386,8 @@ pub mod api {
 					CannotTerminateDelegatedAccount,
 					#[codec(index = 69)]
 					ReceiptTooLarge,
+					#[codec(index = 70)]
+					MigrationsOngoing,
 				}
 				#[derive(
 					::subxt::ext::scale_decode::DecodeAsType,
@@ -64827,6 +66047,91 @@ pub mod api {
 				pub valid_from: _3,
 				pub expire_at: _3,
 				pub status: runtime_types::pallet_treasury::PaymentState<_4>,
+			}
+		}
+		pub mod pallet_tx_pause {
+			use super::runtime_types;
+			pub mod pallet {
+				use super::runtime_types;
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Call {
+					#[codec(index = 0)]
+					pause {
+						full_name: (
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+						),
+					},
+					#[codec(index = 1)]
+					unpause {
+						ident: (
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+						),
+					},
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Error {
+					#[codec(index = 0)]
+					IsPaused,
+					#[codec(index = 1)]
+					IsUnpaused,
+					#[codec(index = 2)]
+					Unpausable,
+					#[codec(index = 3)]
+					NotFound,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Event {
+					#[codec(index = 0)]
+					CallPaused {
+						full_name: (
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+						),
+					},
+					#[codec(index = 1)]
+					CallUnpaused {
+						full_name: (
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+						),
+					},
+				}
 			}
 		}
 		pub mod pallet_uniques {
