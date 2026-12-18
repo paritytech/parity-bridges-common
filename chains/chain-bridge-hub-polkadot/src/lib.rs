@@ -70,8 +70,10 @@ impl ChainWithMessages for BridgeHubPolkadot {
 
 	const MAX_UNREWARDED_RELAYERS_IN_CONFIRMATION_TX: MessageNonce =
 		MAX_UNREWARDED_RELAYERS_IN_CONFIRMATION_TX;
-	const MAX_UNCONFIRMED_MESSAGES_IN_CONFIRMATION_TX: MessageNonce =
-		MAX_UNCONFIRMED_MESSAGES_IN_CONFIRMATION_TX;
+	/// Must match the value in the `bp-bridge-hub-*` crates of the `polkadot-fellows/runtimes`
+	/// repository, where it is lower than the `bp_bridge_hub_cumulus` default: the relayer uses it
+	/// to decide when to stop delivering messages and to wait for the delivery confirmation.
+	const MAX_UNCONFIRMED_MESSAGES_IN_CONFIRMATION_TX: MessageNonce = 1900;
 }
 
 /// Identifier of BridgeHubPolkadot in the Polkadot relay chain.
