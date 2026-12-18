@@ -476,6 +476,7 @@
 					url: c.provider.endpoint,
 					source: c.source,
 					specVersion: c.api ? c.api.runtimeVersion.specVersion.toNumber() : null,
+					genesisHash: c.api ? c.api.genesisHash.toHex() : null,
 					connected: Boolean(c.api && c.api.isConnected),
 					error: c.error,
 				};
@@ -484,6 +485,72 @@
 				directionStatus(conns, "kusama", "kusamaBh", "polkadotBh", KUSAMA, POLKADOT),
 				directionStatus(conns, "polkadot", "polkadotBh", "kusamaBh", POLKADOT, KUSAMA),
 			]),
+		};
+	}
+
+	// ---------------------------------------------------------------------------------------------
+	// Message counters history
+	// ---------------------------------------------------------------------------------------------
+
+	const HOUR_MS = 60 * 60 * 1000;
+	// what the charts show: the last hours, one bar each, and the last days (the history kept)
+	const CHART_HOURS = 24;
+	const HISTORY_DAYS = 7;
+	const COUNTERS = ["sent", "delivered", "confirmed"];
+	const noMessages = () => Object.fromEntries(COUNTERS.map((c) => [c, 0]));
+
+	// Adds what is new in the message lane status `s`, seen at `now` (ms), to the lane's `history`:
+	// `{ since, last: { t, sent, delivered, confirmed }, hours: { [hour start]: new messages } }`,
+	// nothing on the first call. The page keeps it in `localStorage`; no storage access here.
+	//
+	// Returns the new `history`, and the `activity` to render: `{ now, since, previous, hours, days }`
+	// with `previous: { t, sent, delivered, confirmed }`, the new messages since the refresh at `t`
+	// (null on the first one), and `hours` / `days`: `[{ t, end, sent, delivered, confirmed }]`, the
+	// new messages per clock hour / calendar day (local time) from `t` to `end`, the current one last.
+	function trackMessages(history, s, now) {
+		const last = history ? history.last : s;
+		const current = { t: now };
+		const added = {};
+		for (const c of COUNTERS) {
+			// the counters only grow on chain: a node a few blocks behind the one asked before must
+			// not look like a negative delta
+			current[c] = Math.max(last[c], s[c]);
+			added[c] = current[c] - last[c];
+		}
+
+		// start of the day `back` days ago (by the calendar: days are not always 24 hours)
+		const day = (back) => {
+			const date = new Date(now);
+			date.setHours(0, 0, 0, 0);
+			date.setDate(date.getDate() - back);
+			return date.getTime();
+		};
+		const days = Array.from({ length: HISTORY_DAYS }, (_, i) => {
+			const back = HISTORY_DAYS - 1 - i;
+			return { ...noMessages(), t: day(back), end: day(back - 1) };
+		});
+
+		// the stored hours that are still shown, with the new messages added to the current one
+		const thisHour = new Date(now).setMinutes(0, 0, 0);
+		const stored = { ...(history && history.hours) };
+		stored[thisHour] = { ...noMessages(), ...stored[thisHour] };
+		for (const c of COUNTERS) stored[thisHour][c] += added[c];
+		const kept = {};
+		for (const [t, hour] of Object.entries(stored)) {
+			const ofDay = days.findLast((d) => d.t <= Number(t));
+			if (!ofDay || !COUNTERS.some((c) => hour[c])) continue;
+			kept[t] = hour;
+			for (const c of COUNTERS) ofDay[c] += hour[c];
+		}
+		const hours = Array.from({ length: CHART_HOURS }, (_, i) => {
+			const t = thisHour - (CHART_HOURS - 1 - i) * HOUR_MS;
+			return { ...noMessages(), ...kept[t], t, end: t + HOUR_MS };
+		});
+
+		const since = history ? history.since : now;
+		return {
+			history: { since, last: current, hours: kept },
+			activity: { now, since, previous: history ? { ...added, t: last.t } : null, hours, days },
 		};
 	}
 
@@ -506,6 +573,65 @@
 			m = Math.floor((secs % 3600) / 60),
 			s = secs % 60;
 		return h ? `${h}h ${m}m` : m ? `${m}m ${s}s` : `${s}s`;
+	}
+
+	// "+2 sent, +1 received", "no new messages"
+	const newMessages = (d) =>
+		[
+			[d.sent, "sent"],
+			[d.delivered, "received"],
+			[d.confirmed, "confirmed"],
+		]
+			.filter(([n]) => n)
+			.map(([n, what]) => `+${fmt(n)} ${what}`)
+			.join(", ") || "no new messages";
+
+	// Bar chart of the messages sent per bucket (hour, day) of `chart.buckets`. The received and
+	// confirmed ones of a bucket are in its tooltip, and all three in the totals below the chart.
+	// Buckets that were over before tracking began at `since` are hatched.
+	function renderChart(chart, since, d) {
+		const { buckets } = chart;
+		const tracked = (b) => b.end > since;
+		const max = Math.max(1, ...buckets.map((b) => b.sent));
+		const bars = buckets
+			.map((b) => {
+				const bar = b.sent ? `<span>${fmt(b.sent)}</span><i style="--share:${b.sent / max}"></i>` : "";
+				const title = `${chart.name(b)}: ${tracked(b) ? newMessages(b) : "not tracked yet"}`;
+				return `<div class="bucket${tracked(b) ? "" : " untracked"}" title="${esc(title)}">${bar}</div>`;
+			})
+			.join("");
+		const ticks = buckets
+			.filter((_, i) => i % chart.tickEvery === 0)
+			.map((b) => `<span style="grid-column: span ${chart.tickEvery}">${esc(chart.tick(b))}</span>`)
+			.join("");
+		const total = noMessages();
+		for (const b of buckets) {
+			for (const c of COUNTERS) total[c] += b[c];
+		}
+		const covered = tracked(buckets[0]);
+		return `<div class="activity-title">Messages sent from ${esc(d.source.label)} ${esc(chart.per)}${covered ? "" : ' <span class="dim">(hatched: not tracked yet)</span>'}</div>
+<div class="buckets ${d.source.side}">${bars}</div>
+<div class="ticks dim${chart.now ? "" : " centered"}">${ticks}${chart.now ? `<span class="now">${esc(chart.now)}</span>` : ""}</div>
+<p>${esc(covered ? chart.period : "Since tracking started")}: <b>${esc(newMessages(total))}</b></p>`;
+	}
+
+	// new messages of the `activity` of `trackMessages` (none in the CLI): since the previous
+	// refresh, per hour and per day
+	function renderActivity(activity, d) {
+		if (!activity) return "";
+		const { now, since, previous, hours, days } = activity;
+		const clock = (t) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+		const date = (t, month) => new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month });
+		const ago = (t) => `${duration(Math.round((now - t) / 1000))} ago`;
+		const help = `Counted by this page between its refreshes and kept in this browser for ${HISTORY_DAYS} days. Messages that arrived while the page was closed are counted at the first refresh after it.`;
+		const sincePrevious = previous
+			? `Since the previous refresh (${ago(previous.t)}): <b>${esc(newMessages(previous))}</b>`
+			: "No earlier refresh to compare with yet";
+		return `<div class="activity">
+<p><span title="${esc(help)}" class="help">New messages</span>, tracked in this browser for ${ago(since).replace(" ago", "")}. ${sincePrevious}</p>
+${renderChart({ buckets: hours, per: "per hour", period: `Last ${CHART_HOURS} hours`, name: (b) => `${clock(b.t)}–${clock(b.end)}`, tick: (b) => clock(b.t), tickEvery: 6, now: "now" }, since, d)}
+${renderChart({ buckets: days, per: "per day", period: `Last ${HISTORY_DAYS} days`, name: (b) => date(b.t, "short"), tick: (b) => date(b.t), tickEvery: 1 }, since, d)}
+</div>`;
 	}
 
 	// green/red badge "<text>, 3m 12s behind"; red when unknown
@@ -576,7 +702,7 @@ ${row("Best header hash", `${hash(s.bestHash)} ${badge(s.hashMatch)}${mismatch(s
 </table>${recentList(s.recent)}`,
 		);
 
-	const renderMessages = (s, d) => {
+	const renderMessages = (s, d, activity) => {
 		const src = d.source.label;
 		const dst = d.target.label;
 		return renderCard(
@@ -589,7 +715,7 @@ ${row(`Received at ${dst}`, `${fmt(s.delivered)} ${badge(s.undelivered === 0, "A
 ${row(`Delivery confirmed back at ${src}`, fmt(s.confirmed), `Messages whose delivery proof was relayed back to ${src} (latest received nonce); relayer rewards are registered at this point.`)}
 ${row(`Awaiting confirmation at ${src}`, fmt(s.pendingConfirmation), `Received at ${dst}, but the delivery proof has not reached ${src} yet.`)}
 ${s.laneState ? row(`Outbound lane state at ${src}`, esc(s.laneState)) : ""}
-</table>`,
+</table>${renderActivity(activity, d)}`,
 		);
 	};
 
@@ -604,19 +730,28 @@ ${s.laneState ? row(`Outbound lane state at ${src}`, esc(s.laneState)) : ""}
 	}
 
 	// one column: everything needed to deliver messages `from` -> `to`
-	function renderDirection(d, eps) {
+	function renderDirection(d, eps, activity) {
 		return `<div class="direction">
 <h2 class="${d.target.side}">${esc(d.from)} → ${esc(d.to)}</h2>
 <p class="dim">Outbound lane at <b>${esc(d.source.label)}</b>, inbound lane and finality state at <b>${esc(d.target.label)}</b>.</p>
-${renderMessages(d.messages, d)}
+${renderMessages(d.messages, d, activity)}
 ${renderGrandpa(d.grandpa, d, eps)}
 ${renderParachain(d.parachain, d, eps)}
 </div>`;
 	}
 
-	// both direction columns
-	const renderDirections = (status) =>
-		`<div class="directions">${status.directions.map((d) => renderDirection(d, status.endpoints)).join("\n")}</div>`;
+	// both direction columns; `activity`: per direction, what `trackMessages` returns (optional)
+	const renderDirections = (status, activity = []) =>
+		`<div class="directions">${status.directions.map((d, i) => renderDirection(d, status.endpoints, activity[i])).join("\n")}</div>`;
 
-	return { ENDPOINTS, listedEndpoints, connect, disconnect, collect, renderEndpoints, renderDirections };
+	return {
+		ENDPOINTS,
+		listedEndpoints,
+		connect,
+		disconnect,
+		collect,
+		trackMessages,
+		renderEndpoints,
+		renderDirections,
+	};
 });

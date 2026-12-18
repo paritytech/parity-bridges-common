@@ -22,13 +22,27 @@
 	.chip.polkadot { color: var(--polkadot); border-color: var(--polkadot); } .chip.kusama { color: var(--kusama); border-color: var(--kusama); }
 	table { border-collapse: collapse; }
 	th { text-align: left; font-weight: 500; padding: .2rem 1rem .2rem 0; vertical-align: top; white-space: nowrap; }
-	th.help { cursor: help; text-decoration: underline dotted var(--dim); text-underline-offset: 3px; }
+	.help { cursor: help; text-decoration: underline dotted var(--dim); text-underline-offset: 3px; }
 	td { padding: .2rem 1rem .2rem 0; }
 	code { font-size: .8rem; word-break: break-all; }
 	.dim { color: var(--dim); }
 	.badge { font-size: .75rem; font-weight: 600; padding: 0 .4rem; border-radius: 4px; color: #fff; white-space: nowrap; }
 	.badge.ok { background: var(--ok); } .badge.bad { background: var(--bad); }
 	ul.recent { margin: .3rem 0; padding-left: 1.2rem; }
+	/* messages per hour / day: one column per bucket, bars as a share of the height left under their label */
+	.activity { margin-top: .8rem; padding-top: .6rem; border-top: 1px solid var(--line); min-width: 400px; }
+	.activity p { margin: 0; }
+	.activity-title { font-weight: 500; margin-top: .8rem; }
+	.buckets, .ticks { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+	.buckets { gap: 2px; height: 68px; margin-top: .3rem; border-bottom: 1px solid var(--dim); }
+	.buckets.polkadot { --bar: var(--polkadot); } .buckets.kusama { --bar: var(--kusama); }
+	.bucket { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font-size: .7rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+	.bucket i { width: 100%; max-width: 24px; height: max(3px, calc((100% - 1.3em) * var(--share))); border-radius: 4px 4px 0 0; background: var(--bar); }
+	.bucket:hover { background: var(--line); }
+	.bucket.untracked { background: repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 6px); }
+	.ticks { position: relative; font-size: .7rem; margin-bottom: .2rem; }
+	.ticks .now { position: absolute; right: 0; }
+	.ticks.centered { text-align: center; }
 	summary { cursor: pointer; color: var(--dim); margin-top: .5rem; }
 
 	/* refresh bar */
@@ -86,6 +100,8 @@
 
 <p class="dim">Source: <a href="https://github.com/paritytech/parity-bridges-common/tree/master/tools/bridge-status">tools/bridge-status</a>
 in parity-bridges-common.</p>
+<p class="dim">New message counts are tracked by this page and kept in this browser only.
+<button id="clear-history">Clear history</button></p>
 
 <script src="bridge-status.js"></script>
 <script type="module">
@@ -105,12 +121,43 @@ in parity-bridges-common.</p>
 
 	const time = (d) => d.toLocaleTimeString("en-GB", { hour12: false });
 
+	// New messages counted over the earlier refreshes, per lane, kept in `localStorage` (so across
+	// reloads, in this browser only): `{ [lane]: history of BridgeStatus.trackMessages }`
+	const HISTORY_KEY = "bridge-status.messages.v2";
+
+	// adds the message counters of `status` to the history; returns what is new, per direction
+	function updateHistory(status) {
+		let history = {};
+		try {
+			history = JSON.parse(localStorage.getItem(HISTORY_KEY)) || {};
+		} catch (e) {
+			// no or broken history: start again
+		}
+		const now = Date.now();
+		// lanes are told apart by their chains, so that custom endpoints of other chains don't mix in
+		const genesis = (e) => status.endpoints.find((x) => x.label === e.label).genesisHash;
+		const activity = status.directions.map((d) => {
+			// not for error / uninitialized cards
+			if (!d.messages.initialized) return null;
+			const lane = `${genesis(d.source)}>${genesis(d.target)}`;
+			const tracked = BridgeStatus.trackMessages(history[lane], d.messages, now);
+			history[lane] = tracked.history;
+			return tracked.activity;
+		});
+		try {
+			localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+		} catch (e) {
+			// storage unavailable or full: what is new in this refresh is still shown
+		}
+		return activity;
+	}
+
 	// re-renders, keeping the "Recently imported headers" the user opened open (by card title)
 	const cardTitle = (details) => details.closest(".card").querySelector("h3").textContent;
-	function render(status) {
+	function render(status, activity) {
 		const open = new Set([...document.querySelectorAll("#status details[open]")].map(cardTitle));
 		$("endpoints").innerHTML = BridgeStatus.renderEndpoints(status.endpoints);
-		$("status").innerHTML = BridgeStatus.renderDirections(status);
+		$("status").innerHTML = BridgeStatus.renderDirections(status, activity);
 		document.querySelectorAll("#status details").forEach((d) => (d.open = open.has(cardTitle(d))));
 	}
 
@@ -125,7 +172,8 @@ in parity-bridges-common.</p>
 		try {
 			// (re)connects the chains that aren't connected yet, then queries
 			conns = await BridgeStatus.connect({ ApiPromise, WsProvider }, custom, conns);
-			render(await BridgeStatus.collect(conns));
+			const status = await BridgeStatus.collect(conns);
+			render(status, updateHistory(status));
 			const took = ((performance.now() - started) / 1000).toFixed(1);
 			$("updated").textContent = `${time(new Date())} (took ${took}s)`;
 			$("error").textContent = "";
@@ -179,6 +227,10 @@ in parity-bridges-common.</p>
 	form.onsubmit = () => form.querySelectorAll("input").forEach((i) => (i.disabled = !i.value.trim()));
 
 	$("refresh-now").onclick = refresh;
+	$("clear-history").onclick = () => {
+		localStorage.removeItem(HISTORY_KEY);
+		refresh();
+	};
 	setInterval(tick, 250);
 	tick();
 
