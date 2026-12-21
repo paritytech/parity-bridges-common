@@ -100,8 +100,8 @@
 
 <p class="dim">Source: <a href="https://github.com/paritytech/parity-bridges-common/tree/master/tools/bridge-status">tools/bridge-status</a>
 in parity-bridges-common.</p>
-<p class="dim">New message counts are tracked by this page and kept in this browser only.
-<button id="clear-history">Clear history</button></p>
+<p class="dim">New messages per hour and day are read from the chain; the past ones are kept in this
+browser so they are read only once. <button id="clear-history">Read again</button></p>
 
 <script src="bridge-status.js"></script>
 <script type="module">
@@ -121,36 +121,30 @@ in parity-bridges-common.</p>
 
 	const time = (d) => d.toLocaleTimeString("en-GB", { hour12: false });
 
-	// New messages counted over the earlier refreshes, per lane, kept in `localStorage` (so across
-	// reloads, in this browser only): `{ [lane]: history of BridgeStatus.trackMessages }`
-	const HISTORY_KEY = "bridge-status.messages.v2";
-
-	// adds the message counters of `status` to the history; returns what is new, per direction
-	function updateHistory(status) {
-		let history = {};
+	// Lane counters at the past hours and days, read from the chain by `BridgeStatus.fillHistory`
+	// and kept in `localStorage` (in this browser only), so each past one is read only once:
+	// `{ [BridgeHub genesis hash]: { [time]: counters } }`
+	const HISTORY_KEY = "bridge-status.history.v3";
+	// the counters this page used to count itself, replaced by the on-chain history
+	localStorage.removeItem("bridge-status.messages.v2");
+	const loadHistory = () => {
 		try {
-			history = JSON.parse(localStorage.getItem(HISTORY_KEY)) || {};
+			return JSON.parse(localStorage.getItem(HISTORY_KEY)) || {};
 		} catch (e) {
-			// no or broken history: start again
+			return {}; // no or broken history: read it again
 		}
-		const now = Date.now();
-		// lanes are told apart by their chains, so that custom endpoints of other chains don't mix in
-		const genesis = (e) => status.endpoints.find((x) => x.label === e.label).genesisHash;
-		const activity = status.directions.map((d) => {
-			// not for error / uninitialized cards
-			if (!d.messages.initialized) return null;
-			const lane = `${genesis(d.source)}>${genesis(d.target)}`;
-			const tracked = BridgeStatus.trackMessages(history[lane], d.messages, now);
-			history[lane] = tracked.history;
-			return tracked.activity;
-		});
+	};
+	const saveHistory = (history) => {
 		try {
 			localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
 		} catch (e) {
-			// storage unavailable or full: what is new in this refresh is still shown
+			// storage unavailable or full: read again on the next refresh
 		}
-		return activity;
-	}
+	};
+	// chains whose history can't be read (e.g. pruned endpoints), retried after a while
+	const historyFailures = {};
+	// the live counters of the previous refresh, per lane, for "since the previous refresh"
+	let previous = {};
 
 	// re-renders, keeping the "Recently imported headers" the user opened open (by card title)
 	const cardTitle = (details) => details.closest(".card").querySelector("h3").textContent;
@@ -173,7 +167,16 @@ in parity-bridges-common.</p>
 			// (re)connects the chains that aren't connected yet, then queries
 			conns = await BridgeStatus.connect({ ApiPromise, WsProvider }, custom, conns);
 			const status = await BridgeStatus.collect(conns);
-			render(status, updateHistory(status));
+			const now = Date.now();
+			const history = loadHistory();
+			const activity = () => BridgeStatus.messageActivity(status, history, now, previous, historyFailures);
+			// what is cached first, then again with the hours and days not read yet
+			render(status, activity());
+			await BridgeStatus.fillHistory(conns, history, now, historyFailures);
+			saveHistory(history);
+			const shown = activity();
+			render(status, shown);
+			previous = Object.fromEntries(shown.filter(Boolean).map((a) => [a.lane, a.live]));
 			const took = ((performance.now() - started) / 1000).toFixed(1);
 			$("updated").textContent = `${time(new Date())} (took ${took}s)`;
 			$("error").textContent = "";
@@ -229,6 +232,7 @@ in parity-bridges-common.</p>
 	$("refresh-now").onclick = refresh;
 	$("clear-history").onclick = () => {
 		localStorage.removeItem(HISTORY_KEY);
+		for (const genesis of Object.keys(historyFailures)) delete historyFailures[genesis];
 		refresh();
 	};
 	setInterval(tick, 250);
