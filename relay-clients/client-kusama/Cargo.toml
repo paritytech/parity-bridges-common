@@ -18,7 +18,6 @@ subxt = { workspace = true }
 
 bp-kusama = { workspace = true }
 bp-polkadot-core = { workspace = true }
-bp-runtime = { workspace = true }
 
 relay-substrate-client = { workspace = true }
 relay-utils = { workspace = true }

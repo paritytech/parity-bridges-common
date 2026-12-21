@@ -17,8 +17,6 @@ subxt = { workspace = true }
 # Bridge dependencies
 
 bp-asset-hub-westend = { workspace = true }
-bp-header-chain = { workspace = true }
-bp-messages = { workspace = true }
 bp-polkadot-core = { workspace = true }
 bp-runtime = { workspace = true }
 

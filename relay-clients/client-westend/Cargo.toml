@@ -17,7 +17,6 @@ subxt = { workspace = true }
 # Bridge dependencies
 
 bp-polkadot-core = { workspace = true }
-bp-runtime = { workspace = true }
 bp-westend = { workspace = true }
 
 relay-substrate-client = { workspace = true }
