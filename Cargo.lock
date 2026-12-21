@@ -1326,7 +1326,6 @@ dependencies = [
  "frame-support",
  "sp-api 26.0.0",
  "sp-runtime 31.0.1",
- "sp-std 14.0.0 (git+https://github.com/paritytech/polkadot-sdk?branch=master)",
 ]
 
 [[package]]
@@ -1339,7 +1338,6 @@ dependencies = [
  "frame-support",
  "sp-api 26.0.0",
  "sp-runtime 31.0.1",
- "sp-std 14.0.0 (git+https://github.com/paritytech/polkadot-sdk?branch=master)",
 ]
 
 [[package]]
@@ -1400,7 +1398,6 @@ dependencies = [
  "bp-runtime",
  "frame-support",
  "sp-api 26.0.0",
- "sp-std 14.0.0 (git+https://github.com/paritytech/polkadot-sdk?branch=master)",
 ]
 
 [[package]]
@@ -1445,7 +1442,6 @@ dependencies = [
  "bp-runtime",
  "frame-support",
  "sp-api 26.0.0",
- "sp-std 14.0.0 (git+https://github.com/paritytech/polkadot-sdk?branch=master)",
 ]
 
 [[package]]
@@ -9274,8 +9270,6 @@ name = "relay-asset-hub-rococo-client"
 version = "0.1.0"
 dependencies = [
  "bp-asset-hub-rococo",
- "bp-header-chain",
- "bp-messages",
  "bp-polkadot-core",
  "bp-runtime",
  "parity-scale-codec",
@@ -9292,8 +9286,6 @@ name = "relay-asset-hub-westend-client"
 version = "0.1.0"
 dependencies = [
  "bp-asset-hub-westend",
- "bp-header-chain",
- "bp-messages",
  "bp-polkadot-core",
  "bp-runtime",
  "parity-scale-codec",
@@ -9385,7 +9377,6 @@ version = "0.1.0"
 dependencies = [
  "bp-kusama",
  "bp-polkadot-core",
- "bp-runtime",
  "parity-scale-codec",
  "relay-substrate-client",
  "relay-utils",
@@ -9404,7 +9395,6 @@ version = "0.1.0"
 dependencies = [
  "bp-polkadot",
  "bp-polkadot-core",
- "bp-runtime",
  "parity-scale-codec",
  "relay-substrate-client",
  "relay-utils",
@@ -9502,7 +9492,6 @@ name = "relay-westend-client"
 version = "0.1.0"
 dependencies = [
  "bp-polkadot-core",
- "bp-runtime",
  "bp-westend",
  "parity-scale-codec",
  "relay-substrate-client",
@@ -13116,27 +13105,12 @@ version = "1.8.41"
 dependencies = [
  "anyhow",
  "async-trait",
- "bp-bridge-hub-polkadot",
- "bp-bridge-hub-rococo",
  "bp-header-chain",
  "bp-messages",
- "bp-parachains",
- "bp-polkadot",
  "bp-polkadot-core",
- "bp-rococo",
  "bp-runtime",
  "clap",
- "finality-grandpa",
- "frame-support",
- "futures",
- "hex",
  "log",
- "num-format",
- "num-traits",
- "pallet-bridge-parachains",
- "parachains-relay",
- "parity-scale-codec",
- "rbtag",
  "relay-asset-hub-rococo-client",
  "relay-asset-hub-westend-client",
  "relay-bridge-hub-kusama-client",
@@ -13150,7 +13124,6 @@ dependencies = [
  "relay-utils",
  "relay-westend-client",
  "sp-core 28.0.0",
- "sp-runtime 31.0.1",
  "strum 0.28.0",
  "substrate-relay-helper",
  "tempfile",

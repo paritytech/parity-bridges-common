@@ -13,29 +13,16 @@ workspace = true
 anyhow = { workspace = true }
 async-trait = { workspace = true }
 clap = { workspace = true }
-codec = { workspace = true }
-futures = { workspace = true }
-hex = { workspace = true }
 log = { workspace = true }
-num-format = { workspace = true }
-num-traits = { workspace = true }
-rbtag = { workspace = true }
 strum = { workspace = true }
 # `signal` (on top of the workspace features) for the SIGINT/SIGTERM exit handling in `cli`.
 tokio = { workspace = true, features = ["signal"] }
 
 # Bridge dependencies
-bp-bridge-hub-polkadot = { workspace = true }
-bp-bridge-hub-rococo = { workspace = true }
 bp-header-chain = { workspace = true }
 bp-messages = { workspace = true }
-bp-parachains = { workspace = true }
-bp-polkadot = { workspace = true }
 bp-polkadot-core = { workspace = true }
-bp-rococo = { workspace = true }
 bp-runtime = { workspace = true }
-pallet-bridge-parachains = { workspace = true }
-parachains-relay = { workspace = true }
 relay-asset-hub-rococo-client = { workspace = true }
 relay-asset-hub-westend-client = { workspace = true }
 relay-bridge-hub-kusama-client = { workspace = true }
@@ -52,10 +39,7 @@ substrate-relay-helper = { workspace = true }
 
 # Substrate Dependencies
 
-frame-support = { workspace = true }
 sp-core = { workspace = true }
-sp-runtime = { workspace = true }
 
 [dev-dependencies]
 tempfile = { workspace = true }
-finality-grandpa = { workspace = true }
