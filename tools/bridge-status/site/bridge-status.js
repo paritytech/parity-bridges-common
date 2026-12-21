@@ -411,6 +411,20 @@
 		);
 	}
 
+	// message counters of an outbound lane (`OutboundLaneData`): queued and confirmed messages
+	const outboundCounters = (outbound) => ({
+		sent: outbound.latestGeneratedNonce.toNumber(),
+		confirmed: outbound.latestReceivedNonce.toNumber(),
+	});
+
+	// messages received by an inbound lane (`InboundLaneData`)
+	function deliveredOf(inbound) {
+		const relayers = inbound.relayers;
+		return relayers.length === 0
+			? inbound.lastConfirmedNonce.toNumber()
+			: relayers[relayers.length - 1].messages.end.toNumber();
+	}
+
 	// state of the message lane from `source` to `target`
 	function messageLaneStatus(conns, source, target, sourceCfg, targetCfg) {
 		const title = `Messages from ${endpoint(source).label} to ${endpoint(target).label}`;
@@ -427,13 +441,8 @@
 				return { title, initialized: false };
 			}
 
-			const sent = outbound.latestGeneratedNonce.toNumber();
-			const confirmed = outbound.latestReceivedNonce.toNumber();
-			const relayers = inbound.relayers;
-			const delivered =
-				relayers.length === 0
-					? inbound.lastConfirmedNonce.toNumber()
-					: relayers[relayers.length - 1].messages.end.toNumber();
+			const { sent, confirmed } = outboundCounters(outbound);
+			const delivered = deliveredOf(inbound);
 
 			return {
 				title,
@@ -489,36 +498,37 @@
 	}
 
 	// ---------------------------------------------------------------------------------------------
-	// Message counters history
+	// Message counters history, read from the chain
 	// ---------------------------------------------------------------------------------------------
 
 	const HOUR_MS = 60 * 60 * 1000;
-	// what the charts show: the last hours, one bar each, and the last days (the history kept)
+	// what the charts show: the last hours, one bar each, and the last days
 	const CHART_HOURS = 24;
 	const HISTORY_DAYS = 7;
 	const COUNTERS = ["sent", "delivered", "confirmed"];
 	const noMessages = () => Object.fromEntries(COUNTERS.map((c) => [c, 0]));
+	// a first guess for finding blocks by time (BridgeHubs produce a block every ~12s)
+	const AVG_BLOCK_MS = 12000;
+	// reading the history of one chain: giving up (what was read is kept), retrying after a failure
+	const HISTORY_TIMEOUT_MS = 120000;
+	const HISTORY_RETRY_MS = 5 * 60 * 1000;
+	// only counters at blocks this much older than the best one are cached: those don't change
+	// (BridgeHub blocks are final within a minute or so)
+	const SETTLED_MS = 5 * 60 * 1000;
+	// the BridgeHubs whose lanes are charted, with their config (pallet and lane names)
+	const HISTORY_CHAINS = [
+		["kusamaBh", KUSAMA],
+		["polkadotBh", POLKADOT],
+	];
 
-	// Adds what is new in the message lane status `s`, seen at `now` (ms), to the lane's `history`:
-	// `{ since, last: { t, sent, delivered, confirmed }, hours: { [hour start]: new messages } }`,
-	// nothing on the first call. The page keeps it in `localStorage`; no storage access here.
-	//
-	// Returns the new `history`, and the `activity` to render: `{ now, since, previous, hours, days }`
-	// with `previous: { t, sent, delivered, confirmed }`, the new messages since the refresh at `t`
-	// (null on the first one), and `hours` / `days`: `[{ t, end, sent, delivered, confirmed }]`, the
-	// new messages per clock hour / calendar day (local time) from `t` to `end`, the current one last.
-	function trackMessages(history, s, now) {
-		const last = history ? history.last : s;
-		const current = { t: now };
-		const added = {};
-		for (const c of COUNTERS) {
-			// the counters only grow on chain: a node a few blocks behind the one asked before must
-			// not look like a negative delta
-			current[c] = Math.max(last[c], s[c]);
-			added[c] = current[c] - last[c];
-		}
-
-		// start of the day `back` days ago (by the calendar: days are not always 24 hours)
+	// The hours and days charted at `now` (ms): `{ hours, days }`, `[{ t, end }]` each, the current
+	// one last, by clock hour / calendar day in local time (days are not always 24 hours).
+	function chartBuckets(now) {
+		const thisHour = new Date(now).setMinutes(0, 0, 0);
+		const hours = Array.from({ length: CHART_HOURS }, (_, i) => {
+			const t = thisHour - (CHART_HOURS - 1 - i) * HOUR_MS;
+			return { t, end: t + HOUR_MS };
+		});
 		const day = (back) => {
 			const date = new Date(now);
 			date.setHours(0, 0, 0, 0);
@@ -527,31 +537,158 @@
 		};
 		const days = Array.from({ length: HISTORY_DAYS }, (_, i) => {
 			const back = HISTORY_DAYS - 1 - i;
-			return { ...noMessages(), t: day(back), end: day(back - 1) };
+			return { t: day(back), end: day(back - 1) };
 		});
+		return { hours, days };
+	}
 
-		// the stored hours that are still shown, with the new messages added to the current one
-		const thisHour = new Date(now).setMinutes(0, 0, 0);
-		const stored = { ...(history && history.hours) };
-		stored[thisHour] = { ...noMessages(), ...stored[thisHour] };
-		for (const c of COUNTERS) stored[thisHour][c] += added[c];
-		const kept = {};
-		for (const [t, hour] of Object.entries(stored)) {
-			const ofDay = days.findLast((d) => d.t <= Number(t));
-			if (!ofDay || !COUNTERS.some((c) => hour[c])) continue;
-			kept[t] = hour;
-			for (const c of COUNTERS) ofDay[c] += hour[c];
-		}
-		const hours = Array.from({ length: CHART_HOURS }, (_, i) => {
-			const t = thisHour - (CHART_HOURS - 1 - i) * HOUR_MS;
-			return { ...noMessages(), ...kept[t], t, end: t + HOUR_MS };
-		});
+	// the past times the charts need the lane counters at (bucket starts and ends), latest first;
+	// the current buckets end at the live counters
+	function historyTimes(now) {
+		const { hours, days } = chartBuckets(now);
+		const times = new Set([...hours, ...days].flatMap((b) => [b.t, b.end]).filter((t) => t < now));
+		return [...times].sort((a, b) => b - a);
+	}
 
-		const since = history ? history.since : now;
-		return {
-			history: { since, last: current, hours: kept },
-			activity: { now, since, previous: history ? { ...added, t: last.t } : null, hours, days },
+	// The block at time `t` (ms): the last one with `timestamp.now` <= t, as `{ n, t, hash }`. Found
+	// by interpolating between the closest blocks already looked up in `probes` (bisecting when that
+	// is slow), which it adds to; `probes` starts with the best block.
+	async function blockAt(api, t, probes) {
+		const probe = async (n) => {
+			const hash = (await api.rpc.chain.getBlockHash(n)).toHex();
+			const p = { n, t: (await api.query.timestamp.now.at(hash)).toNumber(), hash };
+			probes.push(p);
 		};
+		for (let step = 0; step < 64; ++step) {
+			let lo = null,
+				hi = null;
+			for (const p of probes) {
+				if (p.t <= t && (!lo || p.n > lo.n)) lo = p;
+				if (p.t > t && (!hi || p.n < hi.n)) hi = p;
+			}
+			if (lo && (!hi || hi.n - lo.n <= 1)) return lo;
+			let n;
+			if (!lo) {
+				// nothing at or before `t` looked up yet: step back by the block time, a bit too far
+				n = Math.max(1, hi.n - Math.ceil(((hi.t - t) / AVG_BLOCK_MS) * 1.1) - 1);
+			} else if (step < 6) {
+				n = lo.n + Math.round(((t - lo.t) / (hi.t - lo.t)) * (hi.n - lo.n));
+			} else {
+				n = Math.floor((lo.n + hi.n) / 2);
+			}
+			if (lo) n = Math.min(hi.n - 1, Math.max(lo.n + 1, n));
+			await probe(n);
+		}
+		throw new Error(`no block found at ${new Date(t).toISOString()}`);
+	}
+
+	// The message counters of the chain of `cfg` at time `t`: `{ n, sent, confirmed }` of its
+	// outbound lane and `delivered` of its inbound lane (null where the lane doesn't exist), at block `n`.
+	async function countersAt(api, cfg, t, probes) {
+		const block = await blockAt(api, t, probes);
+		const pallet = (await api.at(block.hash)).query[cfg.messagesPalletName];
+		if (!pallet) {
+			throw new Error(`no ${cfg.messagesPalletName} pallet at block ${block.n}`);
+		}
+		const [outbound, inbound] = (
+			await Promise.all([pallet.outboundLanes(cfg.messagesLaneId), pallet.inboundLanes(cfg.messagesLaneId)])
+		).map(opt);
+		return {
+			n: block.n,
+			...(outbound ? outboundCounters(outbound) : { sent: null, confirmed: null }),
+			delivered: inbound ? deliveredOf(inbound) : null,
+		};
+	}
+
+	// Reads the counters of the chain of `cfg` at the times `missing` into `points` (`{ [t]: counters }`),
+	// the settled ones only (`SETTLED_MS`).
+	async function readHistory(api, cfg, missing, points) {
+		const best = await api.rpc.chain.getHeader();
+		const hash = best.hash.toHex();
+		const now = (await api.query.timestamp.now.at(hash)).toNumber();
+		const probes = [{ n: best.number.toNumber(), t: now, hash }];
+		for (const t of missing) {
+			const counters = await countersAt(api, cfg, t, probes);
+			if (now - t >= SETTLED_MS) points[t] = counters;
+		}
+	}
+
+	// Reads the lane counters at the past times the charts need at `now` (`historyTimes`) that
+	// `cache` doesn't have yet, per BridgeHub: `cache` is `{ [genesis hash]: { [t]: counters } }`,
+	// kept by the page (in `localStorage`), so past hours and days are read once; times no longer
+	// charted are dropped. Old state needs an archive endpoint: a chain whose history fails is
+	// recorded in `failures` (`{ [genesis hash]: { at, error } }`) and retried after
+	// `HISTORY_RETRY_MS`. Updates `cache` and `failures` in place.
+	async function fillHistory(conns, cache, now, failures = {}) {
+		const times = historyTimes(now);
+		await Promise.all(
+			HISTORY_CHAINS.map(async ([key, cfg]) => {
+				const api = conns[key] && conns[key].api;
+				if (!api) return;
+				const genesis = api.genesisHash.toHex();
+				const points = (cache[genesis] = cache[genesis] || {});
+				for (const t of Object.keys(points)) {
+					if (!times.includes(Number(t))) delete points[t];
+				}
+				const missing = times.filter((t) => !points[t]);
+				const failed = failures[genesis];
+				if (!missing.length || (failed && now - failed.at < HISTORY_RETRY_MS)) return;
+				try {
+					await withTimeout(readHistory(api, cfg, missing, points), HISTORY_TIMEOUT_MS, "reading the history timed out");
+					delete failures[genesis];
+				} catch (e) {
+					failures[genesis] = { at: now, error: errorMessage(e) };
+				}
+			}),
+		);
+	}
+
+	// What the charts show per direction of `status` (null for error / uninitialized lanes): the new
+	// messages per hour / day from the counters in `cache` (see `fillHistory`) and, for the current
+	// hour and day, the live ones. `{ lane, live, previous, hours, days, error }`:
+	// - `hours` / `days`: `[{ t, end, known, sent, delivered, confirmed }]`, the current one last;
+	//   `known` is false while the counters at its start or end aren't read yet;
+	// - `live`: the counters now, to pass back in `previous` (`{ [lane]: live }`) on the next call,
+	//   which gives `previous`: the new messages since then, `{ t, sent, delivered, confirmed }`;
+	// - `error`: why the history of the lane's chains can't be read, if so.
+	function messageActivity(status, cache, now, previous = {}, failures = {}) {
+		const { hours, days } = chartBuckets(now);
+		const genesis = (e) => status.endpoints.find((x) => x.label === e.label).genesisHash;
+		return status.directions.map((d) => {
+			const m = d.messages;
+			if (!m.initialized) return null;
+			const source = genesis(d.source);
+			const target = genesis(d.target);
+			// sent and confirmed are counted at the source BridgeHub, delivered at the target one
+			const value = (c, t) => {
+				if (t >= now) return m[c];
+				const point = (cache[c === "delivered" ? target : source] || {})[t];
+				return point && point[c] !== undefined ? point[c] : null;
+			};
+			const bucket = ({ t, end }) => {
+				const b = { t, end, known: true, ...noMessages() };
+				for (const c of COUNTERS) {
+					const [from, to] = [value(c, t), value(c, end)];
+					if (from === null || to === null) b.known = false;
+					else b[c] = Math.max(0, to - from);
+				}
+				return b;
+			};
+			const lane = `${source}>${target}`;
+			const live = { t: now, sent: m.sent, delivered: m.delivered, confirmed: m.confirmed };
+			const before = previous[lane];
+			const failed = [source, target].map((g) => failures[g]).find(Boolean);
+			return {
+				lane,
+				live,
+				previous: before
+					? { t: before.t, ...Object.fromEntries(COUNTERS.map((c) => [c, Math.max(0, live[c] - before[c])])) }
+					: null,
+				hours: hours.map(bucket),
+				days: days.map(bucket),
+				error: failed ? failed.error : null,
+			};
+		});
 	}
 
 	// ---------------------------------------------------------------------------------------------
@@ -588,16 +725,15 @@
 
 	// Bar chart of the messages sent per bucket (hour, day) of `chart.buckets`. The received and
 	// confirmed ones of a bucket are in its tooltip, and all three in the totals below the chart.
-	// Buckets that were over before tracking began at `since` are hatched.
-	function renderChart(chart, since, d) {
+	// Buckets whose counters aren't read yet are hatched.
+	function renderChart(chart, d) {
 		const { buckets } = chart;
-		const tracked = (b) => b.end > since;
 		const max = Math.max(1, ...buckets.map((b) => b.sent));
 		const bars = buckets
 			.map((b) => {
 				const bar = b.sent ? `<span>${fmt(b.sent)}</span><i style="--share:${b.sent / max}"></i>` : "";
-				const title = `${chart.name(b)}: ${tracked(b) ? newMessages(b) : "not tracked yet"}`;
-				return `<div class="bucket${tracked(b) ? "" : " untracked"}" title="${esc(title)}">${bar}</div>`;
+				const title = `${chart.name(b)}: ${b.known ? newMessages(b) : "not read yet"}`;
+				return `<div class="bucket${b.known ? "" : " untracked"}" title="${esc(title)}">${bar}</div>`;
 			})
 			.join("");
 		const ticks = buckets
@@ -608,29 +744,30 @@
 		for (const b of buckets) {
 			for (const c of COUNTERS) total[c] += b[c];
 		}
-		const covered = tracked(buckets[0]);
-		return `<div class="activity-title">Messages sent from ${esc(d.source.label)} ${esc(chart.per)}${covered ? "" : ' <span class="dim">(hatched: not tracked yet)</span>'}</div>
+		const complete = buckets.every((b) => b.known);
+		return `<div class="activity-title">Messages sent from ${esc(d.source.label)} ${esc(chart.per)}${complete ? "" : ' <span class="dim">(hatched: not read yet)</span>'}</div>
 <div class="buckets ${d.source.side}">${bars}</div>
 <div class="ticks dim${chart.now ? "" : " centered"}">${ticks}${chart.now ? `<span class="now">${esc(chart.now)}</span>` : ""}</div>
-<p>${esc(covered ? chart.period : "Since tracking started")}: <b>${esc(newMessages(total))}</b></p>`;
+<p>${esc(chart.period)}${complete ? "" : " (so far read)"}: <b>${esc(newMessages(total))}</b></p>`;
 	}
 
-	// new messages of the `activity` of `trackMessages` (none in the CLI): since the previous
-	// refresh, per hour and per day
+	// new messages of `messageActivity` (none in the CLI): since the previous refresh, per hour and
+	// per day
 	function renderActivity(activity, d) {
 		if (!activity) return "";
-		const { now, since, previous, hours, days } = activity;
+		const { live, previous, hours, days, error } = activity;
 		const clock = (t) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 		const date = (t, month) => new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month });
-		const ago = (t) => `${duration(Math.round((now - t) / 1000))} ago`;
-		const help = `Counted by this page between its refreshes and kept in this browser for ${HISTORY_DAYS} days. Messages that arrived while the page was closed are counted at the first refresh after it.`;
+		const ago = (t) => `${duration(Math.round((live.t - t) / 1000))} ago`;
+		const help = `Read from the chain: the lane counters at the start and end of each hour and day (state older than ~256 blocks needs an archive endpoint). Past hours and days are read once and kept in this browser.`;
 		const sincePrevious = previous
 			? `Since the previous refresh (${ago(previous.t)}): <b>${esc(newMessages(previous))}</b>`
 			: "No earlier refresh to compare with yet";
+		const failed = error ? `<p class="dim">History not available: ${esc(error)}; retrying in a few minutes.</p>` : "";
 		return `<div class="activity">
-<p><span title="${esc(help)}" class="help">New messages</span>, tracked in this browser for ${ago(since).replace(" ago", "")}. ${sincePrevious}</p>
-${renderChart({ buckets: hours, per: "per hour", period: `Last ${CHART_HOURS} hours`, name: (b) => `${clock(b.t)}–${clock(b.end)}`, tick: (b) => clock(b.t), tickEvery: 6, now: "now" }, since, d)}
-${renderChart({ buckets: days, per: "per day", period: `Last ${HISTORY_DAYS} days`, name: (b) => date(b.t, "short"), tick: (b) => date(b.t), tickEvery: 1 }, since, d)}
+<p><span title="${esc(help)}" class="help">New messages</span>. ${sincePrevious}</p>${failed}
+${renderChart({ buckets: hours, per: "per hour", period: `Last ${CHART_HOURS} hours`, name: (b) => `${clock(b.t)}–${clock(b.end)}`, tick: (b) => clock(b.t), tickEvery: 6, now: "now" }, d)}
+${renderChart({ buckets: days, per: "per day", period: `Last ${HISTORY_DAYS} days`, name: (b) => date(b.t, "short"), tick: (b) => date(b.t), tickEvery: 1 }, d)}
 </div>`;
 	}
 
@@ -740,7 +877,7 @@ ${renderParachain(d.parachain, d, eps)}
 </div>`;
 	}
 
-	// both direction columns; `activity`: per direction, what `trackMessages` returns (optional)
+	// both direction columns; `activity`: per direction, what `messageActivity` returns (optional)
 	const renderDirections = (status, activity = []) =>
 		`<div class="directions">${status.directions.map((d, i) => renderDirection(d, status.endpoints, activity[i])).join("\n")}</div>`;
 
@@ -750,7 +887,8 @@ ${renderParachain(d.parachain, d, eps)}
 		connect,
 		disconnect,
 		collect,
-		trackMessages,
+		fillHistory,
+		messageActivity,
 		renderEndpoints,
 		renderDirections,
 	};
