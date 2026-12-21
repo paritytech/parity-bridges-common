@@ -194,6 +194,10 @@ jobs:
     needs: [set-variables, check-codegen-compat]
     container:
       image: ${{ needs.set-variables.outputs.CI_IMAGE }}
+    # The container's default `sh` (dash) lacks `pipefail` and `${var//pattern/}` used below.
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Checkout fellows runtimes (Polkadot side)
         uses: actions/checkout@v4
@@ -208,6 +212,15 @@ jobs:
           repository: polkadot-fellows/runtimes
           ref: ${{ needs.set-variables.outputs.BHK_FELLOWS_RUNTIMES_TAG }}
           path: fellows-runtimes-kusama
+
+      # The exact fellows commits under test (a PR or branch ref moves), linked in the run summary.
+      - name: Record fellows commits
+        run: |
+          commit() {
+            local sha; sha="$(git -c safe.directory='*' -C "fellows-runtimes-$1" rev-parse HEAD)"
+            echo "[\`${sha:0:10}\`](https://github.com/polkadot-fellows/runtimes/commit/$sha)"
+          }
+          echo "Fellows commits: Kusama $(commit kusama), Polkadot $(commit polkadot)" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Rust Cache
         uses: Swatinem/rust-cache@82a92a6e8fbeee089604da2575dc567ae9ddeaab # v2.7.5
