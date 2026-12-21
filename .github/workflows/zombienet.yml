@@ -1,8 +1,23 @@
 # Manually runs the zombienet-sdk bridge integration tests (gated behind the `zombie-ci` feature).
+#
+# A manual run can test the Kusama <> Polkadot bridge against other polkadot-fellows/runtimes, per
+# side (tag, branch, full commit SHA or PR as `#<number>`; empty = the release in .github/env):
+#
+#   gh workflow run zombienet.yml --ref <branch> -f kusama_runtimes_ref='#1439' -f polkadot_runtimes_ref=v2.7.2
+#
+# Each side's chain-spec-generator is built from its ref and the Kusama/Polkadot test codegens are
+# regenerated from those runtimes (see `build-tests-custom-runtimes`), so mixed versions work.
 name: Zombienet Tests
 
 on:
   workflow_dispatch:
+    inputs:
+      kusama_runtimes_ref:
+        description: Kusama-side fellows runtimes ref (tag, branch, SHA or `#<PR>`); empty = .github/env
+        type: string
+      polkadot_runtimes_ref:
+        description: Polkadot-side fellows runtimes ref (tag, branch, SHA or `#<PR>`); empty = .github/env
+        type: string
   # Also run on pull requests, so the suite validates a branch pushed to THIS repo (e.g. a
   # maintainer mirror of a fork PR) without the workflow needing to be on the default branch.
   # NOTE: for PRs from a fork GitHub runs the base branch's workflows, so this only triggers for
@@ -10,7 +25,8 @@ on:
   pull_request:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Runs comparing different fellows refs don't cancel each other (the inputs are empty on PRs).
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.kusama_runtimes_ref }}-${{ inputs.polkadot_runtimes_ref }}
   cancel-in-progress: true
 
 jobs:
@@ -22,10 +38,11 @@ jobs:
       CI_IMAGE: ${{ steps.vars.outputs.IMAGE }}
       IMAGE_REGISTRY: ${{ steps.vars.outputs.IMAGE_REGISTRY }}
       ZOMBIE_PROVIDER: ${{ steps.vars.outputs.ZOMBIE_PROVIDER }}
-      BHP_FELLOWS_RUNTIMES_TAG: ${{ steps.vars.outputs.BHP_FELLOWS_RUNTIMES_TAG }}
-      BHK_FELLOWS_RUNTIMES_TAG: ${{ steps.vars.outputs.BHK_FELLOWS_RUNTIMES_TAG }}
+      BHP_FELLOWS_RUNTIMES_TAG: ${{ steps.runtimes.outputs.BHP_FELLOWS_RUNTIMES_TAG }}
+      BHK_FELLOWS_RUNTIMES_TAG: ${{ steps.runtimes.outputs.BHK_FELLOWS_RUNTIMES_TAG }}
       POLKADOT_SDK_HASH: ${{ steps.vars.outputs.POLKADOT_SDK_HASH }}
       RUST_VERSION: ${{ steps.vars.outputs.RUST_VERSION }}
+      CUSTOM_RUNTIMES: ${{ steps.runtimes.outputs.CUSTOM_RUNTIMES }}
     steps:
       - name: Checkout sources
         uses: actions/checkout@v4
@@ -33,7 +50,7 @@ jobs:
       - name: Set variables
         id: vars
         run: |
-          cat .github/env >> "$GITHUB_OUTPUT"
+          grep -vE '^(BHP|BHK)_FELLOWS_RUNTIMES_TAG=' .github/env >> "$GITHUB_OUTPUT"
           # Rust version of the CI image, for jobs that run outside of it.
           echo "RUST_VERSION=$(sed -nE 's/^IMAGE=.*:[a-z]+-([0-9.]+)-.*/\1/p' .github/env)" >> "$GITHUB_OUTPUT"
           # Shared with scripts/generate-codegen.sh so the node images and the committed codegen track
@@ -43,6 +60,32 @@ jobs:
           # `master-<short-8-char-commit>` (see the `master-` prefix on the image refs below).
           echo "POLKADOT_SDK_HASH=${REV:0:8}" >> "$GITHUB_OUTPUT"
           echo "Using polkadot-sdk revision: ${REV:0:8} (full: $REV)"
+
+      # Fellows refs per side: the manual-run inputs (via `env`, so they can't inject shell), else the
+      # defaults from .github/env. `#<n>` becomes `refs/pull/<n>/head`, which actions/checkout
+      # fetches even for PRs from forks.
+      - name: Resolve fellows runtimes refs
+        id: runtimes
+        env:
+          BHK_INPUT: ${{ inputs.kusama_runtimes_ref }}
+          BHP_INPUT: ${{ inputs.polkadot_runtimes_ref }}
+        run: |
+          set -euo pipefail
+          resolve() {
+            local ref="${1//[[:space:]]/}"
+            case "$ref" in
+              '') sed -nE "s/^$2=//p" .github/env ;;
+              '#'*) echo "refs/pull/${ref#\#}/head" ;;
+              *) echo "$ref" ;;
+            esac
+          }
+          BHK="$(resolve "$BHK_INPUT" BHK_FELLOWS_RUNTIMES_TAG)"
+          BHP="$(resolve "$BHP_INPUT" BHP_FELLOWS_RUNTIMES_TAG)"
+          CUSTOM=false
+          [ -z "${BHK_INPUT//[[:space:]]/}${BHP_INPUT//[[:space:]]/}" ] || CUSTOM=true
+          printf 'BHK_FELLOWS_RUNTIMES_TAG=%s\nBHP_FELLOWS_RUNTIMES_TAG=%s\nCUSTOM_RUNTIMES=%s\n' \
+            "$BHK" "$BHP" "$CUSTOM" | tee -a "$GITHUB_OUTPUT"
+          echo "Fellows runtimes: Kusama \`$BHK\`, Polkadot \`$BHP\` (custom: $CUSTOM)" >> "$GITHUB_STEP_SUMMARY"
 
   # Pre-flight (Python-only, no build): fail fast if the zombienet and relay-clients codegens have
   # drifted into SCALE-incompatible bridge types, before the ~30min build + test below.
@@ -90,8 +133,10 @@ jobs:
   # Compiles the zombienet integration test binary once (without running it) and uploads it, so each
   # matrix leg in `run-tests` only downloads and runs it instead of recompiling the crate per test.
   # Built on the same bare `parity-large` runner the tests run on so the binary's dynamic libs match.
+  # Against the committed codegens; a run with custom fellows refs uses `build-tests-custom-runtimes`.
   build-tests:
     name: Build zombienet test binary
+    if: needs.set-variables.outputs.CUSTOM_RUNTIMES != 'true'
     runs-on: parity-large
     needs: [set-variables, check-codegen-compat]
     steps:
@@ -116,6 +161,8 @@ jobs:
           cache-on-failure: true
           cache-all-crates: true
           workspaces: ". -> target"
+          # Shared with `build-tests-custom-runtimes`, which restores it.
+          shared-key: zombienet-test-binary
 
       - name: Build test binary
         run: |
@@ -134,12 +181,13 @@ jobs:
           path: ./artifacts
           retention-days: 2
 
-  # Builds the fellows `chain-spec-generator` for the native-only Kusama <> Polkadot leg. The
+  # Builds the fellows `chain-spec-generator`s for the native-only Kusama <> Polkadot leg. The
   # Polkadot/Kusama runtimes live in polkadot-fellows/runtimes (not polkadot-sdk), so this checks out
-  # that repo at the release whose runtimes match the committed `tests/codegen/*.rs` and builds one
-  # binary embedding all six runtimes (built with `fast-runtime` for short CI sessions). The single
-  # binary is uploaded under both `-polkadot` / `-kusama` names the `kusama_polkadot` environment
-  # expects (see `bins()` in tests/kusama_polkadot/environment.rs).
+  # that repo once per side, at the side's ref (by default the release whose runtimes match the
+  # committed `tests/codegen/*.rs`; a manual run may pick others), and builds a per-side binary with
+  # `fast-runtime` for short CI sessions, uploaded under the `-polkadot` / `-kusama` names the
+  # `kusama_polkadot` environment expects (see `bins()` in tests/kusama_polkadot/environment.rs).
+  # The runtime WASM the binaries embed is uploaded too, for `build-tests-custom-runtimes`.
   build-chain-spec-generator:
     name: Build fellows chain-spec-generator
     runs-on: parity-large
@@ -169,6 +217,8 @@ jobs:
             fellows-runtimes-kusama -> target
           cache-on-failure: true
           cache-all-crates: true
+          # Don't let one-off fellows refs (PRs, branches) evict the cache of the default release.
+          save-if: ${{ needs.set-variables.outputs.CUSTOM_RUNTIMES != 'true' }}
 
       - name: Build Polkadot-side chain-spec-generator
         working-directory: fellows-runtimes-polkadot
@@ -188,10 +238,107 @@ jobs:
           mkdir -p ../artifacts
           cp -v target/release/chain-spec-generator ../artifacts/chain-spec-generator-kusama
 
+      # The WASM the generators embed (built by wasm-builder under target/release/wbuild), flattened
+      # into `<chain>_runtime.compact.compressed.wasm` names that `scripts/generate-codegen.sh
+      # --wasm-dir` matches. The Kusama relay package is `staging-kusama-runtime`, hence the rename.
+      - name: Collect runtime WASM
+        run: |
+          set -euo pipefail
+          mkdir -p ./wasm
+          for c in polkadot asset-hub-polkadot bridge-hub-polkadot; do
+            cp -v "fellows-runtimes-polkadot/target/release/wbuild/$c-runtime/${c//-/_}_runtime.compact.compressed.wasm" ./wasm/
+          done
+          for c in asset-hub-kusama bridge-hub-kusama; do
+            cp -v "fellows-runtimes-kusama/target/release/wbuild/$c-runtime/${c//-/_}_runtime.compact.compressed.wasm" ./wasm/
+          done
+          cp -v fellows-runtimes-kusama/target/release/wbuild/staging-kusama-runtime/staging_kusama_runtime.compact.compressed.wasm \
+            ./wasm/kusama_runtime.compact.compressed.wasm
+
       - name: Upload chain-spec-generator
         uses: actions/upload-artifact@v4
         with:
           name: chain-spec-generator
+          path: ./artifacts
+          retention-days: 2
+
+      - name: Upload runtime WASM
+        uses: actions/upload-artifact@v4
+        with:
+          name: fellows-runtime-wasm
+          path: ./wasm
+          retention-days: 2
+
+  # `build-tests` for manual runs with custom fellows refs: subxt rejects calls whose metadata doesn't
+  # match, so the committed codegens only fit the default release. Regenerates the six Kusama/Polkadot
+  # test codegens from the runtime WASM under test first, hence waits for build-chain-spec-generator
+  # (PR runs keep the parallel `build-tests`).
+  build-tests-custom-runtimes:
+    name: Build zombienet test binary (custom fellows runtimes)
+    if: needs.set-variables.outputs.CUSTOM_RUNTIMES == 'true'
+    runs-on: parity-large
+    needs: [set-variables, check-codegen-compat, build-chain-spec-generator]
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+
+      - name: Install protoc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y protobuf-compiler
+          protoc --version
+
+      # Nightly only for rustfmt (generate-codegen.sh runs `rustup run nightly rustfmt`). Installed
+      # first, so the pinned toolchain below stays the default.
+      - name: Install nightly rustfmt
+        uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: rustfmt
+
+      # Same toolchain as the ci-unified image used elsewhere.
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ needs.set-variables.outputs.RUST_VERSION }}
+
+      - name: Rust Cache
+        uses: Swatinem/rust-cache@82a92a6e8fbeee089604da2575dc567ae9ddeaab # v2.7.5
+        with:
+          cache-all-crates: true
+          workspaces: ". -> target"
+          # Restore `build-tests`' cache; don't save one for a one-off codegen.
+          shared-key: zombienet-test-binary
+          save-if: false
+
+      - name: Download runtime WASM
+        uses: actions/download-artifact@v4
+        with:
+          name: fellows-runtime-wasm
+          path: ./fellows-wasm
+
+      - name: Regenerate Kusama/Polkadot test codegens
+        run: |
+          scripts/generate-codegen.sh --target zombienet --wasm-dir "$GITHUB_WORKSPACE/fellows-wasm" \
+            --chains "polkadot asset-hub-polkadot bridge-hub-polkadot kusama asset-hub-kusama bridge-hub-kusama"
+          git diff --stat -- testing/zombienet-sdk-tests/tests/codegen
+
+      # Informational: flags bridge types the relayer (built from the committed relay-clients
+      # codegens) would encode differently against these runtimes. The test shows if that matters.
+      - name: Check codegen compatibility with relay-clients
+        continue-on-error: true
+        run: python3 scripts/check-codegen-compat.py --verbose
+
+      - name: Build test binary
+        run: |
+          # See `build-tests`.
+          cargo test -p bridges-zombienet-sdk-tests --features zombie-ci --no-run
+          bin="$(ls -t target/debug/deps/bridges-* | grep -v '\.d$')"
+          mkdir -p ./artifacts
+          cp "${bin%%$'\n'*}" ./artifacts/bridges-zombienet-tests
+
+      - name: Upload test binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: zombienet-test-binary
           path: ./artifacts
           retention-days: 2
 
@@ -200,12 +347,17 @@ jobs:
   run-tests:
     name: Run zombienet tests (${{ matrix.test }})
     runs-on: parity-large
-    needs: [set-variables, build-relay, build-tests, build-chain-spec-generator]
+    needs:
+      [set-variables, build-relay, build-tests, build-tests-custom-runtimes, build-chain-spec-generator]
+    # One of `build-tests` / `build-tests-custom-runtimes` is always skipped: run past that, but not
+    # past a failure or cancellation.
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
     timeout-minutes: 90
     strategy:
       # One leg per test, each on its own runner: a test spawns full relay+parachain networks, too
       # heavy to run several concurrently on one runner. Legs run the prebuilt binary from
-      # `build-tests`. fail-fast: false so one failure doesn't cancel the rest. Add an entry per test.
+      # `build-tests` (or `build-tests-custom-runtimes`). fail-fast: false so one failure doesn't
+      # cancel the rest. Add an entry per test.
       #
       # `provider` selects how nodes are spawned: Rococo <> Westend runs from the polkadot-sdk
       # `*-debug` docker images; Kusama <> Polkadot is native-only (fellows chain-spec-generator +
