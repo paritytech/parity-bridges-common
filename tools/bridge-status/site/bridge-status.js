@@ -208,12 +208,12 @@
 				const creating = ApiPromise.create({ provider, noInitWarn: true });
 				try {
 					const api = await withTimeout(creating, CONNECT_TIMEOUT_MS, "connection timed out");
-					return [e.key, { api, provider, source, error: null }];
+					return [e.key, { api, provider, source, urls, error: null }];
 				} catch (err) {
 					// stop the provider's reconnect attempts, and a late connection
 					creating.then((api) => api.disconnect()).catch(() => {});
 					provider.disconnect().catch(() => {});
-					return [e.key, { api: null, provider, source, error: errorMessage(err) }];
+					return [e.key, { api: null, provider, source, urls, error: errorMessage(err) }];
 				}
 			}),
 		);
@@ -504,21 +504,29 @@
 	const HOUR_MS = 60 * 60 * 1000;
 	// what the charts show: the last hours, one bar each, and the last days
 	const CHART_HOURS = 24;
-	const HISTORY_DAYS = 7;
+	const HISTORY_DAYS = 14;
 	const COUNTERS = ["sent", "delivered", "confirmed"];
 	const noMessages = () => Object.fromEntries(COUNTERS.map((c) => [c, 0]));
 	// a first guess for finding blocks by time (BridgeHubs produce a block every ~12s)
 	const AVG_BLOCK_MS = 12000;
 	// reading the history of one chain: giving up (what was read is kept), retrying after a failure
 	const HISTORY_TIMEOUT_MS = 120000;
+	// the history is read in parallel over up to this many endpoints of a chain (the connected one
+	// and others of its list), with this many lookups at a time each; an endpoint that doesn't answer
+	// a request in time (e.g. not an archive node) is left to the others
+	const HISTORY_ENDPOINTS = 4;
+	const LOOKUPS_PER_ENDPOINT = 2;
+	const HISTORY_REQUEST_TIMEOUT_MS = 15000;
+	// `twox128("Timestamp") ++ twox128("Now")`
+	const TIMESTAMP_NOW_KEY = "0xf0c365c3cf59d671eb72da0e7a4113c49f1f0515f462cdcf84e0f1d6045dfcbb";
 	const HISTORY_RETRY_MS = 5 * 60 * 1000;
-	// only counters at blocks this much older than the best one are cached: those don't change
-	// (BridgeHub blocks are final within a minute or so)
+	// counters at blocks this much older than the best one don't change (BridgeHub blocks are final
+	// within a minute or so): newer ones are read again on every refresh until then
 	const SETTLED_MS = 5 * 60 * 1000;
 	// the BridgeHubs whose lanes are charted, with their config (pallet and lane names)
 	const HISTORY_CHAINS = [
-		["kusamaBh", KUSAMA],
-		["polkadotBh", POLKADOT],
+		["kusamaBh", { ...KUSAMA, bridgeHub: "kusamaBh" }],
+		["polkadotBh", { ...POLKADOT, bridgeHub: "polkadotBh" }],
 	];
 
 	// The hours and days charted at `now` (ms): `{ hours, days }`, `[{ t, end }]` each, the current
@@ -552,13 +560,9 @@
 
 	// The block at time `t` (ms): the last one with `timestamp.now` <= t, as `{ n, t, hash }`. Found
 	// by interpolating between the closest blocks already looked up in `probes` (bisecting when that
-	// is slow), which it adds to; `probes` starts with the best block.
-	async function blockAt(api, t, probes) {
-		const probe = async (n) => {
-			const hash = (await api.rpc.chain.getBlockHash(n)).toHex();
-			const p = { n, t: (await api.query.timestamp.now.at(hash)).toNumber(), hash };
-			probes.push(p);
-		};
+	// is slow), which `probe(n)` adds to; `probes` starts with the best block and is shared by the
+	// lookups running in parallel.
+	async function blockAt(probe, t, probes) {
 		for (let step = 0; step < 64; ++step) {
 			let lo = null,
 				hi = null;
@@ -582,35 +586,111 @@
 		throw new Error(`no block found at ${new Date(t).toISOString()}`);
 	}
 
-	// The message counters of the chain of `cfg` at time `t`: `{ n, sent, confirmed }` of its
-	// outbound lane and `delivered` of its inbound lane (null where the lane doesn't exist), at block `n`.
-	async function countersAt(api, cfg, t, probes) {
-		const block = await blockAt(api, t, probes);
-		const pallet = (await api.at(block.hash)).query[cfg.messagesPalletName];
-		if (!pallet) {
-			throw new Error(`no ${cfg.messagesPalletName} pallet at block ${block.n}`);
-		}
-		const [outbound, inbound] = (
-			await Promise.all([pallet.outboundLanes(cfg.messagesLaneId), pallet.inboundLanes(cfg.messagesLaneId)])
-		).map(opt);
+	// Reads the lanes of the chain of `cfg` with plain storage requests, so over any endpoint without
+	// its metadata: their storage keys, and decoding with the connected `api` (the lane types don't
+	// change between runtime versions).
+	function laneReader(api, cfg) {
+		const pallet = bridgePallet(api, cfg.messagesPalletName, cfg.bridgeHub).query;
+		// a storage value (SCALE, as hex) as `type`; a hex string itself would be read as a number
+		const decode = (type, hex) =>
+			api.createType(type, Uint8Array.from(hex.slice(2).match(/../g) || [], (b) => parseInt(b, 16)));
+		const lane = (entry, counters) => {
+			const type = api.registry.createLookupType(entry.creator.meta.type.asMap.value);
+			return {
+				key: entry.key(cfg.messagesLaneId),
+				decode: (hex) => (hex ? counters(decode(type, hex)) : null),
+			};
+		};
 		return {
-			n: block.n,
-			...(outbound ? outboundCounters(outbound) : { sent: null, confirmed: null }),
-			delivered: inbound ? deliveredOf(inbound) : null,
+			outbound: lane(pallet.outboundLanes, outboundCounters),
+			inbound: lane(pallet.inboundLanes, deliveredOf),
+			timestamp: (hex) => decode("u64", hex).toNumber(),
 		};
 	}
 
+	// The message counters at time `t` over `send` (a JSON-RPC request): `{ n, sent, confirmed }` of
+	// the chain's outbound lane and `delivered` of its inbound lane (null where the lane doesn't
+	// exist), at block `n`.
+	async function countersAt(send, lanes, t, probes) {
+		const probe = async (n) => {
+			const hash = await send("chain_getBlockHash", [n]);
+			if (!hash) throw new Error(`no block ${n}`);
+			const time = lanes.timestamp(await send("state_getStorage", [TIMESTAMP_NOW_KEY, hash]));
+			probes.push({ n, t: time, hash });
+		};
+		const block = await blockAt(probe, t, probes);
+		const [outbound, delivered] = await Promise.all([
+			send("state_getStorage", [lanes.outbound.key, block.hash]).then(lanes.outbound.decode),
+			send("state_getStorage", [lanes.inbound.key, block.hash]).then(lanes.inbound.decode),
+		]);
+		return { n: block.n, ...(outbound || { sent: null, confirmed: null }), delivered };
+	}
+
+	// More endpoints of the chain of `conn` for reading its history: up to `HISTORY_ENDPOINTS - 1`
+	// of its other urls that answer and serve the chain of `genesis`, as `{ url, provider }`.
+	async function moreEndpoints(WsProvider, conn, genesis) {
+		const others = (conn.urls || []).filter((u) => u !== conn.provider.endpoint);
+		const opened = await Promise.all(
+			shuffled(others)
+				.slice(0, HISTORY_ENDPOINTS - 1)
+				.map(async (url) => {
+					const provider = new WsProvider(url, false);
+					try {
+						const genesisAt = provider
+							.connect()
+							.then(() => provider.isReady)
+							.then(() => provider.send("chain_getBlockHash", [0]));
+						if ((await withTimeout(genesisAt, HISTORY_REQUEST_TIMEOUT_MS, "")) === genesis) {
+							return { url, provider };
+						}
+					} catch (e) {
+						// left out
+					}
+					provider.disconnect().catch(() => {});
+					return null;
+				}),
+		);
+		return opened.filter(Boolean);
+	}
+
 	// Reads the counters of the chain of `cfg` at the times `missing` into `points` (`{ [t]: counters }`),
-	// the settled ones only (`SETTLED_MS`).
-	async function readHistory(api, cfg, missing, points) {
+	// with `settled` set when they won't change any more (`SETTLED_MS`): in parallel, over the
+	// connected endpoint of `conn` and, with `WsProvider`, more of its list. Stops early when
+	// `isStopped()` (timed out).
+	async function readHistory(WsProvider, conn, cfg, missing, points, isStopped) {
+		const { api } = conn;
+		const lanes = laneReader(api, cfg);
 		const best = await api.rpc.chain.getHeader();
 		const hash = best.hash.toHex();
 		const now = (await api.query.timestamp.now.at(hash)).toNumber();
 		const probes = [{ n: best.number.toNumber(), t: now, hash }];
-		for (const t of missing) {
-			const counters = await countersAt(api, cfg, t, probes);
-			if (now - t >= SETTLED_MS) points[t] = counters;
+
+		const more = WsProvider ? await moreEndpoints(WsProvider, conn, api.genesisHash.toHex()) : [];
+		const endpoints = [{ url: conn.provider.endpoint, provider: conn.provider }, ...more];
+		const queue = [...missing];
+		let lastError = null;
+		// takes the next time from `queue` until it's empty; on a failure, gives the time back and
+		// leaves the endpoint to the others
+		const lookups = async ({ url, provider }) => {
+			const send = (method, params) =>
+				withTimeout(provider.send(method, params), HISTORY_REQUEST_TIMEOUT_MS, `no answer from ${url}`);
+			while (queue.length && !isStopped()) {
+				const t = queue.shift();
+				try {
+					points[t] = { ...(await countersAt(send, lanes, t, probes)), settled: now - t >= SETTLED_MS };
+				} catch (e) {
+					queue.push(t);
+					lastError = e;
+					return;
+				}
+			}
+		};
+		try {
+			await Promise.all(endpoints.flatMap((e) => Array.from({ length: LOOKUPS_PER_ENDPOINT }, () => lookups(e))));
+		} finally {
+			for (const e of more) e.provider.disconnect().catch(() => {});
 		}
+		if (queue.length && lastError) throw lastError;
 	}
 
 	// Reads the lane counters at the past times the charts need at `now` (`historyTimes`) that
@@ -618,26 +698,35 @@
 	// kept by the page (in `localStorage`), so past hours and days are read once; times no longer
 	// charted are dropped. Old state needs an archive endpoint: a chain whose history fails is
 	// recorded in `failures` (`{ [genesis hash]: { at, error } }`) and retried after
-	// `HISTORY_RETRY_MS`. Updates `cache` and `failures` in place.
-	async function fillHistory(conns, cache, now, failures = {}) {
+	// `HISTORY_RETRY_MS`. Updates `cache` and `failures` in place. With `WsProvider` (of
+	// `@polkadot/api`), the history is read over more endpoints of the chain's list too.
+	async function fillHistory(conns, cache, now, failures = {}, WsProvider = null) {
 		const times = historyTimes(now);
 		await Promise.all(
 			HISTORY_CHAINS.map(async ([key, cfg]) => {
-				const api = conns[key] && conns[key].api;
-				if (!api) return;
-				const genesis = api.genesisHash.toHex();
+				const conn = conns[key];
+				if (!conn || !conn.api) return;
+				const genesis = conn.api.genesisHash.toHex();
 				const points = (cache[genesis] = cache[genesis] || {});
 				for (const t of Object.keys(points)) {
 					if (!times.includes(Number(t))) delete points[t];
 				}
-				const missing = times.filter((t) => !points[t]);
+				// (points cached without `settled` are from when only settled ones were cached)
+				const missing = times.filter((t) => !points[t] || points[t].settled === false);
 				const failed = failures[genesis];
 				if (!missing.length || (failed && now - failed.at < HISTORY_RETRY_MS)) return;
+				let stopped = false;
 				try {
-					await withTimeout(readHistory(api, cfg, missing, points), HISTORY_TIMEOUT_MS, "reading the history timed out");
+					await withTimeout(
+						readHistory(WsProvider, conn, cfg, missing, points, () => stopped),
+						HISTORY_TIMEOUT_MS,
+						"reading the history timed out",
+					);
 					delete failures[genesis];
 				} catch (e) {
 					failures[genesis] = { at: now, error: errorMessage(e) };
+				} finally {
+					stopped = true;
 				}
 			}),
 		);
@@ -725,8 +814,8 @@
 
 	// Bar chart of the messages sent per bucket (hour, day) of `chart.buckets`. The received and
 	// confirmed ones of a bucket are in its tooltip, and all three in the totals below the chart.
-	// Buckets whose counters aren't read yet are hatched.
-	function renderChart(chart, d) {
+	// Buckets whose counters aren't read yet are hatched, or replaced by a loader while `loading`.
+	function renderChart(chart, d, loading) {
 		const { buckets } = chart;
 		const max = Math.max(1, ...buckets.map((b) => b.sent));
 		const bars = buckets
@@ -745,9 +834,14 @@
 			for (const c of COUNTERS) total[c] += b[c];
 		}
 		const complete = buckets.every((b) => b.known);
-		return `<div class="activity-title">Messages sent from ${esc(d.source.label)} ${esc(chart.per)}${complete ? "" : ' <span class="dim">(hatched: not read yet)</span>'}</div>
+		const title = `<div class="activity-title">Messages sent from ${esc(d.source.label)} ${esc(chart.per)}`;
+		if (loading && !complete) {
+			return `${title}</div>
+<div class="buckets loading ${d.source.side}"><i class="spinner"></i>Reading the history from the chain…</div>`;
+		}
+		return `${title}${complete ? "" : ' <span class="dim">(hatched: not read yet)</span>'}</div>
 <div class="buckets ${d.source.side}">${bars}</div>
-<div class="ticks dim${chart.now ? "" : " centered"}">${ticks}${chart.now ? `<span class="now">${esc(chart.now)}</span>` : ""}</div>
+<div class="ticks dim${chart.now || chart.tickEvery > 1 ? "" : " centered"}">${ticks}${chart.now ? `<span class="now">${esc(chart.now)}</span>` : ""}</div>
 <p>${esc(chart.period)}${complete ? "" : " (so far read)"}: <b>${esc(newMessages(total))}</b></p>`;
 	}
 
@@ -755,7 +849,7 @@
 	// per day
 	function renderActivity(activity, d) {
 		if (!activity) return "";
-		const { live, previous, hours, days, error } = activity;
+		const { live, previous, hours, days, error, loading } = activity;
 		const clock = (t) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 		const date = (t, month) => new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month });
 		const ago = (t) => `${duration(Math.round((live.t - t) / 1000))} ago`;
@@ -766,8 +860,8 @@
 		const failed = error ? `<p class="dim">History not available: ${esc(error)}; retrying in a few minutes.</p>` : "";
 		return `<div class="activity">
 <p><span title="${esc(help)}" class="help">New messages</span>. ${sincePrevious}</p>${failed}
-${renderChart({ buckets: hours, per: "per hour", period: `Last ${CHART_HOURS} hours`, name: (b) => `${clock(b.t)}–${clock(b.end)}`, tick: (b) => clock(b.t), tickEvery: 6, now: "now" }, d)}
-${renderChart({ buckets: days, per: "per day", period: `Last ${HISTORY_DAYS} days`, name: (b) => date(b.t, "short"), tick: (b) => date(b.t), tickEvery: 1 }, d)}
+${renderChart({ buckets: days, per: "per day", period: `Last ${HISTORY_DAYS} days`, name: (b) => date(b.t, "short"), tick: (b) => date(b.t), tickEvery: 2 }, d, loading)}
+${renderChart({ buckets: hours, per: "per hour", period: `Last ${CHART_HOURS} hours`, name: (b) => `${clock(b.t)}–${clock(b.end)}`, tick: (b) => clock(b.t), tickEvery: 6, now: "now" }, d, loading)}
 </div>`;
 	}
 

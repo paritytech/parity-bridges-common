@@ -42,6 +42,8 @@
 	.bucket.untracked { background: repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 6px); }
 	.ticks { position: relative; font-size: .7rem; margin-bottom: .2rem; }
 	.ticks .now { position: absolute; right: 0; }
+	.buckets.loading { display: flex; align-items: center; justify-content: center; gap: .5rem; font-size: .8rem; color: var(--dim); }
+	.spinner { width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--bar); border-radius: 50%; animation: spin 1s linear infinite; }
 	.ticks.centered { text-align: center; }
 	summary { cursor: pointer; color: var(--dim); margin-top: .5rem; }
 
@@ -57,6 +59,8 @@
 	.next { font-variant-numeric: tabular-nums; }
 	.next b { font-size: 1.3rem; }
 	button { font: inherit; padding: .2rem .8rem; cursor: pointer; }
+	.buttons { display: flex; flex-direction: column; gap: .3rem; }
+	.buttons button { font-size: .85rem; }
 	#error { color: var(--bad); }
 	#custom { margin-top: .5rem; }
 	#custom select { font: inherit; max-width: 22rem; }
@@ -74,7 +78,10 @@
 		Now <span class="clock" id="clock">--:--:--</span><br>
 		Last update: <span id="updated">never</span>
 	</div>
-	<button id="refresh-now" disabled>Refresh now</button>
+	<div class="buttons">
+		<button id="refresh-now" disabled>Refresh now</button>
+		<button id="clear-history" disabled title="Forget the message history kept in this browser and read it from the chain again">Read history again</button>
+	</div>
 	<span id="error"></span>
 </div>
 
@@ -101,7 +108,7 @@
 <p class="dim">Source: <a href="https://github.com/paritytech/parity-bridges-common/tree/master/tools/bridge-status">tools/bridge-status</a>
 in parity-bridges-common.</p>
 <p class="dim">New messages per hour and day are read from the chain; the past ones are kept in this
-browser so they are read only once. <button id="clear-history">Read again</button></p>
+browser so they are read only once.</p>
 
 <script src="bridge-status.js"></script>
 <script type="module">
@@ -160,7 +167,7 @@ browser so they are read only once. <button id="clear-history">Read again</butto
 		refreshing = true;
 		nextAt = null;
 		$("refresh").classList.add("refreshing");
-		$("refresh-now").disabled = true;
+		$("refresh-now").disabled = $("clear-history").disabled = true;
 		$("next").innerHTML = "Refreshing…";
 		const started = performance.now();
 		try {
@@ -170,9 +177,9 @@ browser so they are read only once. <button id="clear-history">Read again</butto
 			const now = Date.now();
 			const history = loadHistory();
 			const activity = () => BridgeStatus.messageActivity(status, history, now, previous, historyFailures);
-			// what is cached first, then again with the hours and days not read yet
-			render(status, activity());
-			await BridgeStatus.fillHistory(conns, history, now, historyFailures);
+			// what is cached first (with a loader for what isn't), then again with the rest read
+			render(status, activity().map((a) => a && { ...a, loading: true }));
+			await BridgeStatus.fillHistory(conns, history, now, historyFailures, WsProvider);
 			saveHistory(history);
 			const shown = activity();
 			render(status, shown);
@@ -186,7 +193,7 @@ browser so they are read only once. <button id="clear-history">Read again</butto
 			refreshing = false;
 			nextAt = Date.now() + REFRESH_MS;
 			$("refresh").classList.remove("refreshing");
-			$("refresh-now").disabled = false;
+			$("refresh-now").disabled = $("clear-history").disabled = false;
 		}
 	}
 
