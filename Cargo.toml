@@ -138,4 +138,4 @@ substrate-relay-helper = { git = "https://github.com/paritytech/polkadot-sdk", b
 bp-test-utils = { git = "https://github.com/paritytech/polkadot-sdk", branch = "master" }
 sp-keyring = { git = "https://github.com/paritytech/polkadot-sdk", branch = "master" }
 tempfile = "3.27"
-finality-grandpa = { version = "0.16.2" }
+finality-grandpa = { version = "0.17.0" }
