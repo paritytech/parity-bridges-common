@@ -118,6 +118,20 @@ ZOMBIE_PROVIDER=native \
 
 On success a test exits `0`; on failure it prints the node and relayer logs.
 
+## CI: testing other fellows runtimes
+
+[`.github/workflows/zombienet.yml`](../../.github/workflows/zombienet.yml) runs the Kusama <> Polkadot
+leg against the fellows release in `.github/env` by default. A manual run can pick the fellows
+runtimes per side (tag, branch, full commit SHA or PR as `#<number>`), e.g. a fellows PR on Kusama
+against the last release on Polkadot:
+
+```bash
+gh workflow run zombienet.yml --ref <branch> -f kusama_runtimes_ref='#1439' -f polkadot_runtimes_ref=v2.7.2
+```
+
+The workflow then regenerates the Kusama/Polkadot `tests/codegen` modules from those runtimes before
+building the tests. The relayer and polkadot-sdk nodes stay at this branch's versions.
+
 ## Runtime modules (`tests/codegen/`)
 
 `tests/codegen/*.rs` are the typed `subxt` clients for the runtimes the tests talk to — Rococo,
