@@ -85,7 +85,6 @@ jobs:
           [ -z "${BHK_INPUT//[[:space:]]/}${BHP_INPUT//[[:space:]]/}" ] || CUSTOM=true
           printf 'BHK_FELLOWS_RUNTIMES_TAG=%s\nBHP_FELLOWS_RUNTIMES_TAG=%s\nCUSTOM_RUNTIMES=%s\n' \
             "$BHK" "$BHP" "$CUSTOM" | tee -a "$GITHUB_OUTPUT"
-          echo "Fellows runtimes: Kusama \`$BHK\`, Polkadot \`$BHP\` (custom: $CUSTOM)" >> "$GITHUB_STEP_SUMMARY"
 
   # Pre-flight (Python-only, no build): fail fast if the zombienet and relay-clients codegens have
   # drifted into SCALE-incompatible bridge types, before the ~30min build + test below.
@@ -213,14 +212,45 @@ jobs:
           ref: ${{ needs.set-variables.outputs.BHK_FELLOWS_RUNTIMES_TAG }}
           path: fellows-runtimes-kusama
 
-      # The exact fellows commits under test (a PR or branch ref moves), linked in the run summary.
-      - name: Record fellows commits
+      # Run summary of the fellows runtimes under test: the input, its kind, the checked-out ref and
+      # the exact commit (a PR or branch ref moves).
+      - name: Fellows runtimes summary
+        env:
+          BHK_INPUT: ${{ inputs.kusama_runtimes_ref }}
+          BHP_INPUT: ${{ inputs.polkadot_runtimes_ref }}
+          BHK_REF: ${{ needs.set-variables.outputs.BHK_FELLOWS_RUNTIMES_TAG }}
+          BHP_REF: ${{ needs.set-variables.outputs.BHP_FELLOWS_RUNTIMES_TAG }}
+          CUSTOM: ${{ needs.set-variables.outputs.CUSTOM_RUNTIMES }}
         run: |
-          commit() {
-            local sha; sha="$(git -c safe.directory='*' -C "fellows-runtimes-$1" rev-parse HEAD)"
-            echo "[\`${sha:0:10}\`](https://github.com/polkadot-fellows/runtimes/commit/$sha)"
+          repo=https://github.com/polkadot-fellows/runtimes
+          kind() {
+            if [[ "$1" =~ ^refs/pull/([0-9]+)/head$ ]]; then
+              echo "PR [#${BASH_REMATCH[1]}]($repo/pull/${BASH_REMATCH[1]})"
+            elif [[ "$1" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "commit"
+            elif git ls-remote --exit-code --tags "$repo" "refs/tags/$1" >/dev/null; then
+              echo "tag [$1]($repo/releases/tag/$1)"
+            else
+              echo "branch [$1]($repo/tree/$1)"
+            fi
           }
-          echo "Fellows commits: Kusama $(commit kusama), Polkadot $(commit polkadot)" | tee -a "$GITHUB_STEP_SUMMARY"
+          row() { # <side> <input> <ref> <checkout dir suffix>
+            local input="default" sha
+            [ -z "${2//[[:space:]]/}" ] || input="\`$2\`"
+            sha="$(git -c safe.directory='*' -C "fellows-runtimes-$4" rev-parse HEAD)"
+            echo "| $1 | $input | $(kind "$3") | \`$3\` | [\`${sha:0:10}\`]($repo/commit/$sha) |"
+          }
+          {
+            echo "### Fellows runtimes"
+            echo "| Side | Input | Kind | Ref | Commit |"
+            echo "|---|---|---|---|---|"
+            row Kusama "$BHK_INPUT" "$BHK_REF" kusama
+            row Polkadot "$BHP_INPUT" "$BHP_REF" polkadot
+            if [ "$CUSTOM" = true ]; then
+              echo
+              echo "Custom runtimes: Kusama/Polkadot test codegens regenerated from these runtimes."
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Rust Cache
         uses: Swatinem/rust-cache@82a92a6e8fbeee089604da2575dc567ae9ddeaab # v2.7.5
