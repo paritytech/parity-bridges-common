@@ -19,7 +19,7 @@
 //! EXECUTED COMMAND:
 //! /__w/parity-bridges-common/parity-bridges-common/tools/runtime-codegen/target/release/
 //! runtime-codegen --full --from-wasm-file
-//! /tmp/tmp.vob1NjApXC/asset-hub-polkadot_runtime-v2007002.compact.compressed.wasm
+//! /tmp/tmp.akJNZ0phb8/asset-hub-polkadot_runtime-v2008000.compact.compressed.wasm
 
 #[allow(dead_code, missing_docs, unused_imports, non_camel_case_types, unreachable_patterns)]
 #[allow(clippy::all)]
@@ -29,7 +29,7 @@ pub mod api {
 	mod root_mod {
 		pub use super::*;
 	}
-	pub static PALLETS: [&str; 76usize] = [
+	pub static PALLETS: [&str; 78usize] = [
 		"System",
 		"ParachainSystem",
 		"Timestamp",
@@ -96,12 +96,14 @@ pub mod api {
 		"AssetsPrecompiles",
 		"AssetsPrecompilesPermit",
 		"VestingPrecompiles",
+		"NftClaims",
 		"MembersSubscriber",
 		"AliasAccounts",
 		"Pgas",
 		"DotnsGateway",
 		"OriginRestriction",
 		"NetworkSuffix",
+		"Scarcity",
 		"PgasAllowance",
 		"TxPause",
 		"KillSwitch",
@@ -286,6 +288,9 @@ pub mod api {
 		) -> assets_precompiles_permit::constants::ConstantsApi {
 			assets_precompiles_permit::constants::ConstantsApi
 		}
+		pub fn nft_claims(&self) -> nft_claims::constants::ConstantsApi {
+			nft_claims::constants::ConstantsApi
+		}
 		pub fn members_subscriber(&self) -> members_subscriber::constants::ConstantsApi {
 			members_subscriber::constants::ConstantsApi
 		}
@@ -297,6 +302,9 @@ pub mod api {
 		}
 		pub fn dotns_gateway(&self) -> dotns_gateway::constants::ConstantsApi {
 			dotns_gateway::constants::ConstantsApi
+		}
+		pub fn scarcity(&self) -> scarcity::constants::ConstantsApi {
+			scarcity::constants::ConstantsApi
 		}
 		pub fn tx_pause(&self) -> tx_pause::constants::ConstantsApi {
 			tx_pause::constants::ConstantsApi
@@ -484,6 +492,9 @@ pub mod api {
 		pub fn assets_precompiles_permit(&self) -> assets_precompiles_permit::storage::StorageApi {
 			assets_precompiles_permit::storage::StorageApi
 		}
+		pub fn nft_claims(&self) -> nft_claims::storage::StorageApi {
+			nft_claims::storage::StorageApi
+		}
 		pub fn members_subscriber(&self) -> members_subscriber::storage::StorageApi {
 			members_subscriber::storage::StorageApi
 		}
@@ -501,6 +512,9 @@ pub mod api {
 		}
 		pub fn network_suffix(&self) -> network_suffix::storage::StorageApi {
 			network_suffix::storage::StorageApi
+		}
+		pub fn scarcity(&self) -> scarcity::storage::StorageApi {
+			scarcity::storage::StorageApi
 		}
 		pub fn tx_pause(&self) -> tx_pause::storage::StorageApi {
 			tx_pause::storage::StorageApi
@@ -674,6 +688,9 @@ pub mod api {
 		pub fn revive(&self) -> revive::calls::api::TransactionApi {
 			revive::calls::api::TransactionApi
 		}
+		pub fn nft_claims(&self) -> nft_claims::calls::api::TransactionApi {
+			nft_claims::calls::api::TransactionApi
+		}
 		pub fn members_subscriber(&self) -> members_subscriber::calls::api::TransactionApi {
 			members_subscriber::calls::api::TransactionApi
 		}
@@ -691,6 +708,9 @@ pub mod api {
 		}
 		pub fn network_suffix(&self) -> network_suffix::calls::api::TransactionApi {
 			network_suffix::calls::api::TransactionApi
+		}
+		pub fn scarcity(&self) -> scarcity::calls::api::TransactionApi {
+			scarcity::calls::api::TransactionApi
 		}
 		pub fn tx_pause(&self) -> tx_pause::calls::api::TransactionApi {
 			tx_pause::calls::api::TransactionApi
@@ -713,9 +733,9 @@ pub mod api {
 			.hash();
 		runtime_metadata_hash ==
 			[
-				220u8, 101u8, 192u8, 160u8, 208u8, 248u8, 180u8, 210u8, 116u8, 129u8, 163u8, 138u8,
-				254u8, 219u8, 119u8, 237u8, 105u8, 98u8, 207u8, 90u8, 132u8, 68u8, 147u8, 92u8,
-				242u8, 218u8, 2u8, 240u8, 234u8, 119u8, 220u8, 201u8,
+				255u8, 124u8, 194u8, 201u8, 48u8, 9u8, 214u8, 242u8, 69u8, 188u8, 182u8, 167u8,
+				197u8, 236u8, 140u8, 28u8, 70u8, 192u8, 131u8, 199u8, 78u8, 200u8, 213u8, 172u8,
+				194u8, 118u8, 79u8, 99u8, 219u8, 116u8, 70u8, 114u8,
 			]
 	}
 	pub mod system {
@@ -1638,10 +1658,9 @@ pub mod api {
 						"System",
 						"Events",
 						[
-							49u8, 136u8, 234u8, 244u8, 21u8, 251u8, 115u8, 48u8, 109u8, 185u8,
-							216u8, 238u8, 118u8, 93u8, 123u8, 36u8, 29u8, 107u8, 13u8, 32u8, 74u8,
-							21u8, 108u8, 174u8, 86u8, 82u8, 54u8, 202u8, 174u8, 242u8, 130u8,
-							147u8,
+							118u8, 18u8, 115u8, 31u8, 116u8, 1u8, 242u8, 103u8, 79u8, 152u8, 254u8,
+							146u8, 122u8, 254u8, 45u8, 143u8, 151u8, 137u8, 18u8, 181u8, 215u8,
+							230u8, 171u8, 17u8, 162u8, 172u8, 67u8, 54u8, 216u8, 30u8, 69u8, 111u8,
 						],
 					)
 				}
@@ -2666,6 +2685,23 @@ pub mod api {
 						],
 					)
 				}
+				pub fn pending_upward_messages_size(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(),
+					pending_upward_messages_size::Output,
+					::subxt::utils::Yes,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"ParachainSystem",
+						"PendingUpwardMessagesSize",
+						[
+							163u8, 150u8, 127u8, 110u8, 36u8, 1u8, 190u8, 31u8, 127u8, 39u8, 38u8,
+							133u8, 23u8, 125u8, 69u8, 226u8, 109u8, 85u8, 84u8, 23u8, 184u8, 104u8,
+							250u8, 31u8, 227u8, 67u8, 194u8, 21u8, 229u8, 156u8, 241u8, 20u8,
+						],
+					)
+				}
 				pub fn pending_upward_signals(
 					&self,
 				) -> ::subxt::storage::StaticAddress<
@@ -2990,6 +3026,13 @@ pub mod api {
 				}
 				pub type Output =
 					::subxt::alloc::vec::Vec<::subxt::alloc::vec::Vec<::core::primitive::u8>>;
+			}
+			pub mod pending_upward_messages_size {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = ::core::primitive::u64;
 			}
 			pub mod pending_upward_signals {
 				use super::{root_mod, runtime_types};
@@ -3901,10 +3944,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								211u8, 176u8, 185u8, 1u8, 33u8, 202u8, 206u8, 154u8, 11u8, 156u8,
-								64u8, 111u8, 45u8, 28u8, 215u8, 95u8, 72u8, 219u8, 40u8, 84u8,
-								57u8, 99u8, 125u8, 205u8, 41u8, 182u8, 124u8, 51u8, 58u8, 161u8,
-								8u8, 217u8,
+								120u8, 243u8, 110u8, 217u8, 137u8, 140u8, 227u8, 42u8, 236u8,
+								176u8, 128u8, 170u8, 108u8, 171u8, 159u8, 255u8, 250u8, 169u8,
+								38u8, 41u8, 59u8, 70u8, 18u8, 215u8, 78u8, 213u8, 253u8, 92u8,
+								254u8, 105u8, 195u8, 212u8,
 							],
 						)
 					}
@@ -3944,10 +3987,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								147u8, 21u8, 67u8, 245u8, 139u8, 122u8, 36u8, 188u8, 182u8, 3u8,
-								41u8, 49u8, 74u8, 182u8, 131u8, 6u8, 32u8, 82u8, 128u8, 107u8,
-								192u8, 93u8, 229u8, 188u8, 164u8, 50u8, 105u8, 134u8, 40u8, 26u8,
-								109u8, 235u8,
+								208u8, 138u8, 82u8, 129u8, 202u8, 157u8, 249u8, 48u8, 59u8, 83u8,
+								228u8, 42u8, 64u8, 125u8, 222u8, 206u8, 233u8, 114u8, 69u8, 192u8,
+								118u8, 41u8, 138u8, 0u8, 181u8, 243u8, 202u8, 117u8, 118u8, 72u8,
+								127u8, 171u8,
 							],
 						)
 					}
@@ -3984,10 +4027,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								155u8, 253u8, 195u8, 121u8, 199u8, 7u8, 244u8, 221u8, 182u8, 253u8,
-								75u8, 66u8, 99u8, 159u8, 33u8, 200u8, 148u8, 127u8, 104u8, 179u8,
-								155u8, 68u8, 42u8, 156u8, 124u8, 184u8, 40u8, 164u8, 97u8, 12u8,
-								59u8, 143u8,
+								113u8, 81u8, 254u8, 60u8, 96u8, 155u8, 105u8, 9u8, 14u8, 87u8,
+								85u8, 18u8, 143u8, 37u8, 13u8, 189u8, 70u8, 2u8, 229u8, 223u8,
+								195u8, 32u8, 46u8, 170u8, 60u8, 3u8, 175u8, 121u8, 200u8, 214u8,
+								31u8, 197u8,
 							],
 						)
 					}
@@ -4010,10 +4053,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								157u8, 4u8, 138u8, 127u8, 192u8, 30u8, 2u8, 186u8, 211u8, 179u8,
-								194u8, 141u8, 79u8, 40u8, 195u8, 158u8, 79u8, 161u8, 83u8, 96u8,
-								175u8, 29u8, 71u8, 191u8, 221u8, 127u8, 225u8, 195u8, 25u8, 109u8,
-								254u8, 202u8,
+								158u8, 61u8, 176u8, 109u8, 225u8, 119u8, 94u8, 115u8, 20u8, 218u8,
+								93u8, 41u8, 242u8, 24u8, 99u8, 23u8, 69u8, 201u8, 117u8, 242u8,
+								249u8, 41u8, 189u8, 243u8, 54u8, 130u8, 222u8, 230u8, 253u8, 74u8,
+								94u8, 238u8,
 							],
 						)
 					}
@@ -4379,10 +4422,9 @@ pub mod api {
 						"Scheduler",
 						"Agenda",
 						[
-							104u8, 246u8, 158u8, 111u8, 214u8, 128u8, 202u8, 246u8, 90u8, 155u8,
-							184u8, 204u8, 225u8, 225u8, 111u8, 144u8, 8u8, 59u8, 39u8, 72u8, 88u8,
-							10u8, 183u8, 206u8, 47u8, 159u8, 56u8, 141u8, 118u8, 207u8, 15u8,
-							239u8,
+							82u8, 108u8, 238u8, 236u8, 48u8, 29u8, 28u8, 234u8, 89u8, 171u8, 58u8,
+							206u8, 177u8, 53u8, 226u8, 58u8, 93u8, 49u8, 115u8, 142u8, 202u8,
+							245u8, 24u8, 4u8, 85u8, 82u8, 110u8, 227u8, 11u8, 225u8, 16u8, 240u8,
 						],
 					)
 				}
@@ -4544,10 +4586,10 @@ pub mod api {
 							"set_parameter",
 							super::SetParameter { key_value },
 							[
-								63u8, 40u8, 111u8, 2u8, 57u8, 207u8, 29u8, 219u8, 88u8, 69u8,
-								140u8, 158u8, 10u8, 117u8, 18u8, 192u8, 137u8, 148u8, 175u8, 166u8,
-								241u8, 228u8, 72u8, 82u8, 190u8, 156u8, 252u8, 84u8, 212u8, 110u8,
-								118u8, 111u8,
+								61u8, 170u8, 66u8, 128u8, 104u8, 205u8, 240u8, 183u8, 39u8, 215u8,
+								137u8, 60u8, 206u8, 184u8, 138u8, 122u8, 32u8, 82u8, 122u8, 95u8,
+								217u8, 163u8, 187u8, 163u8, 61u8, 2u8, 105u8, 217u8, 233u8, 112u8,
+								202u8, 59u8,
 							],
 						)
 					}
@@ -4604,10 +4646,10 @@ pub mod api {
 						"Parameters",
 						"Parameters",
 						[
-							192u8, 121u8, 159u8, 170u8, 217u8, 153u8, 200u8, 110u8, 80u8, 72u8,
-							18u8, 17u8, 82u8, 149u8, 64u8, 15u8, 132u8, 192u8, 138u8, 190u8, 172u8,
-							185u8, 28u8, 76u8, 61u8, 154u8, 249u8, 229u8, 211u8, 121u8, 101u8,
-							61u8,
+							247u8, 106u8, 150u8, 9u8, 135u8, 16u8, 184u8, 136u8, 193u8, 138u8,
+							83u8, 87u8, 17u8, 191u8, 220u8, 148u8, 249u8, 223u8, 169u8, 130u8,
+							100u8, 188u8, 47u8, 102u8, 75u8, 195u8, 44u8, 188u8, 201u8, 53u8,
+							142u8, 56u8,
 						],
 					)
 				}
@@ -6387,9 +6429,9 @@ pub mod api {
 						"Balances",
 						"Holds",
 						[
-							176u8, 60u8, 57u8, 63u8, 181u8, 225u8, 133u8, 206u8, 3u8, 143u8, 183u8,
-							121u8, 1u8, 51u8, 118u8, 252u8, 221u8, 252u8, 163u8, 11u8, 34u8, 1u8,
-							101u8, 231u8, 181u8, 74u8, 44u8, 102u8, 153u8, 254u8, 27u8, 93u8,
+							208u8, 174u8, 247u8, 223u8, 21u8, 107u8, 208u8, 238u8, 217u8, 223u8,
+							21u8, 129u8, 3u8, 18u8, 76u8, 34u8, 238u8, 146u8, 182u8, 20u8, 43u8,
+							73u8, 137u8, 215u8, 164u8, 168u8, 27u8, 25u8, 144u8, 122u8, 69u8, 44u8,
 						],
 					)
 				}
@@ -12100,6 +12142,35 @@ pub mod api {
 			)]
 			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
 			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct AssetsTrapFailed {
+				pub hash: assets_trap_failed::Hash,
+				pub origin: assets_trap_failed::Origin,
+				pub asset: assets_trap_failed::Asset,
+				pub error: assets_trap_failed::Error,
+			}
+			pub mod assets_trap_failed {
+				use super::runtime_types;
+				pub type Hash = ::subxt::utils::H256;
+				pub type Origin = runtime_types::staging_xcm::v5::location::Location;
+				pub type Asset = runtime_types::staging_xcm::v5::asset::Asset;
+				pub type Error = runtime_types::xcm::v5::traits::Error;
+			}
+			impl AssetsTrapFailed {
+				const PALLET_NAME: &'static str = "PolkadotXcm";
+				const EVENT_NAME: &'static str = "AssetsTrapFailed";
+			}
+			impl ::subxt::events::DecodeAsEvent for AssetsTrapFailed {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
 			pub struct VersionChangeNotified {
 				pub destination: version_change_notified::Destination,
 				pub result: version_change_notified::Result,
@@ -12522,6 +12593,45 @@ pub mod api {
 						],
 					)
 				}
+				pub fn held_asset_traps(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(held_asset_traps::input::Param0, held_asset_traps::input::Param1),
+					held_asset_traps::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"PolkadotXcm",
+						"HeldAssetTraps",
+						[
+							9u8, 224u8, 180u8, 41u8, 254u8, 126u8, 161u8, 43u8, 183u8, 51u8, 225u8,
+							85u8, 189u8, 160u8, 209u8, 124u8, 30u8, 99u8, 241u8, 1u8, 148u8, 192u8,
+							251u8, 229u8, 158u8, 206u8, 248u8, 180u8, 133u8, 92u8, 224u8, 236u8,
+						],
+					)
+				}
+				pub fn held_non_fungible_asset_traps(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(
+						held_non_fungible_asset_traps::input::Param0,
+						held_non_fungible_asset_traps::input::Param1,
+						held_non_fungible_asset_traps::input::Param2,
+					),
+					held_non_fungible_asset_traps::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"PolkadotXcm",
+						"HeldNonFungibleAssetTraps",
+						[
+							218u8, 139u8, 161u8, 244u8, 240u8, 177u8, 41u8, 57u8, 29u8, 224u8,
+							192u8, 216u8, 208u8, 236u8, 15u8, 72u8, 26u8, 232u8, 33u8, 240u8,
+							111u8, 36u8, 168u8, 53u8, 20u8, 100u8, 150u8, 203u8, 189u8, 249u8,
+							138u8, 133u8,
+						],
+					)
+				}
 				pub fn asset_traps(
 					&self,
 				) -> ::subxt::storage::StaticAddress<
@@ -12765,6 +12875,25 @@ pub mod api {
 				}
 				pub type Output =
 					runtime_types::pallet_xcm::pallet::QueryStatus<::core::primitive::u32>;
+			}
+			pub mod held_asset_traps {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = runtime_types::xcm::VersionedLocation;
+					pub type Param1 = runtime_types::xcm::VersionedAssetId;
+				}
+				pub type Output = ::core::primitive::u128;
+			}
+			pub mod held_non_fungible_asset_traps {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = runtime_types::xcm::VersionedLocation;
+					pub type Param1 = runtime_types::xcm::VersionedAssetId;
+					pub type Param2 = runtime_types::staging_xcm::v5::asset::AssetInstance;
+				}
+				pub type Output = ();
 			}
 			pub mod asset_traps {
 				use super::{root_mod, runtime_types};
@@ -13975,10 +14104,10 @@ pub mod api {
 							"batch",
 							super::Batch { calls },
 							[
-								196u8, 200u8, 108u8, 191u8, 84u8, 86u8, 252u8, 197u8, 123u8, 4u8,
-								187u8, 181u8, 23u8, 145u8, 213u8, 143u8, 148u8, 73u8, 177u8, 50u8,
-								94u8, 222u8, 37u8, 169u8, 237u8, 194u8, 192u8, 250u8, 244u8, 85u8,
-								187u8, 151u8,
+								174u8, 179u8, 75u8, 166u8, 78u8, 235u8, 188u8, 200u8, 64u8, 69u8,
+								94u8, 144u8, 33u8, 137u8, 200u8, 189u8, 152u8, 230u8, 2u8, 232u8,
+								166u8, 214u8, 158u8, 164u8, 188u8, 136u8, 102u8, 84u8, 131u8,
+								131u8, 121u8, 254u8,
 							],
 						)
 					}
@@ -13995,10 +14124,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								167u8, 184u8, 60u8, 75u8, 249u8, 235u8, 18u8, 158u8, 63u8, 33u8,
-								139u8, 81u8, 77u8, 134u8, 183u8, 100u8, 155u8, 65u8, 250u8, 232u8,
-								86u8, 126u8, 20u8, 140u8, 22u8, 109u8, 108u8, 72u8, 248u8, 120u8,
-								122u8, 47u8,
+								118u8, 76u8, 249u8, 125u8, 193u8, 249u8, 101u8, 222u8, 188u8, 50u8,
+								103u8, 41u8, 188u8, 154u8, 44u8, 187u8, 213u8, 64u8, 117u8, 213u8,
+								178u8, 58u8, 121u8, 196u8, 184u8, 82u8, 62u8, 210u8, 51u8, 107u8,
+								29u8, 6u8,
 							],
 						)
 					}
@@ -14011,10 +14140,10 @@ pub mod api {
 							"batch_all",
 							super::BatchAll { calls },
 							[
-								49u8, 213u8, 94u8, 207u8, 14u8, 105u8, 210u8, 139u8, 28u8, 147u8,
-								13u8, 36u8, 96u8, 97u8, 179u8, 106u8, 109u8, 174u8, 41u8, 177u8,
-								173u8, 43u8, 118u8, 214u8, 92u8, 143u8, 49u8, 128u8, 14u8, 203u8,
-								69u8, 76u8,
+								234u8, 130u8, 189u8, 237u8, 150u8, 209u8, 114u8, 54u8, 77u8, 111u8,
+								191u8, 156u8, 248u8, 193u8, 20u8, 192u8, 211u8, 208u8, 212u8,
+								107u8, 210u8, 194u8, 94u8, 248u8, 22u8, 61u8, 218u8, 240u8, 32u8,
+								226u8, 162u8, 205u8,
 							],
 						)
 					}
@@ -14031,10 +14160,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								26u8, 191u8, 161u8, 163u8, 80u8, 233u8, 82u8, 99u8, 155u8, 224u8,
-								251u8, 119u8, 203u8, 205u8, 31u8, 3u8, 27u8, 71u8, 149u8, 2u8,
-								106u8, 120u8, 191u8, 176u8, 93u8, 90u8, 200u8, 53u8, 86u8, 140u8,
-								102u8, 206u8,
+								220u8, 246u8, 87u8, 60u8, 53u8, 73u8, 52u8, 41u8, 129u8, 26u8,
+								93u8, 208u8, 28u8, 27u8, 13u8, 77u8, 125u8, 139u8, 57u8, 144u8,
+								174u8, 98u8, 239u8, 242u8, 58u8, 83u8, 76u8, 212u8, 135u8, 250u8,
+								40u8, 235u8,
 							],
 						)
 					}
@@ -14047,10 +14176,10 @@ pub mod api {
 							"force_batch",
 							super::ForceBatch { calls },
 							[
-								178u8, 179u8, 218u8, 131u8, 91u8, 87u8, 192u8, 119u8, 17u8, 5u8,
-								254u8, 236u8, 3u8, 193u8, 254u8, 214u8, 57u8, 48u8, 54u8, 20u8,
-								128u8, 41u8, 5u8, 32u8, 144u8, 149u8, 189u8, 129u8, 159u8, 207u8,
-								22u8, 73u8,
+								33u8, 24u8, 13u8, 90u8, 79u8, 67u8, 167u8, 44u8, 77u8, 39u8, 219u8,
+								3u8, 208u8, 158u8, 165u8, 200u8, 254u8, 70u8, 133u8, 42u8, 165u8,
+								15u8, 170u8, 169u8, 212u8, 77u8, 171u8, 85u8, 127u8, 118u8, 75u8,
+								70u8,
 							],
 						)
 					}
@@ -14067,10 +14196,10 @@ pub mod api {
 								weight,
 							},
 							[
-								50u8, 171u8, 244u8, 251u8, 86u8, 192u8, 132u8, 27u8, 181u8, 144u8,
-								39u8, 253u8, 41u8, 55u8, 218u8, 185u8, 144u8, 149u8, 210u8, 22u8,
-								141u8, 131u8, 62u8, 60u8, 54u8, 225u8, 105u8, 169u8, 216u8, 152u8,
-								235u8, 39u8,
+								48u8, 121u8, 83u8, 139u8, 7u8, 138u8, 167u8, 184u8, 155u8, 219u8,
+								140u8, 135u8, 64u8, 63u8, 4u8, 218u8, 216u8, 172u8, 77u8, 58u8,
+								114u8, 13u8, 144u8, 214u8, 239u8, 89u8, 204u8, 54u8, 4u8, 230u8,
+								22u8, 125u8,
 							],
 						)
 					}
@@ -14087,10 +14216,10 @@ pub mod api {
 								fallback: ::subxt::alloc::boxed::Box::new(fallback),
 							},
 							[
-								54u8, 223u8, 133u8, 163u8, 182u8, 254u8, 249u8, 32u8, 68u8, 30u8,
-								200u8, 243u8, 71u8, 138u8, 134u8, 232u8, 189u8, 106u8, 125u8,
-								126u8, 1u8, 182u8, 158u8, 222u8, 19u8, 86u8, 83u8, 113u8, 80u8,
-								159u8, 193u8, 236u8,
+								3u8, 79u8, 54u8, 32u8, 46u8, 61u8, 15u8, 196u8, 176u8, 126u8,
+								103u8, 163u8, 222u8, 8u8, 63u8, 11u8, 40u8, 215u8, 190u8, 164u8,
+								79u8, 178u8, 90u8, 115u8, 74u8, 78u8, 155u8, 201u8, 68u8, 211u8,
+								176u8, 98u8,
 							],
 						)
 					}
@@ -14107,10 +14236,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								192u8, 173u8, 241u8, 95u8, 73u8, 99u8, 19u8, 140u8, 251u8, 88u8,
-								114u8, 142u8, 142u8, 168u8, 76u8, 126u8, 110u8, 114u8, 83u8, 255u8,
-								244u8, 141u8, 244u8, 83u8, 35u8, 190u8, 14u8, 98u8, 207u8, 146u8,
-								186u8, 196u8,
+								189u8, 184u8, 25u8, 201u8, 156u8, 82u8, 209u8, 55u8, 97u8, 21u8,
+								202u8, 230u8, 102u8, 37u8, 116u8, 62u8, 105u8, 174u8, 141u8, 192u8,
+								253u8, 62u8, 49u8, 162u8, 184u8, 15u8, 112u8, 150u8, 121u8, 234u8,
+								81u8, 177u8,
 							],
 						)
 					}
@@ -14475,10 +14604,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								2u8, 173u8, 208u8, 57u8, 175u8, 238u8, 239u8, 49u8, 23u8, 252u8,
-								177u8, 27u8, 236u8, 74u8, 84u8, 197u8, 204u8, 202u8, 109u8, 24u8,
-								177u8, 62u8, 144u8, 97u8, 157u8, 146u8, 204u8, 28u8, 143u8, 229u8,
-								55u8, 221u8,
+								117u8, 147u8, 126u8, 69u8, 246u8, 63u8, 137u8, 157u8, 60u8, 33u8,
+								143u8, 192u8, 47u8, 2u8, 46u8, 252u8, 204u8, 60u8, 64u8, 160u8,
+								195u8, 178u8, 110u8, 178u8, 234u8, 205u8, 4u8, 214u8, 230u8, 241u8,
+								243u8, 122u8,
 							],
 						)
 					}
@@ -14501,10 +14630,10 @@ pub mod api {
 								max_weight,
 							},
 							[
-								98u8, 69u8, 10u8, 241u8, 222u8, 73u8, 60u8, 156u8, 32u8, 231u8,
-								118u8, 170u8, 172u8, 24u8, 90u8, 196u8, 165u8, 174u8, 8u8, 145u8,
-								32u8, 71u8, 189u8, 120u8, 21u8, 208u8, 150u8, 132u8, 172u8, 223u8,
-								146u8, 20u8,
+								254u8, 143u8, 111u8, 137u8, 253u8, 52u8, 92u8, 223u8, 112u8, 29u8,
+								192u8, 84u8, 71u8, 47u8, 181u8, 214u8, 108u8, 219u8, 238u8, 186u8,
+								126u8, 158u8, 156u8, 114u8, 132u8, 106u8, 176u8, 76u8, 250u8, 55u8,
+								184u8, 64u8,
 							],
 						)
 					}
@@ -15121,10 +15250,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								137u8, 75u8, 132u8, 202u8, 244u8, 168u8, 197u8, 157u8, 8u8, 56u8,
-								19u8, 146u8, 198u8, 40u8, 195u8, 82u8, 58u8, 147u8, 108u8, 80u8,
-								113u8, 204u8, 225u8, 85u8, 149u8, 216u8, 29u8, 23u8, 146u8, 235u8,
-								160u8, 22u8,
+								4u8, 121u8, 231u8, 72u8, 1u8, 123u8, 167u8, 178u8, 242u8, 36u8,
+								31u8, 213u8, 140u8, 247u8, 92u8, 194u8, 190u8, 215u8, 118u8, 55u8,
+								46u8, 9u8, 155u8, 13u8, 46u8, 235u8, 4u8, 173u8, 22u8, 30u8, 217u8,
+								44u8,
 							],
 						)
 					}
@@ -15285,10 +15414,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								23u8, 100u8, 8u8, 0u8, 130u8, 39u8, 121u8, 246u8, 172u8, 156u8,
-								60u8, 152u8, 2u8, 16u8, 83u8, 31u8, 56u8, 18u8, 244u8, 104u8,
-								115u8, 179u8, 9u8, 69u8, 195u8, 206u8, 117u8, 147u8, 166u8, 245u8,
-								239u8, 105u8,
+								213u8, 96u8, 236u8, 253u8, 28u8, 103u8, 116u8, 97u8, 214u8, 172u8,
+								206u8, 221u8, 205u8, 10u8, 141u8, 90u8, 74u8, 145u8, 88u8, 148u8,
+								10u8, 119u8, 120u8, 242u8, 143u8, 114u8, 56u8, 162u8, 27u8, 174u8,
+								43u8, 87u8,
 							],
 						)
 					}
@@ -31197,10 +31326,10 @@ pub mod api {
 								min_swap_amount,
 							},
 							[
-								77u8, 219u8, 186u8, 15u8, 49u8, 156u8, 169u8, 227u8, 253u8, 150u8,
-								97u8, 186u8, 148u8, 219u8, 48u8, 234u8, 67u8, 34u8, 185u8, 144u8,
-								213u8, 9u8, 47u8, 88u8, 152u8, 166u8, 128u8, 240u8, 130u8, 131u8,
-								101u8, 42u8,
+								63u8, 233u8, 108u8, 246u8, 97u8, 178u8, 190u8, 92u8, 135u8, 239u8,
+								116u8, 112u8, 233u8, 129u8, 153u8, 147u8, 203u8, 112u8, 1u8, 32u8,
+								69u8, 244u8, 214u8, 157u8, 93u8, 51u8, 39u8, 142u8, 9u8, 201u8,
+								188u8, 23u8,
 							],
 						)
 					}
@@ -31356,10 +31485,10 @@ pub mod api {
 								new_admin: ::subxt::alloc::boxed::Box::new(new_admin),
 							},
 							[
-								39u8, 130u8, 116u8, 172u8, 37u8, 70u8, 14u8, 215u8, 126u8, 47u8,
-								146u8, 91u8, 51u8, 251u8, 249u8, 251u8, 96u8, 71u8, 54u8, 10u8,
-								154u8, 168u8, 13u8, 195u8, 82u8, 180u8, 228u8, 251u8, 84u8, 50u8,
-								34u8, 53u8,
+								84u8, 102u8, 1u8, 33u8, 57u8, 208u8, 203u8, 221u8, 47u8, 227u8,
+								23u8, 95u8, 51u8, 189u8, 141u8, 43u8, 65u8, 105u8, 105u8, 77u8,
+								96u8, 184u8, 94u8, 244u8, 150u8, 24u8, 81u8, 26u8, 83u8, 64u8,
+								161u8, 8u8,
 							],
 						)
 					}
@@ -31376,10 +31505,10 @@ pub mod api {
 								new_admin: ::subxt::alloc::boxed::Box::new(new_admin),
 							},
 							[
-								163u8, 13u8, 57u8, 47u8, 110u8, 135u8, 213u8, 233u8, 102u8, 234u8,
-								213u8, 197u8, 54u8, 190u8, 40u8, 180u8, 163u8, 6u8, 36u8, 178u8,
-								38u8, 212u8, 3u8, 27u8, 241u8, 129u8, 107u8, 107u8, 105u8, 252u8,
-								247u8, 177u8,
+								233u8, 169u8, 168u8, 195u8, 230u8, 36u8, 246u8, 31u8, 168u8, 6u8,
+								95u8, 136u8, 82u8, 60u8, 121u8, 246u8, 64u8, 56u8, 115u8, 195u8,
+								196u8, 183u8, 52u8, 31u8, 115u8, 237u8, 76u8, 232u8, 5u8, 121u8,
+								50u8, 18u8,
 							],
 						)
 					}
@@ -31788,9 +31917,9 @@ pub mod api {
 						"Psm",
 						"PsmAdmin",
 						[
-							27u8, 171u8, 13u8, 77u8, 234u8, 17u8, 13u8, 214u8, 207u8, 252u8, 148u8,
-							135u8, 222u8, 128u8, 45u8, 63u8, 59u8, 238u8, 45u8, 58u8, 244u8, 48u8,
-							171u8, 169u8, 0u8, 166u8, 118u8, 137u8, 34u8, 27u8, 55u8, 13u8,
+							172u8, 246u8, 69u8, 235u8, 130u8, 148u8, 67u8, 90u8, 25u8, 2u8, 164u8,
+							225u8, 247u8, 122u8, 140u8, 166u8, 211u8, 146u8, 45u8, 187u8, 179u8,
+							29u8, 86u8, 202u8, 44u8, 0u8, 135u8, 37u8, 60u8, 86u8, 81u8, 86u8,
 						],
 					)
 				}
@@ -32214,10 +32343,10 @@ pub mod api {
 						"AssetsHolder",
 						"Holds",
 						[
-							175u8, 233u8, 157u8, 223u8, 246u8, 71u8, 157u8, 77u8, 183u8, 81u8,
-							176u8, 178u8, 205u8, 87u8, 122u8, 137u8, 164u8, 156u8, 101u8, 74u8,
-							121u8, 187u8, 31u8, 149u8, 146u8, 44u8, 157u8, 179u8, 70u8, 148u8,
-							18u8, 43u8,
+							92u8, 28u8, 70u8, 102u8, 47u8, 130u8, 145u8, 234u8, 197u8, 207u8,
+							190u8, 249u8, 94u8, 11u8, 30u8, 128u8, 96u8, 189u8, 37u8, 32u8, 242u8,
+							82u8, 247u8, 76u8, 205u8, 145u8, 174u8, 109u8, 37u8, 32u8, 171u8,
+							242u8,
 						],
 					)
 				}
@@ -33886,10 +34015,10 @@ pub mod api {
 								enactment_moment,
 							},
 							[
-								195u8, 105u8, 217u8, 66u8, 213u8, 193u8, 151u8, 93u8, 153u8, 216u8,
-								226u8, 200u8, 124u8, 89u8, 108u8, 154u8, 209u8, 158u8, 174u8,
-								100u8, 49u8, 79u8, 45u8, 105u8, 229u8, 74u8, 16u8, 56u8, 193u8,
-								146u8, 120u8, 61u8,
+								21u8, 62u8, 153u8, 89u8, 243u8, 40u8, 74u8, 52u8, 149u8, 207u8,
+								17u8, 73u8, 205u8, 134u8, 76u8, 64u8, 179u8, 22u8, 158u8, 226u8,
+								151u8, 187u8, 57u8, 15u8, 43u8, 202u8, 126u8, 124u8, 107u8, 100u8,
+								27u8, 21u8,
 							],
 						)
 					}
@@ -34495,9 +34624,9 @@ pub mod api {
 						"Referenda",
 						"ReferendumInfoFor",
 						[
-							217u8, 48u8, 113u8, 128u8, 205u8, 186u8, 132u8, 228u8, 103u8, 57u8,
-							6u8, 174u8, 94u8, 45u8, 218u8, 133u8, 206u8, 180u8, 129u8, 234u8, 30u8,
-							30u8, 105u8, 102u8, 149u8, 107u8, 65u8, 43u8, 1u8, 226u8, 39u8, 156u8,
+							85u8, 74u8, 43u8, 97u8, 144u8, 50u8, 246u8, 234u8, 252u8, 104u8, 30u8,
+							164u8, 172u8, 120u8, 249u8, 63u8, 146u8, 208u8, 91u8, 138u8, 0u8,
+							178u8, 3u8, 244u8, 26u8, 40u8, 2u8, 40u8, 241u8, 119u8, 73u8, 121u8,
 						],
 					)
 				}
@@ -34892,10 +35021,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								59u8, 46u8, 107u8, 68u8, 192u8, 255u8, 0u8, 142u8, 122u8, 181u8,
-								145u8, 67u8, 51u8, 228u8, 185u8, 61u8, 127u8, 116u8, 14u8, 86u8,
-								78u8, 251u8, 88u8, 153u8, 14u8, 255u8, 52u8, 151u8, 87u8, 28u8,
-								125u8, 226u8,
+								146u8, 254u8, 159u8, 117u8, 155u8, 23u8, 232u8, 88u8, 197u8, 145u8,
+								223u8, 175u8, 252u8, 203u8, 235u8, 17u8, 110u8, 7u8, 217u8, 15u8,
+								30u8, 157u8, 216u8, 176u8, 126u8, 246u8, 47u8, 9u8, 20u8, 85u8,
+								209u8, 254u8,
 							],
 						)
 					}
@@ -47499,10 +47628,10 @@ pub mod api {
 								transaction_encoded,
 							},
 							[
-								132u8, 25u8, 72u8, 85u8, 87u8, 62u8, 204u8, 163u8, 58u8, 197u8,
-								66u8, 32u8, 210u8, 26u8, 194u8, 53u8, 184u8, 74u8, 17u8, 73u8,
-								216u8, 119u8, 142u8, 228u8, 161u8, 60u8, 173u8, 195u8, 54u8, 40u8,
-								153u8, 234u8,
+								92u8, 187u8, 133u8, 91u8, 25u8, 104u8, 244u8, 38u8, 102u8, 78u8,
+								114u8, 121u8, 226u8, 98u8, 110u8, 183u8, 141u8, 190u8, 255u8,
+								185u8, 117u8, 184u8, 125u8, 116u8, 156u8, 13u8, 26u8, 179u8, 118u8,
+								126u8, 238u8, 175u8,
 							],
 						)
 					}
@@ -47614,10 +47743,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								210u8, 67u8, 246u8, 203u8, 95u8, 126u8, 213u8, 32u8, 243u8, 54u8,
-								192u8, 158u8, 58u8, 249u8, 245u8, 15u8, 77u8, 223u8, 5u8, 149u8,
-								88u8, 163u8, 253u8, 142u8, 64u8, 145u8, 78u8, 215u8, 235u8, 101u8,
-								41u8, 191u8,
+								145u8, 111u8, 25u8, 97u8, 26u8, 251u8, 38u8, 178u8, 235u8, 163u8,
+								183u8, 51u8, 140u8, 174u8, 188u8, 170u8, 190u8, 246u8, 236u8, 29u8,
+								175u8, 104u8, 173u8, 133u8, 245u8, 90u8, 187u8, 207u8, 99u8, 113u8,
+								9u8, 166u8,
 							],
 						)
 					}
@@ -48486,6 +48615,845 @@ pub mod api {
 	}
 	pub mod vesting_precompiles {
 		use super::{root_mod, runtime_types};
+	}
+	pub mod nft_claims {
+		use super::{root_mod, runtime_types};
+		pub type Error = runtime_types::indiv_pallet_nft_claims::pallet::Error;
+		pub type Call = runtime_types::indiv_pallet_nft_claims::pallet::Call;
+		pub mod calls {
+			use super::{root_mod, runtime_types};
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct ReceiveCreditTrees {
+				pub batch: receive_credit_trees::Batch,
+			}
+			pub mod receive_credit_trees {
+				use super::runtime_types;
+				pub type Batch = runtime_types::indiv_support::credit_trees::CreditTreeBatch;
+			}
+			impl ReceiveCreditTrees {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const CALL_NAME: &'static str = "receive_credit_trees";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for ReceiveCreditTrees {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct Claim {
+				pub claimant: claim::Claimant,
+				pub block: claim::Block,
+				pub credit: claim::Credit,
+				pub leaf_index: claim::LeafIndex,
+				pub proof: claim::Proof,
+				pub collection: claim::Collection,
+				pub mint_to: claim::MintTo,
+			}
+			pub mod claim {
+				use super::runtime_types;
+				pub type Claimant = runtime_types::indiv_pallet_nft_claims::types::ClaimantKind;
+				pub type Block = ::core::primitive::u32;
+				pub type Credit = [::core::primitive::u8; 32usize];
+				pub type LeafIndex = ::core::primitive::u32;
+				pub type Proof = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+					runtime_types::indiv_support::credit_trees::CreditProofNode,
+				>;
+				pub type Collection = ::core::primitive::u32;
+				pub type MintTo = ::subxt::utils::AccountId32;
+			}
+			impl Claim {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const CALL_NAME: &'static str = "claim";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for Claim {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct SetCollectionMinter {
+				pub collection: set_collection_minter::Collection,
+				pub selection: set_collection_minter::Selection,
+			}
+			pub mod set_collection_minter {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+				pub type Selection = ::core::option::Option<
+					runtime_types::indiv_pallet_nft_claims::types::ItemSelection,
+				>;
+			}
+			impl SetCollectionMinter {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const CALL_NAME: &'static str = "set_collection_minter";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for SetCollectionMinter {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct SweepExpiredTrees {
+				pub oldest: sweep_expired_trees::Oldest,
+				pub discriminator: sweep_expired_trees::Discriminator,
+			}
+			pub mod sweep_expired_trees {
+				use super::runtime_types;
+				pub type Oldest = ::core::primitive::u32;
+				pub type Discriminator = ::core::primitive::u32;
+			}
+			impl SweepExpiredTrees {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const CALL_NAME: &'static str = "sweep_expired_trees";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for SweepExpiredTrees {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct SendTreeDeletions {
+				pub front: send_tree_deletions::Front,
+				pub discriminator: send_tree_deletions::Discriminator,
+			}
+			pub mod send_tree_deletions {
+				use super::runtime_types;
+				pub type Front = ::core::primitive::u32;
+				pub type Discriminator = ::core::primitive::u32;
+			}
+			impl SendTreeDeletions {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const CALL_NAME: &'static str = "send_tree_deletions";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for SendTreeDeletions {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			pub mod api {
+				pub struct TransactionApi;
+				impl TransactionApi {
+					pub fn receive_credit_trees(
+						&self,
+						batch: super::receive_credit_trees::Batch,
+					) -> ::subxt::transactions::StaticPayload<super::ReceiveCreditTrees> {
+						::subxt::transactions::StaticPayload::new_static(
+							"NftClaims",
+							"receive_credit_trees",
+							super::ReceiveCreditTrees { batch },
+							[
+								61u8, 127u8, 68u8, 83u8, 12u8, 197u8, 236u8, 247u8, 28u8, 180u8,
+								69u8, 230u8, 47u8, 128u8, 12u8, 87u8, 21u8, 14u8, 107u8, 156u8,
+								229u8, 94u8, 125u8, 228u8, 194u8, 122u8, 164u8, 189u8, 159u8, 13u8,
+								82u8, 155u8,
+							],
+						)
+					}
+					pub fn claim(
+						&self,
+						claimant: super::claim::Claimant,
+						block: super::claim::Block,
+						credit: super::claim::Credit,
+						leaf_index: super::claim::LeafIndex,
+						proof: super::claim::Proof,
+						collection: super::claim::Collection,
+						mint_to: super::claim::MintTo,
+					) -> ::subxt::transactions::StaticPayload<super::Claim> {
+						::subxt::transactions::StaticPayload::new_static(
+							"NftClaims",
+							"claim",
+							super::Claim {
+								claimant,
+								block,
+								credit,
+								leaf_index,
+								proof,
+								collection,
+								mint_to,
+							},
+							[
+								25u8, 201u8, 163u8, 215u8, 50u8, 34u8, 11u8, 112u8, 108u8, 99u8,
+								211u8, 153u8, 154u8, 240u8, 67u8, 169u8, 111u8, 92u8, 165u8, 94u8,
+								80u8, 91u8, 65u8, 158u8, 241u8, 91u8, 139u8, 66u8, 171u8, 68u8,
+								171u8, 103u8,
+							],
+						)
+					}
+					pub fn set_collection_minter(
+						&self,
+						collection: super::set_collection_minter::Collection,
+						selection: super::set_collection_minter::Selection,
+					) -> ::subxt::transactions::StaticPayload<super::SetCollectionMinter> {
+						::subxt::transactions::StaticPayload::new_static(
+							"NftClaims",
+							"set_collection_minter",
+							super::SetCollectionMinter { collection, selection },
+							[
+								83u8, 77u8, 226u8, 91u8, 149u8, 189u8, 159u8, 94u8, 174u8, 117u8,
+								211u8, 39u8, 242u8, 176u8, 18u8, 201u8, 72u8, 243u8, 216u8, 208u8,
+								97u8, 173u8, 100u8, 147u8, 85u8, 229u8, 118u8, 94u8, 154u8, 195u8,
+								157u8, 156u8,
+							],
+						)
+					}
+					pub fn sweep_expired_trees(
+						&self,
+						oldest: super::sweep_expired_trees::Oldest,
+						discriminator: super::sweep_expired_trees::Discriminator,
+					) -> ::subxt::transactions::StaticPayload<super::SweepExpiredTrees> {
+						::subxt::transactions::StaticPayload::new_static(
+							"NftClaims",
+							"sweep_expired_trees",
+							super::SweepExpiredTrees { oldest, discriminator },
+							[
+								221u8, 251u8, 129u8, 69u8, 23u8, 88u8, 150u8, 247u8, 121u8, 181u8,
+								2u8, 93u8, 208u8, 238u8, 133u8, 181u8, 228u8, 95u8, 153u8, 206u8,
+								163u8, 99u8, 113u8, 240u8, 121u8, 24u8, 12u8, 165u8, 185u8, 50u8,
+								213u8, 142u8,
+							],
+						)
+					}
+					pub fn send_tree_deletions(
+						&self,
+						front: super::send_tree_deletions::Front,
+						discriminator: super::send_tree_deletions::Discriminator,
+					) -> ::subxt::transactions::StaticPayload<super::SendTreeDeletions> {
+						::subxt::transactions::StaticPayload::new_static(
+							"NftClaims",
+							"send_tree_deletions",
+							super::SendTreeDeletions { front, discriminator },
+							[
+								88u8, 106u8, 167u8, 53u8, 121u8, 24u8, 108u8, 205u8, 15u8, 219u8,
+								32u8, 234u8, 26u8, 43u8, 224u8, 17u8, 230u8, 137u8, 157u8, 66u8,
+								160u8, 247u8, 146u8, 227u8, 195u8, 82u8, 122u8, 195u8, 236u8, 18u8,
+								66u8, 241u8,
+							],
+						)
+					}
+				}
+			}
+		}
+		pub type Event = runtime_types::indiv_pallet_nft_claims::pallet::Event;
+		pub mod events {
+			use super::runtime_types;
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CreditTreesReceived {
+				pub count: credit_trees_received::Count,
+				pub stored: credit_trees_received::Stored,
+			}
+			pub mod credit_trees_received {
+				use super::runtime_types;
+				pub type Count = ::core::primitive::u32;
+				pub type Stored = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+					::core::primitive::u32,
+				>;
+			}
+			impl CreditTreesReceived {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const EVENT_NAME: &'static str = "CreditTreesReceived";
+			}
+			impl ::subxt::events::DecodeAsEvent for CreditTreesReceived {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CreditTreesMissing {
+				pub from_sequence: credit_trees_missing::FromSequence,
+				pub to_sequence: credit_trees_missing::ToSequence,
+			}
+			pub mod credit_trees_missing {
+				use super::runtime_types;
+				pub type FromSequence = ::core::primitive::u64;
+				pub type ToSequence = ::core::primitive::u64;
+			}
+			impl CreditTreesMissing {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const EVENT_NAME: &'static str = "CreditTreesMissing";
+			}
+			impl ::subxt::events::DecodeAsEvent for CreditTreesMissing {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CreditTreeConflict {
+				pub block: credit_tree_conflict::Block,
+			}
+			pub mod credit_tree_conflict {
+				use super::runtime_types;
+				pub type Block = ::core::primitive::u32;
+			}
+			impl CreditTreeConflict {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const EVENT_NAME: &'static str = "CreditTreeConflict";
+			}
+			impl ::subxt::events::DecodeAsEvent for CreditTreeConflict {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CreditTreeRejected {
+				pub block: credit_tree_rejected::Block,
+			}
+			pub mod credit_tree_rejected {
+				use super::runtime_types;
+				pub type Block = ::core::primitive::u32;
+			}
+			impl CreditTreeRejected {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const EVENT_NAME: &'static str = "CreditTreeRejected";
+			}
+			impl ::subxt::events::DecodeAsEvent for CreditTreeRejected {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CreditClaimed {
+				pub block: credit_claimed::Block,
+				pub leaf: credit_claimed::Leaf,
+				pub leaf_index: credit_claimed::LeafIndex,
+				pub collection: credit_claimed::Collection,
+				pub item: credit_claimed::Item,
+				pub owner: credit_claimed::Owner,
+				pub instance: credit_claimed::Instance,
+			}
+			pub mod credit_claimed {
+				use super::runtime_types;
+				pub type Block = ::core::primitive::u32;
+				pub type Leaf = runtime_types::indiv_support::credit_trees::NftClaimCreditLeaf;
+				pub type LeafIndex = ::core::primitive::u32;
+				pub type Collection = ::core::primitive::u32;
+				pub type Item = ::core::primitive::u32;
+				pub type Owner = ::subxt::utils::AccountId32;
+				pub type Instance = ::core::primitive::u64;
+			}
+			impl CreditClaimed {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const EVENT_NAME: &'static str = "CreditClaimed";
+			}
+			impl ::subxt::events::DecodeAsEvent for CreditClaimed {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct TreeFullyClaimed {
+				pub block: tree_fully_claimed::Block,
+			}
+			pub mod tree_fully_claimed {
+				use super::runtime_types;
+				pub type Block = ::core::primitive::u32;
+			}
+			impl TreeFullyClaimed {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const EVENT_NAME: &'static str = "TreeFullyClaimed";
+			}
+			impl ::subxt::events::DecodeAsEvent for TreeFullyClaimed {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CollectionMinterSet {
+				pub collection: collection_minter_set::Collection,
+				pub selection: collection_minter_set::Selection,
+			}
+			pub mod collection_minter_set {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+				pub type Selection = ::core::option::Option<
+					runtime_types::indiv_pallet_nft_claims::types::ItemSelection,
+				>;
+			}
+			impl CollectionMinterSet {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const EVENT_NAME: &'static str = "CollectionMinterSet";
+			}
+			impl ::subxt::events::DecodeAsEvent for CollectionMinterSet {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CreditTreesExpired {
+				pub count: credit_trees_expired::Count,
+			}
+			pub mod credit_trees_expired {
+				use super::runtime_types;
+				pub type Count = ::core::primitive::u32;
+			}
+			impl CreditTreesExpired {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const EVENT_NAME: &'static str = "CreditTreesExpired";
+			}
+			impl ::subxt::events::DecodeAsEvent for CreditTreesExpired {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CreditTreeStale {
+				pub block: credit_tree_stale::Block,
+			}
+			pub mod credit_tree_stale {
+				use super::runtime_types;
+				pub type Block = ::core::primitive::u32;
+			}
+			impl CreditTreeStale {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const EVENT_NAME: &'static str = "CreditTreeStale";
+			}
+			impl ::subxt::events::DecodeAsEvent for CreditTreeStale {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct TreeDeletionsSent {
+				pub blocks: tree_deletions_sent::Blocks,
+			}
+			pub mod tree_deletions_sent {
+				use super::runtime_types;
+				pub type Blocks = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+					::core::primitive::u32,
+				>;
+			}
+			impl TreeDeletionsSent {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const EVENT_NAME: &'static str = "TreeDeletionsSent";
+			}
+			impl ::subxt::events::DecodeAsEvent for TreeDeletionsSent {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct TreeDeletionSendFailed;
+			impl TreeDeletionSendFailed {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const EVENT_NAME: &'static str = "TreeDeletionSendFailed";
+			}
+			impl ::subxt::events::DecodeAsEvent for TreeDeletionSendFailed {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct TreeDeletionsDropped {
+				pub blocks: tree_deletions_dropped::Blocks,
+			}
+			pub mod tree_deletions_dropped {
+				use super::runtime_types;
+				pub type Blocks = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+					::core::primitive::u32,
+				>;
+			}
+			impl TreeDeletionsDropped {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const EVENT_NAME: &'static str = "TreeDeletionsDropped";
+			}
+			impl ::subxt::events::DecodeAsEvent for TreeDeletionsDropped {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CreditTreeOversized {
+				pub block: credit_tree_oversized::Block,
+			}
+			pub mod credit_tree_oversized {
+				use super::runtime_types;
+				pub type Block = ::core::primitive::u32;
+			}
+			impl CreditTreeOversized {
+				const PALLET_NAME: &'static str = "NftClaims";
+				const EVENT_NAME: &'static str = "CreditTreeOversized";
+			}
+			impl ::subxt::events::DecodeAsEvent for CreditTreeOversized {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+		}
+		pub mod storage {
+			use super::{root_mod, runtime_types};
+			pub struct StorageApi;
+			impl StorageApi {
+				pub fn credit_trees(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(credit_trees::input::Param0,),
+					credit_trees::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"NftClaims",
+						"CreditTrees",
+						[
+							133u8, 196u8, 84u8, 58u8, 69u8, 221u8, 222u8, 10u8, 98u8, 114u8, 197u8,
+							68u8, 219u8, 156u8, 26u8, 109u8, 209u8, 112u8, 190u8, 105u8, 26u8,
+							182u8, 205u8, 197u8, 50u8, 213u8, 192u8, 143u8, 193u8, 199u8, 122u8,
+							186u8,
+						],
+					)
+				}
+				pub fn next_expected_sequence(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(),
+					next_expected_sequence::Output,
+					::subxt::utils::Yes,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"NftClaims",
+						"NextExpectedSequence",
+						[
+							170u8, 131u8, 129u8, 119u8, 123u8, 95u8, 146u8, 103u8, 136u8, 61u8,
+							81u8, 6u8, 67u8, 246u8, 161u8, 175u8, 252u8, 241u8, 60u8, 68u8, 69u8,
+							154u8, 96u8, 167u8, 40u8, 208u8, 118u8, 190u8, 42u8, 255u8, 14u8,
+							233u8,
+						],
+					)
+				}
+				pub fn claimed_leaves(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(claimed_leaves::input::Param0,),
+					claimed_leaves::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"NftClaims",
+						"ClaimedLeaves",
+						[
+							166u8, 179u8, 115u8, 161u8, 46u8, 254u8, 27u8, 213u8, 194u8, 47u8,
+							109u8, 223u8, 48u8, 147u8, 202u8, 230u8, 190u8, 199u8, 105u8, 241u8,
+							214u8, 131u8, 1u8, 11u8, 169u8, 120u8, 99u8, 242u8, 10u8, 150u8, 50u8,
+							255u8,
+						],
+					)
+				}
+				pub fn collection_minters(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(collection_minters::input::Param0,),
+					collection_minters::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"NftClaims",
+						"CollectionMinters",
+						[
+							199u8, 183u8, 165u8, 67u8, 16u8, 204u8, 230u8, 254u8, 149u8, 72u8,
+							114u8, 171u8, 236u8, 252u8, 217u8, 54u8, 249u8, 172u8, 255u8, 193u8,
+							174u8, 139u8, 6u8, 201u8, 139u8, 173u8, 100u8, 141u8, 156u8, 221u8,
+							165u8, 111u8,
+						],
+					)
+				}
+				pub fn tree_expiries(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(tree_expiries::input::Param0, tree_expiries::input::Param1),
+					tree_expiries::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"NftClaims",
+						"TreeExpiries",
+						[
+							189u8, 40u8, 139u8, 133u8, 171u8, 90u8, 66u8, 186u8, 89u8, 28u8, 27u8,
+							105u8, 68u8, 243u8, 152u8, 120u8, 81u8, 22u8, 182u8, 71u8, 45u8, 212u8,
+							108u8, 170u8, 173u8, 103u8, 86u8, 34u8, 140u8, 103u8, 248u8, 218u8,
+						],
+					)
+				}
+				pub fn pending_tree_deletions(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(),
+					pending_tree_deletions::Output,
+					::subxt::utils::Yes,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"NftClaims",
+						"PendingTreeDeletions",
+						[
+							220u8, 197u8, 136u8, 55u8, 21u8, 207u8, 73u8, 122u8, 16u8, 98u8, 45u8,
+							98u8, 43u8, 133u8, 12u8, 77u8, 253u8, 207u8, 139u8, 10u8, 215u8, 160u8,
+							247u8, 164u8, 186u8, 113u8, 47u8, 84u8, 139u8, 130u8, 228u8, 173u8,
+						],
+					)
+				}
+			}
+			pub mod credit_trees {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::core::primitive::u32;
+				}
+				pub type Output = runtime_types::indiv_support::credit_trees::NftClaimCreditTree;
+			}
+			pub mod next_expected_sequence {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = ::core::primitive::u64;
+			}
+			pub mod claimed_leaves {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::core::primitive::u32;
+				}
+				pub type Output = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+					::core::primitive::u8,
+				>;
+			}
+			pub mod collection_minters {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::core::primitive::u32;
+				}
+				pub type Output = runtime_types::indiv_pallet_nft_claims::types::CollectionMinter<
+					::subxt::utils::AccountId32,
+				>;
+			}
+			pub mod tree_expiries {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = [::core::primitive::u8; 4usize];
+					pub type Param1 = ::core::primitive::u32;
+				}
+				pub type Output = ();
+			}
+			pub mod pending_tree_deletions {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+					::core::primitive::u32,
+				>;
+			}
+		}
+		pub mod constants {
+			use super::runtime_types;
+			pub struct ConstantsApi;
+			impl ConstantsApi {
+				pub fn tree_ttl(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u64> {
+					::subxt::constants::StaticAddress::new_static(
+						"NftClaims",
+						"TreeTtl",
+						[
+							128u8, 214u8, 205u8, 242u8, 181u8, 142u8, 124u8, 231u8, 190u8, 146u8,
+							59u8, 226u8, 157u8, 101u8, 103u8, 117u8, 249u8, 65u8, 18u8, 191u8,
+							103u8, 119u8, 53u8, 85u8, 81u8, 96u8, 220u8, 42u8, 184u8, 239u8, 42u8,
+							246u8,
+						],
+					)
+				}
+				pub fn max_queued_tree_deletions(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"NftClaims",
+						"MaxQueuedTreeDeletions",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+				pub fn max_tree_deletions_per_message(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"NftClaims",
+						"MaxTreeDeletionsPerMessage",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+				pub fn game_chain_pallet_index(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u8> {
+					::subxt::constants::StaticAddress::new_static(
+						"NftClaims",
+						"GameChainPalletIndex",
+						[
+							141u8, 130u8, 11u8, 35u8, 226u8, 114u8, 92u8, 179u8, 168u8, 110u8,
+							28u8, 91u8, 221u8, 64u8, 4u8, 148u8, 201u8, 193u8, 185u8, 66u8, 226u8,
+							114u8, 97u8, 79u8, 62u8, 212u8, 202u8, 114u8, 237u8, 228u8, 183u8,
+							165u8,
+						],
+					)
+				}
+				pub fn max_trees_per_message(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"NftClaims",
+						"MaxTreesPerMessage",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+				pub fn max_proof_nodes(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"NftClaims",
+						"MaxProofNodes",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+				pub fn max_credits_per_tree(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"NftClaims",
+						"MaxCreditsPerTree",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+			}
+		}
 	}
 	pub mod members_subscriber {
 		use super::{root_mod, runtime_types};
@@ -50435,6 +51403,109 @@ pub mod api {
 					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
 				}
 			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CallAsMaintainer {
+				pub dest: call_as_maintainer::Dest,
+				pub data: call_as_maintainer::Data,
+				pub weight_limit: call_as_maintainer::WeightLimit,
+				#[codec(compact)]
+				pub deposit_limit: call_as_maintainer::DepositLimit,
+			}
+			pub mod call_as_maintainer {
+				use super::runtime_types;
+				pub type Dest = ::subxt::utils::H160;
+				pub type Data = ::subxt::alloc::vec::Vec<::core::primitive::u8>;
+				pub type WeightLimit = runtime_types::sp_weights::weight_v2::Weight;
+				pub type DepositLimit = ::core::primitive::u128;
+			}
+			impl CallAsMaintainer {
+				const PALLET_NAME: &'static str = "DotnsGateway";
+				const CALL_NAME: &'static str = "call_as_maintainer";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for CallAsMaintainer {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct SetLimits {
+				pub limits: set_limits::Limits,
+			}
+			pub mod set_limits {
+				use super::runtime_types;
+				pub type Limits = runtime_types::indiv_pallet_dotns_gateway::types::GatewayLimits;
+			}
+			impl SetLimits {
+				const PALLET_NAME: &'static str = "DotnsGateway";
+				const CALL_NAME: &'static str = "set_limits";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for SetLimits {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct AllowMaintainerCall {
+				pub dest: allow_maintainer_call::Dest,
+				pub selector: allow_maintainer_call::Selector,
+			}
+			pub mod allow_maintainer_call {
+				use super::runtime_types;
+				pub type Dest = ::subxt::utils::H160;
+				pub type Selector = [::core::primitive::u8; 4usize];
+			}
+			impl AllowMaintainerCall {
+				const PALLET_NAME: &'static str = "DotnsGateway";
+				const CALL_NAME: &'static str = "allow_maintainer_call";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for AllowMaintainerCall {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct DisallowMaintainerCall {
+				pub dest: disallow_maintainer_call::Dest,
+				pub selector: disallow_maintainer_call::Selector,
+			}
+			pub mod disallow_maintainer_call {
+				use super::runtime_types;
+				pub type Dest = ::subxt::utils::H160;
+				pub type Selector = [::core::primitive::u8; 4usize];
+			}
+			impl DisallowMaintainerCall {
+				const PALLET_NAME: &'static str = "DotnsGateway";
+				const CALL_NAME: &'static str = "disallow_maintainer_call";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for DisallowMaintainerCall {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
 			pub mod api {
 				pub struct TransactionApi;
 				impl TransactionApi {
@@ -50532,6 +51603,75 @@ pub mod api {
 								219u8, 66u8, 42u8, 128u8, 98u8, 73u8, 171u8, 91u8, 49u8, 105u8,
 								62u8, 253u8, 200u8, 82u8, 48u8, 68u8, 13u8, 197u8, 181u8, 100u8,
 								42u8, 85u8,
+							],
+						)
+					}
+					pub fn call_as_maintainer(
+						&self,
+						dest: super::call_as_maintainer::Dest,
+						data: super::call_as_maintainer::Data,
+						weight_limit: super::call_as_maintainer::WeightLimit,
+						deposit_limit: super::call_as_maintainer::DepositLimit,
+					) -> ::subxt::transactions::StaticPayload<super::CallAsMaintainer> {
+						::subxt::transactions::StaticPayload::new_static(
+							"DotnsGateway",
+							"call_as_maintainer",
+							super::CallAsMaintainer { dest, data, weight_limit, deposit_limit },
+							[
+								90u8, 103u8, 219u8, 194u8, 82u8, 107u8, 215u8, 31u8, 173u8, 60u8,
+								52u8, 157u8, 148u8, 207u8, 241u8, 238u8, 118u8, 117u8, 210u8,
+								130u8, 47u8, 173u8, 87u8, 168u8, 200u8, 144u8, 186u8, 254u8, 94u8,
+								136u8, 104u8, 169u8,
+							],
+						)
+					}
+					pub fn set_limits(
+						&self,
+						limits: super::set_limits::Limits,
+					) -> ::subxt::transactions::StaticPayload<super::SetLimits> {
+						::subxt::transactions::StaticPayload::new_static(
+							"DotnsGateway",
+							"set_limits",
+							super::SetLimits { limits },
+							[
+								42u8, 193u8, 113u8, 166u8, 41u8, 99u8, 243u8, 132u8, 45u8, 17u8,
+								186u8, 15u8, 63u8, 207u8, 129u8, 90u8, 142u8, 18u8, 91u8, 116u8,
+								119u8, 177u8, 213u8, 219u8, 214u8, 37u8, 214u8, 190u8, 177u8, 40u8,
+								108u8, 30u8,
+							],
+						)
+					}
+					pub fn allow_maintainer_call(
+						&self,
+						dest: super::allow_maintainer_call::Dest,
+						selector: super::allow_maintainer_call::Selector,
+					) -> ::subxt::transactions::StaticPayload<super::AllowMaintainerCall> {
+						::subxt::transactions::StaticPayload::new_static(
+							"DotnsGateway",
+							"allow_maintainer_call",
+							super::AllowMaintainerCall { dest, selector },
+							[
+								34u8, 223u8, 201u8, 98u8, 43u8, 44u8, 191u8, 225u8, 158u8, 32u8,
+								226u8, 217u8, 40u8, 94u8, 115u8, 174u8, 5u8, 182u8, 13u8, 251u8,
+								253u8, 195u8, 110u8, 69u8, 236u8, 199u8, 159u8, 24u8, 118u8, 234u8,
+								52u8, 149u8,
+							],
+						)
+					}
+					pub fn disallow_maintainer_call(
+						&self,
+						dest: super::disallow_maintainer_call::Dest,
+						selector: super::disallow_maintainer_call::Selector,
+					) -> ::subxt::transactions::StaticPayload<super::DisallowMaintainerCall> {
+						::subxt::transactions::StaticPayload::new_static(
+							"DotnsGateway",
+							"disallow_maintainer_call",
+							super::DisallowMaintainerCall { dest, selector },
+							[
+								242u8, 28u8, 134u8, 25u8, 46u8, 222u8, 160u8, 212u8, 130u8, 134u8,
+								115u8, 0u8, 136u8, 113u8, 253u8, 169u8, 31u8, 22u8, 235u8, 205u8,
+								207u8, 116u8, 92u8, 215u8, 8u8, 126u8, 30u8, 119u8, 25u8, 164u8,
+								131u8, 9u8,
 							],
 						)
 					}
@@ -50674,6 +51814,104 @@ pub mod api {
 					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
 				}
 			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct MaintainerCallExecuted {
+				pub dest: maintainer_call_executed::Dest,
+				pub selector: maintainer_call_executed::Selector,
+			}
+			pub mod maintainer_call_executed {
+				use super::runtime_types;
+				pub type Dest = ::subxt::utils::H160;
+				pub type Selector = [::core::primitive::u8; 4usize];
+			}
+			impl MaintainerCallExecuted {
+				const PALLET_NAME: &'static str = "DotnsGateway";
+				const EVENT_NAME: &'static str = "MaintainerCallExecuted";
+			}
+			impl ::subxt::events::DecodeAsEvent for MaintainerCallExecuted {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct MaintainerCallAllowed {
+				pub dest: maintainer_call_allowed::Dest,
+				pub selector: maintainer_call_allowed::Selector,
+			}
+			pub mod maintainer_call_allowed {
+				use super::runtime_types;
+				pub type Dest = ::subxt::utils::H160;
+				pub type Selector = [::core::primitive::u8; 4usize];
+			}
+			impl MaintainerCallAllowed {
+				const PALLET_NAME: &'static str = "DotnsGateway";
+				const EVENT_NAME: &'static str = "MaintainerCallAllowed";
+			}
+			impl ::subxt::events::DecodeAsEvent for MaintainerCallAllowed {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct MaintainerCallDisallowed {
+				pub dest: maintainer_call_disallowed::Dest,
+				pub selector: maintainer_call_disallowed::Selector,
+			}
+			pub mod maintainer_call_disallowed {
+				use super::runtime_types;
+				pub type Dest = ::subxt::utils::H160;
+				pub type Selector = [::core::primitive::u8; 4usize];
+			}
+			impl MaintainerCallDisallowed {
+				const PALLET_NAME: &'static str = "DotnsGateway";
+				const EVENT_NAME: &'static str = "MaintainerCallDisallowed";
+			}
+			impl ::subxt::events::DecodeAsEvent for MaintainerCallDisallowed {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct LimitsSet {
+				pub limits: limits_set::Limits,
+			}
+			pub mod limits_set {
+				use super::runtime_types;
+				pub type Limits = runtime_types::indiv_pallet_dotns_gateway::types::GatewayLimits;
+			}
+			impl LimitsSet {
+				const PALLET_NAME: &'static str = "DotnsGateway";
+				const EVENT_NAME: &'static str = "LimitsSet";
+			}
+			impl ::subxt::events::DecodeAsEvent for LimitsSet {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
 		}
 		pub mod storage {
 			use super::{root_mod, runtime_types};
@@ -50784,6 +52022,39 @@ pub mod api {
 						],
 					)
 				}
+				pub fn limits(
+					&self,
+				) -> ::subxt::storage::StaticAddress<(), limits::Output, ::subxt::utils::Yes> {
+					::subxt::storage::StaticAddress::new_static(
+						"DotnsGateway",
+						"Limits",
+						[
+							66u8, 152u8, 70u8, 223u8, 107u8, 67u8, 9u8, 34u8, 243u8, 49u8, 63u8,
+							124u8, 182u8, 175u8, 73u8, 197u8, 187u8, 29u8, 24u8, 46u8, 2u8, 152u8,
+							153u8, 9u8, 170u8, 71u8, 202u8, 87u8, 16u8, 17u8, 127u8, 76u8,
+						],
+					)
+				}
+				pub fn allowed_maintainer_calls(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(
+						allowed_maintainer_calls::input::Param0,
+						allowed_maintainer_calls::input::Param1,
+					),
+					allowed_maintainer_calls::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"DotnsGateway",
+						"AllowedMaintainerCalls",
+						[
+							205u8, 240u8, 234u8, 159u8, 13u8, 44u8, 28u8, 107u8, 26u8, 226u8, 97u8,
+							96u8, 173u8, 194u8, 4u8, 129u8, 23u8, 144u8, 194u8, 55u8, 40u8, 133u8,
+							153u8, 23u8, 148u8, 133u8, 248u8, 168u8, 247u8, 193u8, 49u8, 223u8,
+						],
+					)
+				}
 			}
 			pub mod alias_registration {
 				use super::{root_mod, runtime_types};
@@ -50834,51 +52105,82 @@ pub mod api {
 				}
 				pub type Output = ::subxt::utils::H160;
 			}
+			pub mod limits {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = runtime_types::indiv_pallet_dotns_gateway::types::GatewayLimits;
+			}
+			pub mod allowed_maintainer_calls {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::subxt::utils::H160;
+					pub type Param1 = [::core::primitive::u8; 4usize];
+				}
+				pub type Output = ();
+			}
 		}
 		pub mod constants {
 			use super::runtime_types;
 			pub struct ConstantsApi;
 			impl ConstantsApi {
-				pub fn max_contract_call_weight(
+				pub fn default_limits(
 					&self,
-				) -> ::subxt::constants::StaticAddress<runtime_types::sp_weights::weight_v2::Weight>
-				{
+				) -> ::subxt::constants::StaticAddress<
+					runtime_types::indiv_pallet_dotns_gateway::types::GatewayLimits,
+				> {
 					::subxt::constants::StaticAddress::new_static(
 						"DotnsGateway",
-						"MaxContractCallWeight",
+						"DefaultLimits",
 						[
-							149u8, 252u8, 129u8, 80u8, 169u8, 36u8, 79u8, 127u8, 240u8, 156u8,
-							56u8, 202u8, 219u8, 86u8, 5u8, 65u8, 245u8, 148u8, 138u8, 243u8, 210u8,
-							128u8, 234u8, 216u8, 240u8, 219u8, 123u8, 235u8, 21u8, 158u8, 237u8,
-							112u8,
+							0u8, 109u8, 242u8, 151u8, 251u8, 43u8, 117u8, 63u8, 208u8, 73u8, 215u8,
+							113u8, 145u8, 114u8, 183u8, 236u8, 38u8, 123u8, 156u8, 234u8, 7u8,
+							109u8, 81u8, 161u8, 143u8, 0u8, 74u8, 101u8, 103u8, 123u8, 99u8, 239u8,
 						],
 					)
 				}
-				pub fn max_validity_seconds(
+				pub fn min_limits(
 					&self,
-				) -> ::subxt::constants::StaticAddress<::core::primitive::u64> {
+				) -> ::subxt::constants::StaticAddress<
+					runtime_types::indiv_pallet_dotns_gateway::types::GatewayLimits,
+				> {
 					::subxt::constants::StaticAddress::new_static(
 						"DotnsGateway",
-						"MaxValiditySeconds",
+						"MinLimits",
 						[
-							128u8, 214u8, 205u8, 242u8, 181u8, 142u8, 124u8, 231u8, 190u8, 146u8,
-							59u8, 226u8, 157u8, 101u8, 103u8, 117u8, 249u8, 65u8, 18u8, 191u8,
-							103u8, 119u8, 53u8, 85u8, 81u8, 96u8, 220u8, 42u8, 184u8, 239u8, 42u8,
-							246u8,
+							0u8, 109u8, 242u8, 151u8, 251u8, 43u8, 117u8, 63u8, 208u8, 73u8, 215u8,
+							113u8, 145u8, 114u8, 183u8, 236u8, 38u8, 123u8, 156u8, 234u8, 7u8,
+							109u8, 81u8, 161u8, 143u8, 0u8, 74u8, 101u8, 103u8, 123u8, 99u8, 239u8,
 						],
 					)
 				}
-				pub fn max_future_skew_seconds(
+				pub fn max_limits(
 					&self,
-				) -> ::subxt::constants::StaticAddress<::core::primitive::u64> {
+				) -> ::subxt::constants::StaticAddress<
+					runtime_types::indiv_pallet_dotns_gateway::types::GatewayLimits,
+				> {
 					::subxt::constants::StaticAddress::new_static(
 						"DotnsGateway",
-						"MaxFutureSkewSeconds",
+						"MaxLimits",
 						[
-							128u8, 214u8, 205u8, 242u8, 181u8, 142u8, 124u8, 231u8, 190u8, 146u8,
-							59u8, 226u8, 157u8, 101u8, 103u8, 117u8, 249u8, 65u8, 18u8, 191u8,
-							103u8, 119u8, 53u8, 85u8, 81u8, 96u8, 220u8, 42u8, 184u8, 239u8, 42u8,
-							246u8,
+							0u8, 109u8, 242u8, 151u8, 251u8, 43u8, 117u8, 63u8, 208u8, 73u8, 215u8,
+							113u8, 145u8, 114u8, 183u8, 236u8, 38u8, 123u8, 156u8, 234u8, 7u8,
+							109u8, 81u8, 161u8, 143u8, 0u8, 74u8, 101u8, 103u8, 123u8, 99u8, 239u8,
+						],
+					)
+				}
+				pub fn pallet_id(
+					&self,
+				) -> ::subxt::constants::StaticAddress<runtime_types::frame_support::PalletId> {
+					::subxt::constants::StaticAddress::new_static(
+						"DotnsGateway",
+						"PalletId",
+						[
+							56u8, 243u8, 53u8, 83u8, 154u8, 179u8, 170u8, 80u8, 133u8, 173u8, 61u8,
+							161u8, 47u8, 225u8, 146u8, 21u8, 50u8, 229u8, 248u8, 27u8, 104u8, 58u8,
+							129u8, 197u8, 102u8, 160u8, 168u8, 205u8, 154u8, 42u8, 217u8, 53u8,
 						],
 					)
 				}
@@ -50893,6 +52195,20 @@ pub mod api {
 							43u8, 242u8, 93u8, 228u8, 218u8, 147u8, 245u8, 131u8, 195u8, 193u8,
 							190u8, 19u8, 94u8, 249u8, 211u8, 185u8, 10u8, 205u8, 126u8, 66u8,
 							104u8,
+						],
+					)
+				}
+				pub fn maintainer_account(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::subxt::utils::AccountId32> {
+					::subxt::constants::StaticAddress::new_static(
+						"DotnsGateway",
+						"MaintainerAccount",
+						[
+							115u8, 233u8, 13u8, 223u8, 88u8, 20u8, 202u8, 139u8, 153u8, 28u8,
+							155u8, 157u8, 224u8, 66u8, 3u8, 250u8, 23u8, 53u8, 88u8, 168u8, 211u8,
+							204u8, 122u8, 166u8, 248u8, 23u8, 174u8, 225u8, 99u8, 108u8, 89u8,
+							135u8,
 						],
 					)
 				}
@@ -51130,6 +52446,1623 @@ pub mod api {
 				pub type Output = runtime_types::bounded_collections::bounded_vec::BoundedVec<
 					::core::primitive::u8,
 				>;
+			}
+		}
+	}
+	pub mod scarcity {
+		use super::{root_mod, runtime_types};
+		pub type Error = runtime_types::indiv_pallet_scarcity::pallet::Error;
+		pub type Call = runtime_types::indiv_pallet_scarcity::pallet::Call;
+		pub mod calls {
+			use super::{root_mod, runtime_types};
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CreateCollection;
+			impl CreateCollection {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const CALL_NAME: &'static str = "create_collection";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for CreateCollection {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct DefineItem {
+				pub collection: define_item::Collection,
+				pub transferability: define_item::Transferability,
+				pub metadata: define_item::Metadata,
+			}
+			pub mod define_item {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+				pub type Transferability =
+					runtime_types::indiv_pallet_scarcity::pallet::Transferability;
+				pub type Metadata = ::subxt::alloc::vec::Vec<(
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+				)>;
+			}
+			impl DefineItem {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const CALL_NAME: &'static str = "define_item";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for DefineItem {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct Mint {
+				pub collection: mint::Collection,
+				pub item: mint::Item,
+				pub to: mint::To,
+				pub metadata: mint::Metadata,
+			}
+			pub mod mint {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+				pub type Item = ::core::primitive::u32;
+				pub type To = ::subxt::utils::AccountId32;
+				pub type Metadata = ::subxt::alloc::vec::Vec<(
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+				)>;
+			}
+			impl Mint {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const CALL_NAME: &'static str = "mint";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for Mint {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct Transfer {
+				pub to: transfer::To,
+			}
+			pub mod transfer {
+				use super::runtime_types;
+				pub type To = ::subxt::utils::AccountId32;
+			}
+			impl Transfer {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const CALL_NAME: &'static str = "transfer";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for Transfer {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct Burn;
+			impl Burn {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const CALL_NAME: &'static str = "burn";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for Burn {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct NominateCollectionOwner {
+				pub collection: nominate_collection_owner::Collection,
+				pub pending_owner: nominate_collection_owner::PendingOwner,
+			}
+			pub mod nominate_collection_owner {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+				pub type PendingOwner = ::core::option::Option<::subxt::utils::AccountId32>;
+			}
+			impl NominateCollectionOwner {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const CALL_NAME: &'static str = "nominate_collection_owner";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for NominateCollectionOwner {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct SetCollectionMetadata {
+				pub collection: set_collection_metadata::Collection,
+				pub key: set_collection_metadata::Key,
+				pub value: set_collection_metadata::Value,
+			}
+			pub mod set_collection_metadata {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+				pub type Key = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+					::core::primitive::u8,
+				>;
+				pub type Value = ::core::option::Option<
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+				>;
+			}
+			impl SetCollectionMetadata {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const CALL_NAME: &'static str = "set_collection_metadata";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for SetCollectionMetadata {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct SetItemMetadata {
+				pub collection: set_item_metadata::Collection,
+				pub item: set_item_metadata::Item,
+				pub key: set_item_metadata::Key,
+				pub value: set_item_metadata::Value,
+			}
+			pub mod set_item_metadata {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+				pub type Item = ::core::primitive::u32;
+				pub type Key = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+					::core::primitive::u8,
+				>;
+				pub type Value = ::core::option::Option<
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+				>;
+			}
+			impl SetItemMetadata {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const CALL_NAME: &'static str = "set_item_metadata";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for SetItemMetadata {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct ClaimCollectionOwnership {
+				pub collection: claim_collection_ownership::Collection,
+			}
+			pub mod claim_collection_ownership {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+			}
+			impl ClaimCollectionOwnership {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const CALL_NAME: &'static str = "claim_collection_ownership";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for ClaimCollectionOwnership {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct SetInstanceMetadata {
+				pub instance: set_instance_metadata::Instance,
+				pub key: set_instance_metadata::Key,
+				pub value: set_instance_metadata::Value,
+			}
+			pub mod set_instance_metadata {
+				use super::runtime_types;
+				pub type Instance = ::core::primitive::u64;
+				pub type Key = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+					::core::primitive::u8,
+				>;
+				pub type Value = ::core::option::Option<
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+				>;
+			}
+			impl SetInstanceMetadata {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const CALL_NAME: &'static str = "set_instance_metadata";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for SetInstanceMetadata {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct ForceBurn {
+				pub instance: force_burn::Instance,
+			}
+			pub mod force_burn {
+				use super::runtime_types;
+				pub type Instance = ::core::primitive::u64;
+			}
+			impl ForceBurn {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const CALL_NAME: &'static str = "force_burn";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for ForceBurn {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct DeleteItem {
+				pub collection: delete_item::Collection,
+				pub item: delete_item::Item,
+			}
+			pub mod delete_item {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+				pub type Item = ::core::primitive::u32;
+			}
+			impl DeleteItem {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const CALL_NAME: &'static str = "delete_item";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for DeleteItem {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct DeleteCollection {
+				pub collection: delete_collection::Collection,
+			}
+			pub mod delete_collection {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+			}
+			impl DeleteCollection {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const CALL_NAME: &'static str = "delete_collection";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for DeleteCollection {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct ForceTransfer {
+				pub instance: force_transfer::Instance,
+				pub to: force_transfer::To,
+			}
+			pub mod force_transfer {
+				use super::runtime_types;
+				pub type Instance = ::core::primitive::u64;
+				pub type To = ::subxt::utils::AccountId32;
+			}
+			impl ForceTransfer {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const CALL_NAME: &'static str = "force_transfer";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for ForceTransfer {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct TransferByHolder {
+				pub instance: transfer_by_holder::Instance,
+				pub to: transfer_by_holder::To,
+			}
+			pub mod transfer_by_holder {
+				use super::runtime_types;
+				pub type Instance = ::core::primitive::u64;
+				pub type To = ::subxt::utils::AccountId32;
+			}
+			impl TransferByHolder {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const CALL_NAME: &'static str = "transfer_by_holder";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for TransferByHolder {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
+			pub mod api {
+				pub struct TransactionApi;
+				impl TransactionApi {
+					pub fn create_collection(
+						&self,
+					) -> ::subxt::transactions::StaticPayload<super::CreateCollection> {
+						::subxt::transactions::StaticPayload::new_static(
+							"Scarcity",
+							"create_collection",
+							super::CreateCollection {},
+							[
+								89u8, 106u8, 138u8, 84u8, 143u8, 99u8, 248u8, 9u8, 122u8, 3u8,
+								57u8, 122u8, 211u8, 205u8, 138u8, 81u8, 236u8, 63u8, 179u8, 172u8,
+								76u8, 198u8, 47u8, 148u8, 220u8, 113u8, 79u8, 172u8, 5u8, 10u8,
+								247u8, 76u8,
+							],
+						)
+					}
+					pub fn define_item(
+						&self,
+						collection: super::define_item::Collection,
+						transferability: super::define_item::Transferability,
+						metadata: super::define_item::Metadata,
+					) -> ::subxt::transactions::StaticPayload<super::DefineItem> {
+						::subxt::transactions::StaticPayload::new_static(
+							"Scarcity",
+							"define_item",
+							super::DefineItem { collection, transferability, metadata },
+							[
+								79u8, 238u8, 130u8, 53u8, 233u8, 22u8, 155u8, 83u8, 243u8, 230u8,
+								99u8, 208u8, 185u8, 133u8, 22u8, 30u8, 45u8, 208u8, 190u8, 103u8,
+								240u8, 181u8, 145u8, 76u8, 167u8, 224u8, 185u8, 71u8, 5u8, 165u8,
+								93u8, 120u8,
+							],
+						)
+					}
+					pub fn mint(
+						&self,
+						collection: super::mint::Collection,
+						item: super::mint::Item,
+						to: super::mint::To,
+						metadata: super::mint::Metadata,
+					) -> ::subxt::transactions::StaticPayload<super::Mint> {
+						::subxt::transactions::StaticPayload::new_static(
+							"Scarcity",
+							"mint",
+							super::Mint { collection, item, to, metadata },
+							[
+								98u8, 55u8, 80u8, 252u8, 147u8, 160u8, 63u8, 145u8, 14u8, 54u8,
+								182u8, 151u8, 73u8, 184u8, 153u8, 135u8, 79u8, 100u8, 247u8, 254u8,
+								189u8, 31u8, 168u8, 24u8, 185u8, 67u8, 72u8, 162u8, 209u8, 26u8,
+								12u8, 63u8,
+							],
+						)
+					}
+					pub fn transfer(
+						&self,
+						to: super::transfer::To,
+					) -> ::subxt::transactions::StaticPayload<super::Transfer> {
+						::subxt::transactions::StaticPayload::new_static(
+							"Scarcity",
+							"transfer",
+							super::Transfer { to },
+							[
+								32u8, 65u8, 154u8, 170u8, 89u8, 30u8, 139u8, 61u8, 86u8, 168u8,
+								119u8, 111u8, 200u8, 166u8, 165u8, 99u8, 204u8, 141u8, 194u8,
+								108u8, 114u8, 140u8, 216u8, 249u8, 122u8, 175u8, 98u8, 112u8,
+								130u8, 175u8, 176u8, 150u8,
+							],
+						)
+					}
+					pub fn burn(&self) -> ::subxt::transactions::StaticPayload<super::Burn> {
+						::subxt::transactions::StaticPayload::new_static(
+							"Scarcity",
+							"burn",
+							super::Burn {},
+							[
+								159u8, 65u8, 78u8, 232u8, 81u8, 157u8, 177u8, 17u8, 128u8, 145u8,
+								231u8, 67u8, 115u8, 133u8, 43u8, 28u8, 32u8, 123u8, 195u8, 79u8,
+								200u8, 169u8, 14u8, 52u8, 71u8, 195u8, 77u8, 106u8, 134u8, 215u8,
+								248u8, 112u8,
+							],
+						)
+					}
+					pub fn nominate_collection_owner(
+						&self,
+						collection: super::nominate_collection_owner::Collection,
+						pending_owner: super::nominate_collection_owner::PendingOwner,
+					) -> ::subxt::transactions::StaticPayload<super::NominateCollectionOwner> {
+						::subxt::transactions::StaticPayload::new_static(
+							"Scarcity",
+							"nominate_collection_owner",
+							super::NominateCollectionOwner { collection, pending_owner },
+							[
+								224u8, 10u8, 125u8, 90u8, 154u8, 246u8, 192u8, 67u8, 138u8, 134u8,
+								14u8, 86u8, 35u8, 96u8, 215u8, 203u8, 217u8, 243u8, 124u8, 157u8,
+								130u8, 67u8, 95u8, 171u8, 43u8, 22u8, 58u8, 216u8, 105u8, 234u8,
+								142u8, 142u8,
+							],
+						)
+					}
+					pub fn set_collection_metadata(
+						&self,
+						collection: super::set_collection_metadata::Collection,
+						key: super::set_collection_metadata::Key,
+						value: super::set_collection_metadata::Value,
+					) -> ::subxt::transactions::StaticPayload<super::SetCollectionMetadata> {
+						::subxt::transactions::StaticPayload::new_static(
+							"Scarcity",
+							"set_collection_metadata",
+							super::SetCollectionMetadata { collection, key, value },
+							[
+								119u8, 95u8, 95u8, 194u8, 90u8, 165u8, 134u8, 226u8, 32u8, 226u8,
+								16u8, 218u8, 119u8, 53u8, 199u8, 14u8, 122u8, 192u8, 229u8, 157u8,
+								10u8, 187u8, 245u8, 145u8, 17u8, 217u8, 14u8, 26u8, 130u8, 93u8,
+								98u8, 103u8,
+							],
+						)
+					}
+					pub fn set_item_metadata(
+						&self,
+						collection: super::set_item_metadata::Collection,
+						item: super::set_item_metadata::Item,
+						key: super::set_item_metadata::Key,
+						value: super::set_item_metadata::Value,
+					) -> ::subxt::transactions::StaticPayload<super::SetItemMetadata> {
+						::subxt::transactions::StaticPayload::new_static(
+							"Scarcity",
+							"set_item_metadata",
+							super::SetItemMetadata { collection, item, key, value },
+							[
+								251u8, 135u8, 145u8, 28u8, 249u8, 25u8, 74u8, 109u8, 3u8, 198u8,
+								186u8, 232u8, 245u8, 135u8, 100u8, 62u8, 118u8, 15u8, 102u8, 143u8,
+								34u8, 35u8, 164u8, 193u8, 172u8, 192u8, 166u8, 98u8, 247u8, 244u8,
+								42u8, 154u8,
+							],
+						)
+					}
+					pub fn claim_collection_ownership(
+						&self,
+						collection: super::claim_collection_ownership::Collection,
+					) -> ::subxt::transactions::StaticPayload<super::ClaimCollectionOwnership>
+					{
+						::subxt::transactions::StaticPayload::new_static(
+							"Scarcity",
+							"claim_collection_ownership",
+							super::ClaimCollectionOwnership { collection },
+							[
+								76u8, 168u8, 252u8, 93u8, 206u8, 176u8, 217u8, 237u8, 43u8, 26u8,
+								210u8, 18u8, 93u8, 83u8, 76u8, 212u8, 44u8, 14u8, 255u8, 38u8, 0u8,
+								68u8, 156u8, 65u8, 38u8, 77u8, 140u8, 97u8, 165u8, 53u8, 80u8,
+								118u8,
+							],
+						)
+					}
+					pub fn set_instance_metadata(
+						&self,
+						instance: super::set_instance_metadata::Instance,
+						key: super::set_instance_metadata::Key,
+						value: super::set_instance_metadata::Value,
+					) -> ::subxt::transactions::StaticPayload<super::SetInstanceMetadata> {
+						::subxt::transactions::StaticPayload::new_static(
+							"Scarcity",
+							"set_instance_metadata",
+							super::SetInstanceMetadata { instance, key, value },
+							[
+								248u8, 77u8, 113u8, 242u8, 68u8, 77u8, 38u8, 214u8, 240u8, 177u8,
+								131u8, 81u8, 252u8, 56u8, 191u8, 27u8, 16u8, 3u8, 195u8, 209u8,
+								145u8, 203u8, 180u8, 6u8, 166u8, 37u8, 182u8, 165u8, 222u8, 249u8,
+								113u8, 163u8,
+							],
+						)
+					}
+					pub fn force_burn(
+						&self,
+						instance: super::force_burn::Instance,
+					) -> ::subxt::transactions::StaticPayload<super::ForceBurn> {
+						::subxt::transactions::StaticPayload::new_static(
+							"Scarcity",
+							"force_burn",
+							super::ForceBurn { instance },
+							[
+								167u8, 142u8, 229u8, 250u8, 223u8, 227u8, 65u8, 84u8, 149u8, 200u8,
+								130u8, 163u8, 146u8, 141u8, 123u8, 229u8, 113u8, 154u8, 88u8, 28u8,
+								150u8, 118u8, 147u8, 178u8, 16u8, 127u8, 240u8, 160u8, 219u8, 42u8,
+								158u8, 12u8,
+							],
+						)
+					}
+					pub fn delete_item(
+						&self,
+						collection: super::delete_item::Collection,
+						item: super::delete_item::Item,
+					) -> ::subxt::transactions::StaticPayload<super::DeleteItem> {
+						::subxt::transactions::StaticPayload::new_static(
+							"Scarcity",
+							"delete_item",
+							super::DeleteItem { collection, item },
+							[
+								143u8, 40u8, 116u8, 255u8, 35u8, 107u8, 35u8, 122u8, 60u8, 48u8,
+								36u8, 36u8, 138u8, 144u8, 189u8, 143u8, 12u8, 182u8, 214u8, 191u8,
+								138u8, 134u8, 215u8, 8u8, 115u8, 144u8, 176u8, 62u8, 60u8, 142u8,
+								203u8, 127u8,
+							],
+						)
+					}
+					pub fn delete_collection(
+						&self,
+						collection: super::delete_collection::Collection,
+					) -> ::subxt::transactions::StaticPayload<super::DeleteCollection> {
+						::subxt::transactions::StaticPayload::new_static(
+							"Scarcity",
+							"delete_collection",
+							super::DeleteCollection { collection },
+							[
+								154u8, 165u8, 155u8, 143u8, 19u8, 179u8, 178u8, 192u8, 46u8, 23u8,
+								233u8, 17u8, 26u8, 184u8, 63u8, 130u8, 193u8, 214u8, 7u8, 103u8,
+								143u8, 87u8, 52u8, 20u8, 133u8, 138u8, 171u8, 33u8, 126u8, 33u8,
+								206u8, 24u8,
+							],
+						)
+					}
+					pub fn force_transfer(
+						&self,
+						instance: super::force_transfer::Instance,
+						to: super::force_transfer::To,
+					) -> ::subxt::transactions::StaticPayload<super::ForceTransfer> {
+						::subxt::transactions::StaticPayload::new_static(
+							"Scarcity",
+							"force_transfer",
+							super::ForceTransfer { instance, to },
+							[
+								91u8, 89u8, 64u8, 97u8, 82u8, 75u8, 74u8, 101u8, 24u8, 252u8, 23u8,
+								80u8, 247u8, 33u8, 228u8, 239u8, 56u8, 199u8, 171u8, 149u8, 125u8,
+								124u8, 253u8, 192u8, 36u8, 18u8, 198u8, 80u8, 95u8, 39u8, 162u8,
+								101u8,
+							],
+						)
+					}
+					pub fn transfer_by_holder(
+						&self,
+						instance: super::transfer_by_holder::Instance,
+						to: super::transfer_by_holder::To,
+					) -> ::subxt::transactions::StaticPayload<super::TransferByHolder> {
+						::subxt::transactions::StaticPayload::new_static(
+							"Scarcity",
+							"transfer_by_holder",
+							super::TransferByHolder { instance, to },
+							[
+								92u8, 134u8, 75u8, 255u8, 198u8, 144u8, 199u8, 145u8, 127u8, 68u8,
+								155u8, 125u8, 96u8, 233u8, 89u8, 147u8, 151u8, 146u8, 51u8, 62u8,
+								157u8, 157u8, 151u8, 47u8, 7u8, 8u8, 32u8, 252u8, 85u8, 237u8,
+								238u8, 215u8,
+							],
+						)
+					}
+				}
+			}
+		}
+		pub type Event = runtime_types::indiv_pallet_scarcity::pallet::Event;
+		pub mod events {
+			use super::runtime_types;
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CollectionCreated {
+				pub collection: collection_created::Collection,
+				pub owner: collection_created::Owner,
+			}
+			pub mod collection_created {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+				pub type Owner = ::subxt::utils::AccountId32;
+			}
+			impl CollectionCreated {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const EVENT_NAME: &'static str = "CollectionCreated";
+			}
+			impl ::subxt::events::DecodeAsEvent for CollectionCreated {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CollectionOwnerNominated {
+				pub collection: collection_owner_nominated::Collection,
+				pub pending_owner: collection_owner_nominated::PendingOwner,
+			}
+			pub mod collection_owner_nominated {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+				pub type PendingOwner = ::core::option::Option<::subxt::utils::AccountId32>;
+			}
+			impl CollectionOwnerNominated {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const EVENT_NAME: &'static str = "CollectionOwnerNominated";
+			}
+			impl ::subxt::events::DecodeAsEvent for CollectionOwnerNominated {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CollectionOwnerChanged {
+				pub collection: collection_owner_changed::Collection,
+				pub old_owner: collection_owner_changed::OldOwner,
+				pub new_owner: collection_owner_changed::NewOwner,
+			}
+			pub mod collection_owner_changed {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+				pub type OldOwner = ::subxt::utils::AccountId32;
+				pub type NewOwner = ::subxt::utils::AccountId32;
+			}
+			impl CollectionOwnerChanged {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const EVENT_NAME: &'static str = "CollectionOwnerChanged";
+			}
+			impl ::subxt::events::DecodeAsEvent for CollectionOwnerChanged {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CollectionDeleted {
+				pub collection: collection_deleted::Collection,
+			}
+			pub mod collection_deleted {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+			}
+			impl CollectionDeleted {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const EVENT_NAME: &'static str = "CollectionDeleted";
+			}
+			impl ::subxt::events::DecodeAsEvent for CollectionDeleted {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct ItemDefined {
+				pub collection: item_defined::Collection,
+				pub item: item_defined::Item,
+			}
+			pub mod item_defined {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+				pub type Item = ::core::primitive::u32;
+			}
+			impl ItemDefined {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const EVENT_NAME: &'static str = "ItemDefined";
+			}
+			impl ::subxt::events::DecodeAsEvent for ItemDefined {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct ItemDeleted {
+				pub collection: item_deleted::Collection,
+				pub item: item_deleted::Item,
+			}
+			pub mod item_deleted {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+				pub type Item = ::core::primitive::u32;
+			}
+			impl ItemDeleted {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const EVENT_NAME: &'static str = "ItemDeleted";
+			}
+			impl ::subxt::events::DecodeAsEvent for ItemDeleted {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct Minted {
+				pub instance: minted::Instance,
+				pub collection: minted::Collection,
+				pub item: minted::Item,
+				pub owner: minted::Owner,
+			}
+			pub mod minted {
+				use super::runtime_types;
+				pub type Instance = ::core::primitive::u64;
+				pub type Collection = ::core::primitive::u32;
+				pub type Item = ::core::primitive::u32;
+				pub type Owner = ::subxt::utils::AccountId32;
+			}
+			impl Minted {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const EVENT_NAME: &'static str = "Minted";
+			}
+			impl ::subxt::events::DecodeAsEvent for Minted {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct Transferred {
+				pub instance: transferred::Instance,
+				pub collection: transferred::Collection,
+				pub from: transferred::From,
+				pub to: transferred::To,
+			}
+			pub mod transferred {
+				use super::runtime_types;
+				pub type Instance = ::core::primitive::u64;
+				pub type Collection = ::core::primitive::u32;
+				pub type From = ::subxt::utils::AccountId32;
+				pub type To = ::subxt::utils::AccountId32;
+			}
+			impl Transferred {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const EVENT_NAME: &'static str = "Transferred";
+			}
+			impl ::subxt::events::DecodeAsEvent for Transferred {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct ForceTransferred {
+				pub instance: force_transferred::Instance,
+				pub collection: force_transferred::Collection,
+				pub from: force_transferred::From,
+				pub to: force_transferred::To,
+			}
+			pub mod force_transferred {
+				use super::runtime_types;
+				pub type Instance = ::core::primitive::u64;
+				pub type Collection = ::core::primitive::u32;
+				pub type From = ::subxt::utils::AccountId32;
+				pub type To = ::subxt::utils::AccountId32;
+			}
+			impl ForceTransferred {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const EVENT_NAME: &'static str = "ForceTransferred";
+			}
+			impl ::subxt::events::DecodeAsEvent for ForceTransferred {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct Burned {
+				pub instance: burned::Instance,
+				pub collection: burned::Collection,
+				pub owner: burned::Owner,
+			}
+			pub mod burned {
+				use super::runtime_types;
+				pub type Instance = ::core::primitive::u64;
+				pub type Collection = ::core::primitive::u32;
+				pub type Owner = ::subxt::utils::AccountId32;
+			}
+			impl Burned {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const EVENT_NAME: &'static str = "Burned";
+			}
+			impl ::subxt::events::DecodeAsEvent for Burned {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CollectionMetadataSet {
+				pub collection: collection_metadata_set::Collection,
+				pub key: collection_metadata_set::Key,
+			}
+			pub mod collection_metadata_set {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+				pub type Key = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+					::core::primitive::u8,
+				>;
+			}
+			impl CollectionMetadataSet {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const EVENT_NAME: &'static str = "CollectionMetadataSet";
+			}
+			impl ::subxt::events::DecodeAsEvent for CollectionMetadataSet {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct CollectionMetadataRemoved {
+				pub collection: collection_metadata_removed::Collection,
+				pub key: collection_metadata_removed::Key,
+			}
+			pub mod collection_metadata_removed {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+				pub type Key = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+					::core::primitive::u8,
+				>;
+			}
+			impl CollectionMetadataRemoved {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const EVENT_NAME: &'static str = "CollectionMetadataRemoved";
+			}
+			impl ::subxt::events::DecodeAsEvent for CollectionMetadataRemoved {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct ItemMetadataSet {
+				pub collection: item_metadata_set::Collection,
+				pub item: item_metadata_set::Item,
+				pub key: item_metadata_set::Key,
+			}
+			pub mod item_metadata_set {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+				pub type Item = ::core::primitive::u32;
+				pub type Key = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+					::core::primitive::u8,
+				>;
+			}
+			impl ItemMetadataSet {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const EVENT_NAME: &'static str = "ItemMetadataSet";
+			}
+			impl ::subxt::events::DecodeAsEvent for ItemMetadataSet {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct ItemMetadataRemoved {
+				pub collection: item_metadata_removed::Collection,
+				pub item: item_metadata_removed::Item,
+				pub key: item_metadata_removed::Key,
+			}
+			pub mod item_metadata_removed {
+				use super::runtime_types;
+				pub type Collection = ::core::primitive::u32;
+				pub type Item = ::core::primitive::u32;
+				pub type Key = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+					::core::primitive::u8,
+				>;
+			}
+			impl ItemMetadataRemoved {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const EVENT_NAME: &'static str = "ItemMetadataRemoved";
+			}
+			impl ::subxt::events::DecodeAsEvent for ItemMetadataRemoved {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct InstanceMetadataSet {
+				pub instance: instance_metadata_set::Instance,
+				pub key: instance_metadata_set::Key,
+			}
+			pub mod instance_metadata_set {
+				use super::runtime_types;
+				pub type Instance = ::core::primitive::u64;
+				pub type Key = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+					::core::primitive::u8,
+				>;
+			}
+			impl InstanceMetadataSet {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const EVENT_NAME: &'static str = "InstanceMetadataSet";
+			}
+			impl ::subxt::events::DecodeAsEvent for InstanceMetadataSet {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct InstanceMetadataRemoved {
+				pub instance: instance_metadata_removed::Instance,
+				pub key: instance_metadata_removed::Key,
+			}
+			pub mod instance_metadata_removed {
+				use super::runtime_types;
+				pub type Instance = ::core::primitive::u64;
+				pub type Key = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+					::core::primitive::u8,
+				>;
+			}
+			impl InstanceMetadataRemoved {
+				const PALLET_NAME: &'static str = "Scarcity";
+				const EVENT_NAME: &'static str = "InstanceMetadataRemoved";
+			}
+			impl ::subxt::events::DecodeAsEvent for InstanceMetadataRemoved {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+		}
+		pub mod storage {
+			use super::{root_mod, runtime_types};
+			pub struct StorageApi;
+			impl StorageApi {
+				pub fn next_collection_id(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(),
+					next_collection_id::Output,
+					::subxt::utils::Yes,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Scarcity",
+						"NextCollectionId",
+						[
+							13u8, 210u8, 234u8, 221u8, 39u8, 88u8, 209u8, 255u8, 113u8, 102u8,
+							17u8, 174u8, 144u8, 234u8, 148u8, 245u8, 199u8, 157u8, 204u8, 243u8,
+							41u8, 178u8, 127u8, 204u8, 58u8, 210u8, 217u8, 136u8, 161u8, 152u8,
+							250u8, 194u8,
+						],
+					)
+				}
+				pub fn collections(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(collections::input::Param0,),
+					collections::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Scarcity",
+						"Collections",
+						[
+							19u8, 226u8, 170u8, 228u8, 125u8, 35u8, 141u8, 195u8, 13u8, 90u8, 22u8,
+							85u8, 38u8, 247u8, 159u8, 254u8, 117u8, 211u8, 180u8, 166u8, 230u8,
+							24u8, 188u8, 82u8, 230u8, 162u8, 85u8, 11u8, 23u8, 5u8, 165u8, 193u8,
+						],
+					)
+				}
+				pub fn item_defs(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(item_defs::input::Param0, item_defs::input::Param1),
+					item_defs::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Scarcity",
+						"ItemDefs",
+						[
+							153u8, 86u8, 241u8, 221u8, 11u8, 162u8, 226u8, 225u8, 82u8, 242u8,
+							219u8, 73u8, 17u8, 125u8, 138u8, 51u8, 34u8, 58u8, 235u8, 160u8, 184u8,
+							82u8, 83u8, 10u8, 148u8, 245u8, 128u8, 25u8, 97u8, 240u8, 194u8, 92u8,
+						],
+					)
+				}
+				pub fn collection_metadata(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(collection_metadata::input::Param0, collection_metadata::input::Param1),
+					collection_metadata::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Scarcity",
+						"CollectionMetadata",
+						[
+							152u8, 234u8, 108u8, 91u8, 2u8, 253u8, 44u8, 197u8, 204u8, 17u8, 226u8,
+							32u8, 237u8, 220u8, 152u8, 25u8, 87u8, 22u8, 63u8, 180u8, 50u8, 242u8,
+							185u8, 38u8, 178u8, 90u8, 201u8, 253u8, 9u8, 54u8, 16u8, 6u8,
+						],
+					)
+				}
+				pub fn item_metadata(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(
+						item_metadata::input::Param0,
+						item_metadata::input::Param1,
+						item_metadata::input::Param2,
+					),
+					item_metadata::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Scarcity",
+						"ItemMetadata",
+						[
+							194u8, 243u8, 89u8, 233u8, 155u8, 240u8, 5u8, 191u8, 191u8, 61u8, 89u8,
+							241u8, 145u8, 29u8, 18u8, 43u8, 139u8, 189u8, 210u8, 153u8, 143u8,
+							160u8, 68u8, 119u8, 47u8, 151u8, 100u8, 240u8, 91u8, 60u8, 159u8,
+							245u8,
+						],
+					)
+				}
+				pub fn next_instance_id(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(),
+					next_instance_id::Output,
+					::subxt::utils::Yes,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Scarcity",
+						"NextInstanceId",
+						[
+							138u8, 88u8, 67u8, 95u8, 83u8, 192u8, 189u8, 177u8, 221u8, 237u8,
+							186u8, 195u8, 187u8, 211u8, 237u8, 128u8, 141u8, 22u8, 242u8, 136u8,
+							143u8, 113u8, 162u8, 25u8, 18u8, 76u8, 1u8, 148u8, 212u8, 66u8, 18u8,
+							104u8,
+						],
+					)
+				}
+				pub fn nfts_by_owner(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(nfts_by_owner::input::Param0,),
+					nfts_by_owner::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Scarcity",
+						"NftsByOwner",
+						[
+							41u8, 29u8, 210u8, 147u8, 205u8, 171u8, 77u8, 140u8, 22u8, 149u8,
+							242u8, 32u8, 215u8, 23u8, 204u8, 29u8, 190u8, 55u8, 68u8, 147u8, 152u8,
+							231u8, 243u8, 226u8, 248u8, 172u8, 198u8, 55u8, 118u8, 55u8, 158u8,
+							160u8,
+						],
+					)
+				}
+				pub fn instances(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(instances::input::Param0,),
+					instances::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Scarcity",
+						"Instances",
+						[
+							112u8, 247u8, 220u8, 80u8, 87u8, 80u8, 89u8, 61u8, 169u8, 106u8, 234u8,
+							246u8, 110u8, 227u8, 143u8, 70u8, 128u8, 196u8, 6u8, 190u8, 33u8, 3u8,
+							255u8, 77u8, 219u8, 72u8, 235u8, 210u8, 95u8, 185u8, 222u8, 36u8,
+						],
+					)
+				}
+				pub fn contract_nfts(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(
+						contract_nfts::input::Param0,
+						contract_nfts::input::Param1,
+						contract_nfts::input::Param2,
+					),
+					contract_nfts::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Scarcity",
+						"ContractNfts",
+						[
+							31u8, 255u8, 115u8, 42u8, 25u8, 224u8, 147u8, 97u8, 209u8, 31u8, 118u8,
+							250u8, 239u8, 212u8, 195u8, 255u8, 62u8, 193u8, 149u8, 119u8, 50u8,
+							253u8, 104u8, 212u8, 79u8, 214u8, 45u8, 224u8, 31u8, 122u8, 48u8,
+							206u8,
+						],
+					)
+				}
+				pub fn contract_nft_count(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(contract_nft_count::input::Param0, contract_nft_count::input::Param1),
+					contract_nft_count::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Scarcity",
+						"ContractNftCount",
+						[
+							19u8, 65u8, 46u8, 150u8, 180u8, 58u8, 13u8, 122u8, 81u8, 97u8, 84u8,
+							248u8, 124u8, 78u8, 53u8, 65u8, 61u8, 166u8, 10u8, 196u8, 142u8, 215u8,
+							198u8, 112u8, 147u8, 39u8, 74u8, 196u8, 81u8, 182u8, 68u8, 21u8,
+						],
+					)
+				}
+				pub fn instance_deposits(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(instance_deposits::input::Param0,),
+					instance_deposits::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Scarcity",
+						"InstanceDeposits",
+						[
+							9u8, 37u8, 113u8, 219u8, 35u8, 207u8, 41u8, 240u8, 23u8, 205u8, 77u8,
+							227u8, 169u8, 247u8, 231u8, 102u8, 148u8, 137u8, 78u8, 25u8, 230u8,
+							8u8, 63u8, 222u8, 183u8, 209u8, 94u8, 175u8, 80u8, 171u8, 86u8, 29u8,
+						],
+					)
+				}
+				pub fn instance_metadata_count(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(instance_metadata_count::input::Param0,),
+					instance_metadata_count::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Scarcity",
+						"InstanceMetadataCount",
+						[
+							118u8, 70u8, 19u8, 98u8, 62u8, 160u8, 122u8, 49u8, 80u8, 138u8, 226u8,
+							103u8, 153u8, 95u8, 115u8, 143u8, 173u8, 36u8, 255u8, 37u8, 254u8,
+							148u8, 209u8, 102u8, 66u8, 78u8, 167u8, 91u8, 134u8, 200u8, 147u8,
+							224u8,
+						],
+					)
+				}
+				pub fn instance_metadata(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(instance_metadata::input::Param0, instance_metadata::input::Param1),
+					instance_metadata::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Scarcity",
+						"InstanceMetadata",
+						[
+							0u8, 8u8, 59u8, 224u8, 176u8, 220u8, 175u8, 72u8, 140u8, 121u8, 83u8,
+							41u8, 170u8, 2u8, 164u8, 188u8, 153u8, 115u8, 8u8, 64u8, 196u8, 61u8,
+							91u8, 120u8, 251u8, 191u8, 142u8, 219u8, 74u8, 244u8, 145u8, 254u8,
+						],
+					)
+				}
+				pub fn locked(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(locked::input::Param0,),
+					locked::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"Scarcity",
+						"Locked",
+						[
+							204u8, 83u8, 142u8, 83u8, 46u8, 232u8, 38u8, 49u8, 2u8, 175u8, 78u8,
+							66u8, 130u8, 163u8, 60u8, 18u8, 246u8, 180u8, 218u8, 167u8, 31u8, 21u8,
+							196u8, 87u8, 205u8, 83u8, 179u8, 23u8, 197u8, 129u8, 63u8, 43u8,
+						],
+					)
+				}
+			}
+			pub mod next_collection_id {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = ::core::primitive::u32;
+			}
+			pub mod collections {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::core::primitive::u32;
+				}
+				pub type Output = runtime_types::indiv_pallet_scarcity::pallet::CollectionInfo<
+					::subxt::utils::AccountId32,
+					::core::primitive::u128,
+				>;
+			}
+			pub mod item_defs {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::core::primitive::u32;
+					pub type Param1 = ::core::primitive::u32;
+				}
+				pub type Output = runtime_types::indiv_pallet_scarcity::pallet::ItemDefinition<
+					::core::primitive::u128,
+				>;
+			}
+			pub mod collection_metadata {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::core::primitive::u32;
+					pub type Param1 = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>;
+				}
+				pub type Output = runtime_types::indiv_pallet_scarcity::pallet::MetadataEntry<
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+					::core::primitive::u128,
+				>;
+			}
+			pub mod item_metadata {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::core::primitive::u32;
+					pub type Param1 = ::core::primitive::u32;
+					pub type Param2 = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>;
+				}
+				pub type Output = runtime_types::indiv_pallet_scarcity::pallet::MetadataEntry<
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+					::core::primitive::u128,
+				>;
+			}
+			pub mod next_instance_id {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = ::core::primitive::u64;
+			}
+			pub mod nfts_by_owner {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::subxt::utils::AccountId32;
+				}
+				pub type Output = runtime_types::indiv_pallet_scarcity::pallet::Nft;
+			}
+			pub mod instances {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::core::primitive::u64;
+				}
+				pub type Output = runtime_types::indiv_pallet_scarcity::pallet::Location;
+			}
+			pub mod contract_nfts {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::subxt::utils::AccountId32;
+					pub type Param1 = ::core::primitive::u32;
+					pub type Param2 = ::core::primitive::u64;
+				}
+				pub type Output = runtime_types::indiv_pallet_scarcity::pallet::Nft;
+			}
+			pub mod contract_nft_count {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::subxt::utils::AccountId32;
+					pub type Param1 = ::core::primitive::u32;
+				}
+				pub type Output = ::core::primitive::u32;
+			}
+			pub mod instance_deposits {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::core::primitive::u64;
+				}
+				pub type Output = ::core::primitive::u128;
+			}
+			pub mod instance_metadata_count {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::core::primitive::u64;
+				}
+				pub type Output = ::core::primitive::u32;
+			}
+			pub mod instance_metadata {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::core::primitive::u64;
+					pub type Param1 = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>;
+				}
+				pub type Output = runtime_types::indiv_pallet_scarcity::pallet::MetadataEntry<
+					runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						::core::primitive::u8,
+					>,
+					::core::primitive::u128,
+				>;
+			}
+			pub mod locked {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = ::subxt::utils::AccountId32;
+				}
+				pub type Output = runtime_types::indiv_pallet_scarcity::pallet::LockInfo;
+			}
+		}
+		pub mod constants {
+			use super::runtime_types;
+			pub struct ConstantsApi;
+			impl ConstantsApi {
+				pub fn max_key_len(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"Scarcity",
+						"MaxKeyLen",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+				pub fn max_value_len(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"Scarcity",
+						"MaxValueLen",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+				pub fn max_collection_metadata(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"Scarcity",
+						"MaxCollectionMetadata",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+				pub fn max_item_metadata(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"Scarcity",
+						"MaxItemMetadata",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+				pub fn max_instance_metadata(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
+					::subxt::constants::StaticAddress::new_static(
+						"Scarcity",
+						"MaxInstanceMetadata",
+						[
+							98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
+							125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
+							178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
+							145u8,
+						],
+					)
+				}
+				pub fn lock_period(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u64> {
+					::subxt::constants::StaticAddress::new_static(
+						"Scarcity",
+						"LockPeriod",
+						[
+							128u8, 214u8, 205u8, 242u8, 181u8, 142u8, 124u8, 231u8, 190u8, 146u8,
+							59u8, 226u8, 157u8, 101u8, 103u8, 117u8, 249u8, 65u8, 18u8, 191u8,
+							103u8, 119u8, 53u8, 85u8, 81u8, 96u8, 220u8, 42u8, 184u8, 239u8, 42u8,
+							246u8,
+						],
+					)
+				}
+				pub fn max_transfer_priority(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u64> {
+					::subxt::constants::StaticAddress::new_static(
+						"Scarcity",
+						"MaxTransferPriority",
+						[
+							128u8, 214u8, 205u8, 242u8, 181u8, 142u8, 124u8, 231u8, 190u8, 146u8,
+							59u8, 226u8, 157u8, 101u8, 103u8, 117u8, 249u8, 65u8, 18u8, 191u8,
+							103u8, 119u8, 53u8, 85u8, 81u8, 96u8, 220u8, 42u8, 184u8, 239u8, 42u8,
+							246u8,
+						],
+					)
+				}
+				pub fn maximum_moves(
+					&self,
+				) -> ::subxt::constants::StaticAddress<::core::primitive::u16> {
+					::subxt::constants::StaticAddress::new_static(
+						"Scarcity",
+						"MaximumMoves",
+						[
+							116u8, 33u8, 2u8, 170u8, 181u8, 147u8, 171u8, 169u8, 167u8, 227u8,
+							41u8, 144u8, 11u8, 236u8, 82u8, 100u8, 74u8, 60u8, 184u8, 72u8, 169u8,
+							90u8, 208u8, 135u8, 15u8, 117u8, 10u8, 123u8, 128u8, 193u8, 29u8, 70u8,
+						],
+					)
+				}
 			}
 		}
 	}
@@ -52103,6 +55036,29 @@ pub mod api {
 					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
 				}
 			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct RemoveEmptyHolds {
+				pub who: remove_empty_holds::Who,
+			}
+			pub mod remove_empty_holds {
+				use super::runtime_types;
+				pub type Who = ::subxt::alloc::vec::Vec<::subxt::utils::AccountId32>;
+			}
+			impl RemoveEmptyHolds {
+				const PALLET_NAME: &'static str = "AhOps";
+				const CALL_NAME: &'static str = "remove_empty_holds";
+			}
+			impl ::subxt::extrinsics::DecodeAsExtrinsic for RemoveEmptyHolds {
+				fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+				}
+			}
 			pub mod api {
 				pub struct TransactionApi;
 				impl TransactionApi {
@@ -52204,6 +55160,22 @@ pub mod api {
 								87u8, 54u8, 15u8, 9u8, 191u8, 189u8, 56u8, 98u8, 77u8, 52u8, 27u8,
 								48u8, 154u8, 161u8, 23u8, 56u8, 153u8, 122u8, 47u8, 50u8, 219u8,
 								105u8,
+							],
+						)
+					}
+					pub fn remove_empty_holds(
+						&self,
+						who: super::remove_empty_holds::Who,
+					) -> ::subxt::transactions::StaticPayload<super::RemoveEmptyHolds> {
+						::subxt::transactions::StaticPayload::new_static(
+							"AhOps",
+							"remove_empty_holds",
+							super::RemoveEmptyHolds { who },
+							[
+								238u8, 68u8, 246u8, 26u8, 33u8, 58u8, 221u8, 153u8, 44u8, 158u8,
+								168u8, 63u8, 150u8, 59u8, 234u8, 144u8, 197u8, 154u8, 9u8, 119u8,
+								204u8, 169u8, 14u8, 17u8, 39u8, 235u8, 144u8, 102u8, 127u8, 3u8,
+								163u8, 103u8,
 							],
 						)
 					}
@@ -52317,6 +55289,29 @@ pub mod api {
 				const EVENT_NAME: &'static str = "FailedToBond";
 			}
 			impl ::subxt::events::DecodeAsEvent for FailedToBond {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct EmptyHoldsRemoved {
+				pub removed: empty_holds_removed::Removed,
+			}
+			pub mod empty_holds_removed {
+				use super::runtime_types;
+				pub type Removed = ::core::primitive::u32;
+			}
+			impl EmptyHoldsRemoved {
+				const PALLET_NAME: &'static str = "AhOps";
+				const EVENT_NAME: &'static str = "EmptyHoldsRemoved";
+			}
+			impl ::subxt::events::DecodeAsEvent for EmptyHoldsRemoved {
 				fn is_event(pallet_name: &str, event_name: &str) -> bool {
 					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
 				}
@@ -52455,30 +55450,6 @@ pub mod api {
 					)]
 					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
 					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
-					pub struct DotnsMaxContractCallWeight;
-					#[derive(
-						::subxt::ext::scale_decode::DecodeAsType,
-						::subxt::ext::scale_encode::EncodeAsType,
-						Debug,
-					)]
-					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
-					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
-					pub struct DotnsMaxFutureSkewSeconds;
-					#[derive(
-						::subxt::ext::scale_decode::DecodeAsType,
-						::subxt::ext::scale_encode::EncodeAsType,
-						Debug,
-					)]
-					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
-					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
-					pub struct DotnsMaxValiditySeconds;
-					#[derive(
-						::subxt::ext::scale_decode::DecodeAsType,
-						::subxt::ext::scale_encode::EncodeAsType,
-						Debug,
-					)]
-					#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
-					#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
 					pub struct DotnsPersonRegistrationAllowanceMax;
 					#[derive(
 						::subxt::ext::scale_decode::DecodeAsType,
@@ -52566,23 +55537,6 @@ pub mod api {
                             runtime_types::asset_hub_polkadot_runtime::dynamic_params::individuality::AliasProofValidityWindow,
                             ::core::option::Option<::core::primitive::u64>,
                         ),
-                        #[codec(index = 7)]
-                        DotnsMaxContractCallWeight(
-                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::individuality::DotnsMaxContractCallWeight,
-                            ::core::option::Option<
-                                runtime_types::sp_weights::weight_v2::Weight,
-                            >,
-                        ),
-                        #[codec(index = 8)]
-                        DotnsMaxValiditySeconds(
-                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::individuality::DotnsMaxValiditySeconds,
-                            ::core::option::Option<::core::primitive::u64>,
-                        ),
-                        #[codec(index = 9)]
-                        DotnsMaxFutureSkewSeconds(
-                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::individuality::DotnsMaxFutureSkewSeconds,
-                            ::core::option::Option<::core::primitive::u64>,
-                        ),
                         #[codec(index = 10)]
                         DotnsPersonRegistrationAllowanceMax(
                             runtime_types::asset_hub_polkadot_runtime::dynamic_params::individuality::DotnsPersonRegistrationAllowanceMax,
@@ -52641,18 +55595,6 @@ pub mod api {
                         AliasProofValidityWindow(
                             runtime_types::asset_hub_polkadot_runtime::dynamic_params::individuality::AliasProofValidityWindow,
                         ),
-                        #[codec(index = 7)]
-                        DotnsMaxContractCallWeight(
-                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::individuality::DotnsMaxContractCallWeight,
-                        ),
-                        #[codec(index = 8)]
-                        DotnsMaxValiditySeconds(
-                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::individuality::DotnsMaxValiditySeconds,
-                        ),
-                        #[codec(index = 9)]
-                        DotnsMaxFutureSkewSeconds(
-                            runtime_types::asset_hub_polkadot_runtime::dynamic_params::individuality::DotnsMaxFutureSkewSeconds,
-                        ),
                         #[codec(index = 10)]
                         DotnsPersonRegistrationAllowanceMax(
                             runtime_types::asset_hub_polkadot_runtime::dynamic_params::individuality::DotnsPersonRegistrationAllowanceMax,
@@ -52694,12 +55636,6 @@ pub mod api {
 						MaxPgasClaimRecordCleanupPerCall(::core::primitive::u32),
 						#[codec(index = 5)]
 						AliasProofValidityWindow(::core::primitive::u64),
-						#[codec(index = 7)]
-						DotnsMaxContractCallWeight(runtime_types::sp_weights::weight_v2::Weight),
-						#[codec(index = 8)]
-						DotnsMaxValiditySeconds(::core::primitive::u64),
-						#[codec(index = 9)]
-						DotnsMaxFutureSkewSeconds(::core::primitive::u64),
 						#[codec(index = 10)]
 						DotnsPersonRegistrationAllowanceMax(::core::primitive::u128),
 						#[codec(index = 11)]
@@ -53504,6 +56440,12 @@ pub mod api {
                 Pgas(runtime_types::indiv_pallet_pgas::pallet::Origin),
                 #[codec(index = 152)]
                 DotnsGateway(runtime_types::indiv_pallet_dotns_gateway::pallet::Origin),
+                #[codec(index = 155)]
+                Scarcity(
+                    runtime_types::indiv_pallet_scarcity::pallet::Origin<
+                        runtime_types::asset_hub_polkadot_runtime::Runtime,
+                    >,
+                ),
             }
 			#[derive(
 				::subxt::ext::scale_decode::DecodeAsType,
@@ -53680,6 +56622,8 @@ pub mod api {
                 Staking(runtime_types::pallet_staking_async::pallet::pallet::Call),
                 #[codec(index = 90)]
                 Revive(runtime_types::pallet_revive::pallet::Call),
+                #[codec(index = 96)]
+                NftClaims(runtime_types::indiv_pallet_nft_claims::pallet::Call),
                 #[codec(index = 97)]
                 MembersSubscriber(
                     runtime_types::indiv_pallet_members_subscriber::pallet::Call,
@@ -53696,6 +56640,8 @@ pub mod api {
                 ),
                 #[codec(index = 154)]
                 NetworkSuffix(runtime_types::indiv_pallet_network_suffix::pallet::Call),
+                #[codec(index = 155)]
+                Scarcity(runtime_types::indiv_pallet_scarcity::pallet::Call),
                 #[codec(index = 101)]
                 TxPause(runtime_types::pallet_tx_pause::pallet::Call),
                 #[codec(index = 102)]
@@ -53815,6 +56761,8 @@ pub mod api {
 				AssetsPrecompilesPermit(
 					runtime_types::pallet_assets_precompiles::permit::pallet::Error,
 				),
+				#[codec(index = 96)]
+				NftClaims(runtime_types::indiv_pallet_nft_claims::pallet::Error),
 				#[codec(index = 97)]
 				MembersSubscriber(runtime_types::indiv_pallet_members_subscriber::pallet::Error),
 				#[codec(index = 98)]
@@ -53827,6 +56775,8 @@ pub mod api {
 				OriginRestriction(runtime_types::indiv_pallet_origin_restriction::pallet::Error),
 				#[codec(index = 154)]
 				NetworkSuffix(runtime_types::indiv_pallet_network_suffix::pallet::Error),
+				#[codec(index = 155)]
+				Scarcity(runtime_types::indiv_pallet_scarcity::pallet::Error),
 				#[codec(index = 101)]
 				TxPause(runtime_types::pallet_tx_pause::pallet::Error),
 				#[codec(index = 102)]
@@ -53976,6 +56926,8 @@ pub mod api {
                 Staking(runtime_types::pallet_staking_async::pallet::pallet::Event),
                 #[codec(index = 90)]
                 Revive(runtime_types::pallet_revive::pallet::Event),
+                #[codec(index = 96)]
+                NftClaims(runtime_types::indiv_pallet_nft_claims::pallet::Event),
                 #[codec(index = 97)]
                 MembersSubscriber(
                     runtime_types::indiv_pallet_members_subscriber::pallet::Event,
@@ -53992,6 +56944,8 @@ pub mod api {
                 ),
                 #[codec(index = 154)]
                 NetworkSuffix(runtime_types::indiv_pallet_network_suffix::pallet::Event),
+                #[codec(index = 155)]
+                Scarcity(runtime_types::indiv_pallet_scarcity::pallet::Event),
                 #[codec(index = 252)]
                 PgasAllowance(runtime_types::pallet_pgas_allowance::pallet::Event),
                 #[codec(index = 101)]
@@ -54044,6 +56998,8 @@ pub mod api {
 				Staking(runtime_types::pallet_staking_async::pallet::pallet::HoldReason),
 				#[codec(index = 90)]
 				Revive(runtime_types::pallet_revive::pallet::HoldReason),
+				#[codec(index = 155)]
+				Scarcity(runtime_types::indiv_pallet_scarcity::pallet::HoldReason),
 			}
 			#[derive(
 				::subxt::ext::scale_decode::DecodeAsType,
@@ -55566,6 +58522,28 @@ pub mod api {
 					clear_attestation_allowance { account: ::subxt::utils::AccountId32 },
 					#[codec(index = 4)]
 					set_dispatcher_address { address: ::subxt::utils::H160 },
+					#[codec(index = 5)]
+					call_as_maintainer {
+						dest: ::subxt::utils::H160,
+						data: ::subxt::alloc::vec::Vec<::core::primitive::u8>,
+						weight_limit: runtime_types::sp_weights::weight_v2::Weight,
+						#[codec(compact)]
+						deposit_limit: ::core::primitive::u128,
+					},
+					#[codec(index = 6)]
+					set_limits {
+						limits: runtime_types::indiv_pallet_dotns_gateway::types::GatewayLimits,
+					},
+					#[codec(index = 7)]
+					allow_maintainer_call {
+						dest: ::subxt::utils::H160,
+						selector: [::core::primitive::u8; 4usize],
+					},
+					#[codec(index = 8)]
+					disallow_maintainer_call {
+						dest: ::subxt::utils::H160,
+						selector: [::core::primitive::u8; 4usize],
+					},
 				}
 				#[derive(
 					::subxt::ext::scale_decode::DecodeAsType,
@@ -55597,6 +58575,14 @@ pub mod api {
 					NotLiteLabelOwner,
 					#[codec(index = 9)]
 					DispatcherAddressNotSet,
+					#[codec(index = 10)]
+					AccountAlreadyHasDeviceName,
+					#[codec(index = 11)]
+					MissingSelector,
+					#[codec(index = 12)]
+					LimitsOutOfBounds,
+					#[codec(index = 13)]
+					MaintainerCallNotAllowed,
 				}
 				#[derive(
 					::subxt::ext::scale_decode::DecodeAsType,
@@ -55632,6 +58618,25 @@ pub mod api {
 					AllAttestationAllowanceCleared { attester: ::subxt::utils::AccountId32 },
 					#[codec(index = 4)]
 					DispatcherAddressSet { address: ::subxt::utils::H160 },
+					#[codec(index = 5)]
+					MaintainerCallExecuted {
+						dest: ::subxt::utils::H160,
+						selector: [::core::primitive::u8; 4usize],
+					},
+					#[codec(index = 6)]
+					MaintainerCallAllowed {
+						dest: ::subxt::utils::H160,
+						selector: [::core::primitive::u8; 4usize],
+					},
+					#[codec(index = 7)]
+					MaintainerCallDisallowed {
+						dest: ::subxt::utils::H160,
+						selector: [::core::primitive::u8; 4usize],
+					},
+					#[codec(index = 8)]
+					LimitsSet {
+						limits: runtime_types::indiv_pallet_dotns_gateway::types::GatewayLimits,
+					},
 				}
 				#[derive(
 					::subxt::ext::scale_decode::DecodeAsType,
@@ -55706,19 +58711,31 @@ pub mod api {
 					#[codec(index = 0)]
 					NotRoot,
 					#[codec(index = 1)]
-					NotGateway,
+					InvalidDeviceLabel,
 					#[codec(index = 2)]
-					InvalidLiteLabel,
+					InvalidPersonhoodLabel,
 					#[codec(index = 3)]
-					InvalidBaseLabel,
-					#[codec(index = 4)]
 					NoActiveReservation,
-					#[codec(index = 5)]
+					#[codec(index = 4)]
 					QueueFull,
-					#[codec(index = 6)]
+					#[codec(index = 5)]
 					AlreadyReserved,
-					#[codec(index = 7)]
+					#[codec(index = 6)]
 					NotHolder,
+					#[codec(index = 7)]
+					PersonhoodNameUnavailable,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub struct GatewayLimits {
+					pub contract_call_weight: runtime_types::sp_weights::weight_v2::Weight,
+					pub signature_validity_seconds: ::core::primitive::u64,
+					pub future_skew_seconds: ::core::primitive::u64,
 				}
 				#[derive(
 					::subxt::ext::scale_decode::DecodeAsType,
@@ -56005,6 +59022,193 @@ pub mod api {
 				}
 			}
 		}
+		pub mod indiv_pallet_nft_claims {
+			use super::runtime_types;
+			pub mod pallet {
+				use super::runtime_types;
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Call {
+					#[codec(index = 0)]
+					receive_credit_trees {
+						batch: runtime_types::indiv_support::credit_trees::CreditTreeBatch,
+					},
+					#[codec(index = 1)]
+					claim {
+						claimant: runtime_types::indiv_pallet_nft_claims::types::ClaimantKind,
+						block: ::core::primitive::u32,
+						credit: [::core::primitive::u8; 32usize],
+						leaf_index: ::core::primitive::u32,
+						proof: runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							runtime_types::indiv_support::credit_trees::CreditProofNode,
+						>,
+						collection: ::core::primitive::u32,
+						mint_to: ::subxt::utils::AccountId32,
+					},
+					#[codec(index = 2)]
+					set_collection_minter {
+						collection: ::core::primitive::u32,
+						selection: ::core::option::Option<
+							runtime_types::indiv_pallet_nft_claims::types::ItemSelection,
+						>,
+					},
+					#[codec(index = 3)]
+					sweep_expired_trees {
+						oldest: ::core::primitive::u32,
+						discriminator: ::core::primitive::u32,
+					},
+					#[codec(index = 4)]
+					send_tree_deletions {
+						front: ::core::primitive::u32,
+						discriminator: ::core::primitive::u32,
+					},
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Error {
+					#[codec(index = 0)]
+					UnknownCreditTree,
+					#[codec(index = 1)]
+					LeafIndexOutOfBounds,
+					#[codec(index = 2)]
+					AlreadyClaimed,
+					#[codec(index = 3)]
+					InvalidProof,
+					#[codec(index = 4)]
+					UnknownCollection,
+					#[codec(index = 5)]
+					NotCollectionOwner,
+					#[codec(index = 6)]
+					CollectionNotRegistered,
+					#[codec(index = 7)]
+					CollectionOwnerChanged,
+					#[codec(index = 8)]
+					NoItems,
+					#[codec(index = 9)]
+					MinterContractReverted,
+					#[codec(index = 10)]
+					MinterContractInvalidReturn,
+					#[codec(index = 11)]
+					MinterNotAContract,
+					#[codec(index = 12)]
+					UnknownItem,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Event {
+					#[codec(index = 0)]
+					CreditTreesReceived {
+						count: ::core::primitive::u32,
+						stored: runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u32,
+						>,
+					},
+					#[codec(index = 1)]
+					CreditTreesMissing {
+						from_sequence: ::core::primitive::u64,
+						to_sequence: ::core::primitive::u64,
+					},
+					#[codec(index = 2)]
+					CreditTreeConflict { block: ::core::primitive::u32 },
+					#[codec(index = 3)]
+					CreditTreeRejected { block: ::core::primitive::u32 },
+					#[codec(index = 4)]
+					CreditClaimed {
+						block: ::core::primitive::u32,
+						leaf: runtime_types::indiv_support::credit_trees::NftClaimCreditLeaf,
+						leaf_index: ::core::primitive::u32,
+						collection: ::core::primitive::u32,
+						item: ::core::primitive::u32,
+						owner: ::subxt::utils::AccountId32,
+						instance: ::core::primitive::u64,
+					},
+					#[codec(index = 5)]
+					TreeFullyClaimed { block: ::core::primitive::u32 },
+					#[codec(index = 6)]
+					CollectionMinterSet {
+						collection: ::core::primitive::u32,
+						selection: ::core::option::Option<
+							runtime_types::indiv_pallet_nft_claims::types::ItemSelection,
+						>,
+					},
+					#[codec(index = 7)]
+					CreditTreesExpired { count: ::core::primitive::u32 },
+					#[codec(index = 8)]
+					CreditTreeStale { block: ::core::primitive::u32 },
+					#[codec(index = 9)]
+					TreeDeletionsSent {
+						blocks: runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u32,
+						>,
+					},
+					#[codec(index = 10)]
+					TreeDeletionSendFailed,
+					#[codec(index = 11)]
+					TreeDeletionsDropped {
+						blocks: runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u32,
+						>,
+					},
+					#[codec(index = 12)]
+					CreditTreeOversized { block: ::core::primitive::u32 },
+				}
+			}
+			pub mod types {
+				use super::runtime_types;
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum ClaimantKind {
+					#[codec(index = 0)]
+					Account,
+					#[codec(index = 1)]
+					Person,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub struct CollectionMinter<_0> {
+					pub owner: _0,
+					pub selection: runtime_types::indiv_pallet_nft_claims::types::ItemSelection,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum ItemSelection {
+					#[codec(index = 0)]
+					Random,
+					#[codec(index = 1)]
+					Contract(::subxt::utils::H160),
+				}
+			}
+		}
 		pub mod indiv_pallet_origin_restriction {
 			use super::runtime_types;
 			pub mod pallet {
@@ -56175,8 +59379,455 @@ pub mod api {
 				}
 			}
 		}
+		pub mod indiv_pallet_scarcity {
+			use super::runtime_types;
+			pub mod pallet {
+				use super::runtime_types;
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Call {
+					#[codec(index = 0)]
+					create_collection,
+					#[codec(index = 1)]
+					define_item {
+						collection: ::core::primitive::u32,
+						transferability:
+							runtime_types::indiv_pallet_scarcity::pallet::Transferability,
+						metadata: ::subxt::alloc::vec::Vec<(
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+						)>,
+					},
+					#[codec(index = 2)]
+					mint {
+						collection: ::core::primitive::u32,
+						item: ::core::primitive::u32,
+						to: ::subxt::utils::AccountId32,
+						metadata: ::subxt::alloc::vec::Vec<(
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+						)>,
+					},
+					#[codec(index = 3)]
+					transfer { to: ::subxt::utils::AccountId32 },
+					#[codec(index = 4)]
+					burn,
+					#[codec(index = 5)]
+					nominate_collection_owner {
+						collection: ::core::primitive::u32,
+						pending_owner: ::core::option::Option<::subxt::utils::AccountId32>,
+					},
+					#[codec(index = 6)]
+					set_collection_metadata {
+						collection: ::core::primitive::u32,
+						key: runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+						value: ::core::option::Option<
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+						>,
+					},
+					#[codec(index = 7)]
+					set_item_metadata {
+						collection: ::core::primitive::u32,
+						item: ::core::primitive::u32,
+						key: runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+						value: ::core::option::Option<
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+						>,
+					},
+					#[codec(index = 8)]
+					claim_collection_ownership { collection: ::core::primitive::u32 },
+					#[codec(index = 9)]
+					set_instance_metadata {
+						instance: ::core::primitive::u64,
+						key: runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+						value: ::core::option::Option<
+							runtime_types::bounded_collections::bounded_vec::BoundedVec<
+								::core::primitive::u8,
+							>,
+						>,
+					},
+					#[codec(index = 10)]
+					force_burn { instance: ::core::primitive::u64 },
+					#[codec(index = 11)]
+					delete_item { collection: ::core::primitive::u32, item: ::core::primitive::u32 },
+					#[codec(index = 12)]
+					delete_collection { collection: ::core::primitive::u32 },
+					#[codec(index = 13)]
+					force_transfer {
+						instance: ::core::primitive::u64,
+						to: ::subxt::utils::AccountId32,
+					},
+					#[codec(index = 14)]
+					transfer_by_holder {
+						instance: ::core::primitive::u64,
+						to: ::subxt::utils::AccountId32,
+					},
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub struct CollectionInfo<_0, _1> {
+					pub owner: _0,
+					pub pending_owner: ::core::option::Option<_0>,
+					pub next_item_index: ::core::primitive::u32,
+					pub item_count: ::core::primitive::u32,
+					pub metadata_count: ::core::primitive::u32,
+					pub collection_deposit: _1,
+					pub owner_deposit: _1,
+					pub consideration:
+						runtime_types::frame_support::traits::tokens::fungible::HoldConsideration,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Error {
+					#[codec(index = 0)]
+					TooManyCollections,
+					#[codec(index = 1)]
+					UnknownCollection,
+					#[codec(index = 2)]
+					NoPermission,
+					#[codec(index = 3)]
+					AlreadyCollectionOwner,
+					#[codec(index = 4)]
+					NotPendingCollectionOwner,
+					#[codec(index = 5)]
+					TooManyItems,
+					#[codec(index = 6)]
+					UnknownItem,
+					#[codec(index = 7)]
+					ItemInUse,
+					#[codec(index = 8)]
+					ItemMetadataNotEmpty,
+					#[codec(index = 9)]
+					CollectionItemsNotEmpty,
+					#[codec(index = 10)]
+					CollectionMetadataNotEmpty,
+					#[codec(index = 11)]
+					DeletionInvariant,
+					#[codec(index = 12)]
+					AddressOccupied,
+					#[codec(index = 13)]
+					TooManyInstances,
+					#[codec(index = 14)]
+					SupplyOverflow,
+					#[codec(index = 15)]
+					UnknownInstance,
+					#[codec(index = 16)]
+					TooManyInstanceMetadata,
+					#[codec(index = 17)]
+					SelfTransfer,
+					#[codec(index = 18)]
+					StateNonceOverflow,
+					#[codec(index = 19)]
+					Soulbound,
+					#[codec(index = 20)]
+					TooManyCollectionMetadata,
+					#[codec(index = 21)]
+					TooManyItemMetadata,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Event {
+					#[codec(index = 0)]
+					CollectionCreated {
+						collection: ::core::primitive::u32,
+						owner: ::subxt::utils::AccountId32,
+					},
+					#[codec(index = 1)]
+					CollectionOwnerNominated {
+						collection: ::core::primitive::u32,
+						pending_owner: ::core::option::Option<::subxt::utils::AccountId32>,
+					},
+					#[codec(index = 2)]
+					CollectionOwnerChanged {
+						collection: ::core::primitive::u32,
+						old_owner: ::subxt::utils::AccountId32,
+						new_owner: ::subxt::utils::AccountId32,
+					},
+					#[codec(index = 3)]
+					CollectionDeleted { collection: ::core::primitive::u32 },
+					#[codec(index = 4)]
+					ItemDefined { collection: ::core::primitive::u32, item: ::core::primitive::u32 },
+					#[codec(index = 5)]
+					ItemDeleted { collection: ::core::primitive::u32, item: ::core::primitive::u32 },
+					#[codec(index = 6)]
+					Minted {
+						instance: ::core::primitive::u64,
+						collection: ::core::primitive::u32,
+						item: ::core::primitive::u32,
+						owner: ::subxt::utils::AccountId32,
+					},
+					#[codec(index = 7)]
+					Transferred {
+						instance: ::core::primitive::u64,
+						collection: ::core::primitive::u32,
+						from: ::subxt::utils::AccountId32,
+						to: ::subxt::utils::AccountId32,
+					},
+					#[codec(index = 8)]
+					ForceTransferred {
+						instance: ::core::primitive::u64,
+						collection: ::core::primitive::u32,
+						from: ::subxt::utils::AccountId32,
+						to: ::subxt::utils::AccountId32,
+					},
+					#[codec(index = 9)]
+					Burned {
+						instance: ::core::primitive::u64,
+						collection: ::core::primitive::u32,
+						owner: ::subxt::utils::AccountId32,
+					},
+					#[codec(index = 10)]
+					CollectionMetadataSet {
+						collection: ::core::primitive::u32,
+						key: runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+					},
+					#[codec(index = 11)]
+					CollectionMetadataRemoved {
+						collection: ::core::primitive::u32,
+						key: runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+					},
+					#[codec(index = 12)]
+					ItemMetadataSet {
+						collection: ::core::primitive::u32,
+						item: ::core::primitive::u32,
+						key: runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+					},
+					#[codec(index = 13)]
+					ItemMetadataRemoved {
+						collection: ::core::primitive::u32,
+						item: ::core::primitive::u32,
+						key: runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+					},
+					#[codec(index = 14)]
+					InstanceMetadataSet {
+						instance: ::core::primitive::u64,
+						key: runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+					},
+					#[codec(index = 15)]
+					InstanceMetadataRemoved {
+						instance: ::core::primitive::u64,
+						key: runtime_types::bounded_collections::bounded_vec::BoundedVec<
+							::core::primitive::u8,
+						>,
+					},
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum HoldReason {
+					#[codec(index = 0)]
+					StorageDeposit,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub struct ItemDefinition<_0> {
+					pub supply: ::core::primitive::u32,
+					pub live_supply: ::core::primitive::u32,
+					pub metadata_count: ::core::primitive::u32,
+					pub deposit: _0,
+					pub transferability:
+						runtime_types::indiv_pallet_scarcity::pallet::Transferability,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Location {
+					#[codec(index = 0)]
+					Purse(::subxt::utils::AccountId32),
+					#[codec(index = 1)]
+					Contract {
+						holder: ::subxt::utils::AccountId32,
+						collection: ::core::primitive::u32,
+					},
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub struct LockInfo {
+					pub retries: ::core::primitive::u8,
+					pub until: ::core::primitive::u64,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub struct MetadataEntry<_0, _1> {
+					pub value: _0,
+					pub deposit: _1,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub struct Nft {
+					pub instance: ::core::primitive::u64,
+					pub collection: ::core::primitive::u32,
+					pub item: ::core::primitive::u32,
+					pub minted_at: ::core::primitive::u64,
+					pub last_moved: ::core::primitive::u64,
+					pub state_nonce: ::core::primitive::u64,
+					pub moves: ::core::primitive::u16,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Origin<_0> {
+					#[codec(index = 0)]
+					Nft {
+						owner: ::subxt::utils::AccountId32,
+						nft: runtime_types::indiv_pallet_scarcity::pallet::Nft,
+					},
+					__Ignore(::core::marker::PhantomData<_0>),
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub enum Transferability {
+					#[codec(index = 0)]
+					Transferable,
+					#[codec(index = 1)]
+					Soulbound,
+				}
+			}
+		}
 		pub mod indiv_support {
 			use super::runtime_types;
+			pub mod credit_trees {
+				use super::runtime_types;
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub struct CreditProofNode(pub [::core::primitive::u8; 32usize]);
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub struct CreditTreeBatch {
+					pub source_time: ::core::primitive::u64,
+					pub trees: runtime_types::bounded_collections::bounded_vec::BoundedVec<
+						runtime_types::indiv_support::credit_trees::CreditTreeDelivery,
+					>,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub struct CreditTreeDelivery {
+					pub sequence: ::core::option::Option<::core::primitive::u64>,
+					pub block: ::core::primitive::u32,
+					pub tree: runtime_types::indiv_support::credit_trees::NftClaimCreditTree,
+				}
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub struct NftClaimCreditLeaf(pub [::core::primitive::u8; 32usize]);
+				#[derive(
+					::subxt::ext::scale_decode::DecodeAsType,
+					::subxt::ext::scale_encode::EncodeAsType,
+					Debug,
+				)]
+				#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+				#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+				pub struct NftClaimCreditTree {
+					pub game_index: ::core::primitive::u32,
+					pub root: runtime_types::indiv_support::credit_trees::CreditProofNode,
+					pub leaf_count: ::core::primitive::u32,
+					pub timestamp: ::core::primitive::u32,
+				}
+			}
 			pub mod members_notifier_subscriber {
 				use super::runtime_types;
 				#[derive(
@@ -56298,6 +59949,10 @@ pub mod api {
 						old_account: ::subxt::utils::AccountId32,
 						new_account: ::subxt::utils::AccountId32,
 					},
+					#[codec(index = 5)]
+					remove_empty_holds {
+						who: ::subxt::alloc::vec::Vec<::subxt::utils::AccountId32>,
+					},
 				}
 				#[derive(
 					::subxt::ext::scale_decode::DecodeAsType,
@@ -56370,6 +60025,8 @@ pub mod api {
 						account: ::subxt::utils::AccountId32,
 						amount: ::core::primitive::u128,
 					},
+					#[codec(index = 4)]
+					EmptyHoldsRemoved { removed: ::core::primitive::u32 },
 				}
 			}
 		}
@@ -59094,6 +62751,8 @@ pub mod api {
 					ClassNeeded,
 					#[codec(index = 11)]
 					BadClass,
+					#[codec(index = 12)]
+					ZeroBalance,
 				}
 				#[derive(
 					::subxt::ext::scale_decode::DecodeAsType,
@@ -65221,6 +68880,8 @@ pub mod api {
                         InvalidChillInactiveThreshold,
                         #[codec(index = 40)]
                         ChillInactiveDisabled,
+                        #[codec(index = 41)]
+                        UnappliedSlashesInActiveEra,
                     }
 					#[derive(
 						::subxt::ext::scale_decode::DecodeAsType,
@@ -67530,34 +71191,41 @@ pub mod api {
 						assets: runtime_types::xcm::VersionedAssets,
 					},
 					#[codec(index = 14)]
+					AssetsTrapFailed {
+						hash: ::subxt::utils::H256,
+						origin: runtime_types::staging_xcm::v5::location::Location,
+						asset: runtime_types::staging_xcm::v5::asset::Asset,
+						error: runtime_types::xcm::v5::traits::Error,
+					},
+					#[codec(index = 15)]
 					VersionChangeNotified {
 						destination: runtime_types::staging_xcm::v5::location::Location,
 						result: ::core::primitive::u32,
 						cost: runtime_types::staging_xcm::v5::asset::Assets,
 						message_id: [::core::primitive::u8; 32usize],
 					},
-					#[codec(index = 15)]
+					#[codec(index = 16)]
 					SupportedVersionChanged {
 						location: runtime_types::staging_xcm::v5::location::Location,
 						version: ::core::primitive::u32,
 					},
-					#[codec(index = 16)]
+					#[codec(index = 17)]
 					NotifyTargetSendFail {
 						location: runtime_types::staging_xcm::v5::location::Location,
 						query_id: ::core::primitive::u64,
 						error: runtime_types::xcm::v5::traits::Error,
 					},
-					#[codec(index = 17)]
+					#[codec(index = 18)]
 					NotifyTargetMigrationFail {
 						location: runtime_types::xcm::VersionedLocation,
 						query_id: ::core::primitive::u64,
 					},
-					#[codec(index = 18)]
+					#[codec(index = 19)]
 					InvalidQuerierVersion {
 						origin: runtime_types::staging_xcm::v5::location::Location,
 						query_id: ::core::primitive::u64,
 					},
-					#[codec(index = 19)]
+					#[codec(index = 20)]
 					InvalidQuerier {
 						origin: runtime_types::staging_xcm::v5::location::Location,
 						query_id: ::core::primitive::u64,
@@ -67566,49 +71234,49 @@ pub mod api {
 							runtime_types::staging_xcm::v5::location::Location,
 						>,
 					},
-					#[codec(index = 20)]
+					#[codec(index = 21)]
 					VersionNotifyStarted {
 						destination: runtime_types::staging_xcm::v5::location::Location,
 						cost: runtime_types::staging_xcm::v5::asset::Assets,
 						message_id: [::core::primitive::u8; 32usize],
 					},
-					#[codec(index = 21)]
+					#[codec(index = 22)]
 					VersionNotifyRequested {
 						destination: runtime_types::staging_xcm::v5::location::Location,
 						cost: runtime_types::staging_xcm::v5::asset::Assets,
 						message_id: [::core::primitive::u8; 32usize],
 					},
-					#[codec(index = 22)]
+					#[codec(index = 23)]
 					VersionNotifyUnrequested {
 						destination: runtime_types::staging_xcm::v5::location::Location,
 						cost: runtime_types::staging_xcm::v5::asset::Assets,
 						message_id: [::core::primitive::u8; 32usize],
 					},
-					#[codec(index = 23)]
+					#[codec(index = 24)]
 					FeesPaid {
 						paying: runtime_types::staging_xcm::v5::location::Location,
 						fees: runtime_types::staging_xcm::v5::asset::Assets,
 					},
-					#[codec(index = 24)]
+					#[codec(index = 25)]
 					AssetsClaimed {
 						hash: ::subxt::utils::H256,
 						origin: runtime_types::staging_xcm::v5::location::Location,
 						assets: runtime_types::xcm::VersionedAssets,
 					},
-					#[codec(index = 25)]
-					VersionMigrationFinished { version: ::core::primitive::u32 },
 					#[codec(index = 26)]
+					VersionMigrationFinished { version: ::core::primitive::u32 },
+					#[codec(index = 27)]
 					AliasAuthorized {
 						aliaser: runtime_types::staging_xcm::v5::location::Location,
 						target: runtime_types::staging_xcm::v5::location::Location,
 						expiry: ::core::option::Option<::core::primitive::u64>,
 					},
-					#[codec(index = 27)]
+					#[codec(index = 28)]
 					AliasAuthorizationRemoved {
 						aliaser: runtime_types::staging_xcm::v5::location::Location,
 						target: runtime_types::staging_xcm::v5::location::Location,
 					},
-					#[codec(index = 28)]
+					#[codec(index = 29)]
 					AliasesAuthorizationsRemoved {
 						target: runtime_types::staging_xcm::v5::location::Location,
 					},
