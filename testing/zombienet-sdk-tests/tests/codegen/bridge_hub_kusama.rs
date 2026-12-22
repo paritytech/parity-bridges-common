@@ -19,7 +19,7 @@
 //! EXECUTED COMMAND:
 //! /__w/parity-bridges-common/parity-bridges-common/tools/runtime-codegen/target/release/
 //! runtime-codegen --full --from-wasm-file
-//! /tmp/tmp.sTmjwcwrm5/bridge-hub-kusama_runtime-v2007002.compact.compressed.wasm
+//! /tmp/tmp.8DutGV09Nn/bridge-hub-kusama_runtime-v2008000.compact.compressed.wasm
 
 #[allow(dead_code, missing_docs, unused_imports, non_camel_case_types, unreachable_patterns)]
 #[allow(clippy::all)]
@@ -308,9 +308,9 @@ pub mod api {
 			.hash();
 		runtime_metadata_hash ==
 			[
-				251u8, 81u8, 94u8, 56u8, 206u8, 233u8, 126u8, 253u8, 200u8, 31u8, 4u8, 98u8, 233u8,
-				187u8, 127u8, 85u8, 123u8, 212u8, 91u8, 27u8, 134u8, 25u8, 246u8, 222u8, 254u8,
-				11u8, 41u8, 165u8, 122u8, 118u8, 23u8, 69u8,
+				121u8, 251u8, 143u8, 69u8, 105u8, 244u8, 249u8, 185u8, 0u8, 235u8, 232u8, 178u8,
+				211u8, 5u8, 248u8, 222u8, 10u8, 36u8, 55u8, 63u8, 73u8, 89u8, 102u8, 201u8, 248u8,
+				112u8, 182u8, 89u8, 38u8, 144u8, 108u8, 239u8,
 			]
 	}
 	pub mod system {
@@ -1123,10 +1123,9 @@ pub mod api {
 						"System",
 						"Events",
 						[
-							208u8, 201u8, 87u8, 126u8, 253u8, 29u8, 171u8, 161u8, 247u8, 43u8,
-							175u8, 10u8, 209u8, 255u8, 68u8, 69u8, 129u8, 211u8, 32u8, 162u8,
-							188u8, 154u8, 33u8, 51u8, 47u8, 197u8, 89u8, 146u8, 21u8, 4u8, 100u8,
-							220u8,
+							32u8, 182u8, 113u8, 47u8, 246u8, 1u8, 8u8, 227u8, 89u8, 197u8, 218u8,
+							241u8, 199u8, 54u8, 55u8, 234u8, 99u8, 115u8, 137u8, 236u8, 250u8,
+							153u8, 3u8, 208u8, 62u8, 221u8, 41u8, 107u8, 11u8, 169u8, 166u8, 83u8,
 						],
 					)
 				}
@@ -2151,6 +2150,23 @@ pub mod api {
 						],
 					)
 				}
+				pub fn pending_upward_messages_size(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(),
+					pending_upward_messages_size::Output,
+					::subxt::utils::Yes,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"ParachainSystem",
+						"PendingUpwardMessagesSize",
+						[
+							163u8, 150u8, 127u8, 110u8, 36u8, 1u8, 190u8, 31u8, 127u8, 39u8, 38u8,
+							133u8, 23u8, 125u8, 69u8, 226u8, 109u8, 85u8, 84u8, 23u8, 184u8, 104u8,
+							250u8, 31u8, 227u8, 67u8, 194u8, 21u8, 229u8, 156u8, 241u8, 20u8,
+						],
+					)
+				}
 				pub fn pending_upward_signals(
 					&self,
 				) -> ::subxt::storage::StaticAddress<
@@ -2475,6 +2491,13 @@ pub mod api {
 				}
 				pub type Output =
 					::subxt::alloc::vec::Vec<::subxt::alloc::vec::Vec<::core::primitive::u8>>;
+			}
+			pub mod pending_upward_messages_size {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+				}
+				pub type Output = ::core::primitive::u64;
 			}
 			pub mod pending_upward_signals {
 				use super::{root_mod, runtime_types};
@@ -7463,6 +7486,35 @@ pub mod api {
 			)]
 			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
 			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+			pub struct AssetsTrapFailed {
+				pub hash: assets_trap_failed::Hash,
+				pub origin: assets_trap_failed::Origin,
+				pub asset: assets_trap_failed::Asset,
+				pub error: assets_trap_failed::Error,
+			}
+			pub mod assets_trap_failed {
+				use super::runtime_types;
+				pub type Hash = ::subxt::utils::H256;
+				pub type Origin = runtime_types::staging_xcm::v5::location::Location;
+				pub type Asset = runtime_types::staging_xcm::v5::asset::Asset;
+				pub type Error = runtime_types::xcm::v5::traits::Error;
+			}
+			impl AssetsTrapFailed {
+				const PALLET_NAME: &'static str = "PolkadotXcm";
+				const EVENT_NAME: &'static str = "AssetsTrapFailed";
+			}
+			impl ::subxt::events::DecodeAsEvent for AssetsTrapFailed {
+				fn is_event(pallet_name: &str, event_name: &str) -> bool {
+					pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+				}
+			}
+			#[derive(
+				::subxt::ext::scale_decode::DecodeAsType,
+				::subxt::ext::scale_encode::EncodeAsType,
+				Debug,
+			)]
+			#[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+			#[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
 			pub struct VersionChangeNotified {
 				pub destination: version_change_notified::Destination,
 				pub result: version_change_notified::Result,
@@ -7885,6 +7937,45 @@ pub mod api {
 						],
 					)
 				}
+				pub fn held_asset_traps(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(held_asset_traps::input::Param0, held_asset_traps::input::Param1),
+					held_asset_traps::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"PolkadotXcm",
+						"HeldAssetTraps",
+						[
+							9u8, 224u8, 180u8, 41u8, 254u8, 126u8, 161u8, 43u8, 183u8, 51u8, 225u8,
+							85u8, 189u8, 160u8, 209u8, 124u8, 30u8, 99u8, 241u8, 1u8, 148u8, 192u8,
+							251u8, 229u8, 158u8, 206u8, 248u8, 180u8, 133u8, 92u8, 224u8, 236u8,
+						],
+					)
+				}
+				pub fn held_non_fungible_asset_traps(
+					&self,
+				) -> ::subxt::storage::StaticAddress<
+					(
+						held_non_fungible_asset_traps::input::Param0,
+						held_non_fungible_asset_traps::input::Param1,
+						held_non_fungible_asset_traps::input::Param2,
+					),
+					held_non_fungible_asset_traps::Output,
+					::subxt::utils::Maybe,
+				> {
+					::subxt::storage::StaticAddress::new_static(
+						"PolkadotXcm",
+						"HeldNonFungibleAssetTraps",
+						[
+							218u8, 139u8, 161u8, 244u8, 240u8, 177u8, 41u8, 57u8, 29u8, 224u8,
+							192u8, 216u8, 208u8, 236u8, 15u8, 72u8, 26u8, 232u8, 33u8, 240u8,
+							111u8, 36u8, 168u8, 53u8, 20u8, 100u8, 150u8, 203u8, 189u8, 249u8,
+							138u8, 133u8,
+						],
+					)
+				}
 				pub fn asset_traps(
 					&self,
 				) -> ::subxt::storage::StaticAddress<
@@ -8128,6 +8219,25 @@ pub mod api {
 				}
 				pub type Output =
 					runtime_types::pallet_xcm::pallet::QueryStatus<::core::primitive::u32>;
+			}
+			pub mod held_asset_traps {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = runtime_types::xcm::VersionedLocation;
+					pub type Param1 = runtime_types::xcm::VersionedAssetId;
+				}
+				pub type Output = ::core::primitive::u128;
+			}
+			pub mod held_non_fungible_asset_traps {
+				use super::{root_mod, runtime_types};
+				pub mod input {
+					use super::runtime_types;
+					pub type Param0 = runtime_types::xcm::VersionedLocation;
+					pub type Param1 = runtime_types::xcm::VersionedAssetId;
+					pub type Param2 = runtime_types::staging_xcm::v5::asset::AssetInstance;
+				}
+				pub type Output = ();
 			}
 			pub mod asset_traps {
 				use super::{root_mod, runtime_types};
@@ -8608,10 +8718,10 @@ pub mod api {
 							"batch",
 							super::Batch { calls },
 							[
-								144u8, 26u8, 186u8, 171u8, 174u8, 187u8, 135u8, 0u8, 241u8, 161u8,
-								135u8, 194u8, 232u8, 209u8, 74u8, 53u8, 132u8, 139u8, 28u8, 155u8,
-								141u8, 136u8, 185u8, 36u8, 139u8, 174u8, 105u8, 117u8, 200u8,
-								239u8, 214u8, 246u8,
+								97u8, 125u8, 86u8, 221u8, 249u8, 120u8, 53u8, 245u8, 32u8, 89u8,
+								166u8, 173u8, 155u8, 236u8, 215u8, 158u8, 221u8, 237u8, 197u8,
+								223u8, 210u8, 138u8, 28u8, 3u8, 255u8, 255u8, 125u8, 211u8, 76u8,
+								54u8, 167u8, 147u8,
 							],
 						)
 					}
@@ -8628,10 +8738,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								76u8, 191u8, 30u8, 229u8, 179u8, 70u8, 250u8, 123u8, 7u8, 164u8,
-								142u8, 250u8, 22u8, 172u8, 9u8, 236u8, 133u8, 242u8, 39u8, 179u8,
-								218u8, 223u8, 59u8, 150u8, 138u8, 32u8, 164u8, 75u8, 200u8, 130u8,
-								97u8, 227u8,
+								84u8, 64u8, 212u8, 150u8, 78u8, 101u8, 151u8, 213u8, 151u8, 183u8,
+								29u8, 101u8, 211u8, 80u8, 232u8, 130u8, 179u8, 22u8, 244u8, 47u8,
+								11u8, 175u8, 137u8, 17u8, 118u8, 124u8, 76u8, 14u8, 179u8, 60u8,
+								91u8, 173u8,
 							],
 						)
 					}
@@ -8644,10 +8754,10 @@ pub mod api {
 							"batch_all",
 							super::BatchAll { calls },
 							[
-								86u8, 81u8, 79u8, 225u8, 20u8, 89u8, 79u8, 144u8, 93u8, 142u8,
-								132u8, 2u8, 242u8, 29u8, 130u8, 119u8, 21u8, 208u8, 91u8, 149u8,
-								15u8, 198u8, 107u8, 208u8, 93u8, 122u8, 206u8, 4u8, 252u8, 183u8,
-								32u8, 252u8,
+								4u8, 82u8, 227u8, 166u8, 205u8, 253u8, 84u8, 151u8, 62u8, 216u8,
+								241u8, 158u8, 9u8, 132u8, 81u8, 164u8, 180u8, 13u8, 177u8, 19u8,
+								245u8, 7u8, 21u8, 231u8, 140u8, 78u8, 180u8, 90u8, 136u8, 166u8,
+								195u8, 64u8,
 							],
 						)
 					}
@@ -8664,10 +8774,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								240u8, 90u8, 51u8, 69u8, 18u8, 117u8, 232u8, 192u8, 202u8, 253u8,
-								193u8, 249u8, 84u8, 8u8, 159u8, 64u8, 170u8, 245u8, 191u8, 234u8,
-								198u8, 51u8, 70u8, 88u8, 109u8, 3u8, 0u8, 205u8, 142u8, 189u8,
-								232u8, 149u8,
+								47u8, 110u8, 108u8, 138u8, 154u8, 230u8, 65u8, 142u8, 181u8, 75u8,
+								239u8, 174u8, 60u8, 75u8, 10u8, 44u8, 174u8, 44u8, 188u8, 200u8,
+								158u8, 76u8, 150u8, 130u8, 143u8, 57u8, 122u8, 72u8, 82u8, 217u8,
+								157u8, 72u8,
 							],
 						)
 					}
@@ -8680,10 +8790,10 @@ pub mod api {
 							"force_batch",
 							super::ForceBatch { calls },
 							[
-								24u8, 192u8, 90u8, 231u8, 173u8, 246u8, 182u8, 16u8, 122u8, 205u8,
-								252u8, 123u8, 73u8, 55u8, 191u8, 38u8, 179u8, 26u8, 236u8, 197u8,
-								26u8, 222u8, 250u8, 201u8, 187u8, 51u8, 67u8, 3u8, 82u8, 108u8,
-								156u8, 231u8,
+								253u8, 93u8, 237u8, 249u8, 18u8, 102u8, 252u8, 89u8, 185u8, 207u8,
+								201u8, 150u8, 174u8, 240u8, 55u8, 56u8, 105u8, 158u8, 203u8, 223u8,
+								50u8, 197u8, 158u8, 72u8, 138u8, 10u8, 199u8, 157u8, 107u8, 163u8,
+								8u8, 215u8,
 							],
 						)
 					}
@@ -8700,10 +8810,10 @@ pub mod api {
 								weight,
 							},
 							[
-								204u8, 54u8, 28u8, 53u8, 130u8, 34u8, 111u8, 144u8, 194u8, 135u8,
-								144u8, 111u8, 123u8, 10u8, 244u8, 109u8, 238u8, 213u8, 233u8, 19u8,
-								93u8, 15u8, 56u8, 219u8, 6u8, 98u8, 97u8, 83u8, 150u8, 152u8,
-								117u8, 153u8,
+								172u8, 148u8, 11u8, 21u8, 87u8, 128u8, 13u8, 146u8, 44u8, 29u8,
+								54u8, 227u8, 110u8, 65u8, 34u8, 78u8, 201u8, 73u8, 4u8, 18u8, 68u8,
+								231u8, 231u8, 176u8, 160u8, 78u8, 215u8, 67u8, 176u8, 78u8, 55u8,
+								95u8,
 							],
 						)
 					}
@@ -8720,10 +8830,10 @@ pub mod api {
 								fallback: ::subxt::alloc::boxed::Box::new(fallback),
 							},
 							[
-								51u8, 94u8, 102u8, 252u8, 23u8, 120u8, 204u8, 236u8, 39u8, 38u8,
-								135u8, 121u8, 243u8, 95u8, 72u8, 95u8, 155u8, 29u8, 231u8, 250u8,
-								28u8, 199u8, 145u8, 57u8, 109u8, 35u8, 168u8, 39u8, 75u8, 155u8,
-								92u8, 156u8,
+								190u8, 25u8, 84u8, 233u8, 218u8, 34u8, 95u8, 55u8, 41u8, 247u8,
+								84u8, 15u8, 221u8, 189u8, 223u8, 179u8, 75u8, 96u8, 87u8, 227u8,
+								73u8, 4u8, 171u8, 207u8, 222u8, 186u8, 253u8, 172u8, 243u8, 218u8,
+								250u8, 73u8,
 							],
 						)
 					}
@@ -8740,10 +8850,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								224u8, 7u8, 222u8, 59u8, 118u8, 80u8, 177u8, 142u8, 43u8, 224u8,
-								48u8, 124u8, 18u8, 184u8, 241u8, 225u8, 41u8, 52u8, 171u8, 25u8,
-								14u8, 200u8, 72u8, 188u8, 22u8, 33u8, 143u8, 8u8, 255u8, 193u8,
-								247u8, 150u8,
+								227u8, 243u8, 95u8, 147u8, 175u8, 243u8, 95u8, 180u8, 158u8, 163u8,
+								163u8, 114u8, 172u8, 85u8, 66u8, 240u8, 98u8, 210u8, 10u8, 104u8,
+								139u8, 195u8, 29u8, 91u8, 126u8, 84u8, 204u8, 27u8, 195u8, 49u8,
+								68u8, 249u8,
 							],
 						)
 					}
@@ -9108,10 +9218,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								122u8, 40u8, 120u8, 219u8, 89u8, 222u8, 33u8, 73u8, 120u8, 200u8,
-								247u8, 163u8, 153u8, 154u8, 121u8, 109u8, 115u8, 80u8, 88u8, 218u8,
-								132u8, 32u8, 107u8, 88u8, 153u8, 205u8, 243u8, 124u8, 9u8, 233u8,
-								115u8, 67u8,
+								13u8, 226u8, 48u8, 206u8, 35u8, 109u8, 220u8, 108u8, 60u8, 228u8,
+								166u8, 11u8, 137u8, 174u8, 68u8, 118u8, 80u8, 60u8, 181u8, 143u8,
+								94u8, 47u8, 230u8, 68u8, 58u8, 44u8, 187u8, 188u8, 81u8, 159u8,
+								218u8, 105u8,
 							],
 						)
 					}
@@ -9134,10 +9244,10 @@ pub mod api {
 								max_weight,
 							},
 							[
-								228u8, 128u8, 247u8, 72u8, 225u8, 62u8, 80u8, 193u8, 201u8, 247u8,
-								72u8, 203u8, 145u8, 146u8, 184u8, 254u8, 12u8, 249u8, 180u8, 226u8,
-								135u8, 171u8, 166u8, 184u8, 58u8, 170u8, 228u8, 18u8, 234u8, 154u8,
-								50u8, 55u8,
+								163u8, 152u8, 205u8, 7u8, 206u8, 199u8, 61u8, 47u8, 207u8, 173u8,
+								182u8, 199u8, 167u8, 204u8, 144u8, 223u8, 65u8, 254u8, 231u8,
+								192u8, 128u8, 190u8, 13u8, 115u8, 120u8, 201u8, 252u8, 6u8, 177u8,
+								71u8, 54u8, 115u8,
 							],
 						)
 					}
@@ -9754,10 +9864,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								108u8, 209u8, 16u8, 41u8, 154u8, 233u8, 52u8, 189u8, 99u8, 67u8,
-								141u8, 148u8, 127u8, 189u8, 172u8, 133u8, 139u8, 152u8, 42u8,
-								243u8, 154u8, 161u8, 145u8, 61u8, 206u8, 120u8, 1u8, 36u8, 62u8,
-								229u8, 151u8, 212u8,
+								38u8, 27u8, 169u8, 189u8, 196u8, 165u8, 23u8, 18u8, 212u8, 92u8,
+								238u8, 156u8, 163u8, 210u8, 214u8, 200u8, 104u8, 222u8, 146u8, 9u8,
+								213u8, 224u8, 233u8, 250u8, 39u8, 163u8, 56u8, 10u8, 14u8, 45u8,
+								33u8, 205u8,
 							],
 						)
 					}
@@ -9918,10 +10028,10 @@ pub mod api {
 								call: ::subxt::alloc::boxed::Box::new(call),
 							},
 							[
-								129u8, 118u8, 238u8, 46u8, 224u8, 227u8, 238u8, 3u8, 188u8, 12u8,
-								1u8, 30u8, 19u8, 149u8, 19u8, 157u8, 19u8, 116u8, 94u8, 96u8, 25u8,
-								43u8, 214u8, 37u8, 94u8, 228u8, 200u8, 164u8, 195u8, 71u8, 185u8,
-								6u8,
+								129u8, 206u8, 157u8, 80u8, 175u8, 129u8, 47u8, 87u8, 23u8, 129u8,
+								56u8, 253u8, 253u8, 245u8, 145u8, 140u8, 112u8, 10u8, 227u8, 49u8,
+								202u8, 44u8, 54u8, 22u8, 48u8, 62u8, 88u8, 196u8, 106u8, 156u8,
+								180u8, 109u8,
 							],
 						)
 					}
@@ -16916,34 +17026,41 @@ pub mod api {
 						assets: runtime_types::xcm::VersionedAssets,
 					},
 					#[codec(index = 14)]
+					AssetsTrapFailed {
+						hash: ::subxt::utils::H256,
+						origin: runtime_types::staging_xcm::v5::location::Location,
+						asset: runtime_types::staging_xcm::v5::asset::Asset,
+						error: runtime_types::xcm::v5::traits::Error,
+					},
+					#[codec(index = 15)]
 					VersionChangeNotified {
 						destination: runtime_types::staging_xcm::v5::location::Location,
 						result: ::core::primitive::u32,
 						cost: runtime_types::staging_xcm::v5::asset::Assets,
 						message_id: [::core::primitive::u8; 32usize],
 					},
-					#[codec(index = 15)]
+					#[codec(index = 16)]
 					SupportedVersionChanged {
 						location: runtime_types::staging_xcm::v5::location::Location,
 						version: ::core::primitive::u32,
 					},
-					#[codec(index = 16)]
+					#[codec(index = 17)]
 					NotifyTargetSendFail {
 						location: runtime_types::staging_xcm::v5::location::Location,
 						query_id: ::core::primitive::u64,
 						error: runtime_types::xcm::v5::traits::Error,
 					},
-					#[codec(index = 17)]
+					#[codec(index = 18)]
 					NotifyTargetMigrationFail {
 						location: runtime_types::xcm::VersionedLocation,
 						query_id: ::core::primitive::u64,
 					},
-					#[codec(index = 18)]
+					#[codec(index = 19)]
 					InvalidQuerierVersion {
 						origin: runtime_types::staging_xcm::v5::location::Location,
 						query_id: ::core::primitive::u64,
 					},
-					#[codec(index = 19)]
+					#[codec(index = 20)]
 					InvalidQuerier {
 						origin: runtime_types::staging_xcm::v5::location::Location,
 						query_id: ::core::primitive::u64,
@@ -16952,49 +17069,49 @@ pub mod api {
 							runtime_types::staging_xcm::v5::location::Location,
 						>,
 					},
-					#[codec(index = 20)]
+					#[codec(index = 21)]
 					VersionNotifyStarted {
 						destination: runtime_types::staging_xcm::v5::location::Location,
 						cost: runtime_types::staging_xcm::v5::asset::Assets,
 						message_id: [::core::primitive::u8; 32usize],
 					},
-					#[codec(index = 21)]
+					#[codec(index = 22)]
 					VersionNotifyRequested {
 						destination: runtime_types::staging_xcm::v5::location::Location,
 						cost: runtime_types::staging_xcm::v5::asset::Assets,
 						message_id: [::core::primitive::u8; 32usize],
 					},
-					#[codec(index = 22)]
+					#[codec(index = 23)]
 					VersionNotifyUnrequested {
 						destination: runtime_types::staging_xcm::v5::location::Location,
 						cost: runtime_types::staging_xcm::v5::asset::Assets,
 						message_id: [::core::primitive::u8; 32usize],
 					},
-					#[codec(index = 23)]
+					#[codec(index = 24)]
 					FeesPaid {
 						paying: runtime_types::staging_xcm::v5::location::Location,
 						fees: runtime_types::staging_xcm::v5::asset::Assets,
 					},
-					#[codec(index = 24)]
+					#[codec(index = 25)]
 					AssetsClaimed {
 						hash: ::subxt::utils::H256,
 						origin: runtime_types::staging_xcm::v5::location::Location,
 						assets: runtime_types::xcm::VersionedAssets,
 					},
-					#[codec(index = 25)]
-					VersionMigrationFinished { version: ::core::primitive::u32 },
 					#[codec(index = 26)]
+					VersionMigrationFinished { version: ::core::primitive::u32 },
+					#[codec(index = 27)]
 					AliasAuthorized {
 						aliaser: runtime_types::staging_xcm::v5::location::Location,
 						target: runtime_types::staging_xcm::v5::location::Location,
 						expiry: ::core::option::Option<::core::primitive::u64>,
 					},
-					#[codec(index = 27)]
+					#[codec(index = 28)]
 					AliasAuthorizationRemoved {
 						aliaser: runtime_types::staging_xcm::v5::location::Location,
 						target: runtime_types::staging_xcm::v5::location::Location,
 					},
-					#[codec(index = 28)]
+					#[codec(index = 29)]
 					AliasesAuthorizationsRemoved {
 						target: runtime_types::staging_xcm::v5::location::Location,
 					},
